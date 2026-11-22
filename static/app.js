@@ -3,17 +3,23 @@ const $ = id => document.getElementById(id);
 const COPYRIGHT = `© ${new Date().getFullYear()} jisanhak_mattabusan_team2`;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S = {
-  lang:localStorage.getItem('matta-language') || (navigator.language.startsWith('ko')?'ko':'en'),
+  lang:localStorage.getItem('matta-language') || (['ko','zh','ja'].find(x=>navigator.language.startsWith(x))||'en'),
+  config:null, profileDraft:null, afterProfile:'quiz',
   screen:'start', history:[], foods:[], state:null, quiz:0, condition:null,
   answers:{form:null,spice:null,base:null,texture:null,drink:null,adult:false,restrictions:[],allergies:[],other:'',research_consent:false},
   recommendation:null, detail:null, modal:false, slot:0, selected:null, draft:null,
-  filter:'all', search:'', merchants:[], merchantSearched:false, busy:false,
+  filter:'all', search:'', merchants:[], merchantCandidates:[], merchantSearched:false, busy:false,
   share:null, sharePath:'', shareMessage:'', reward:{email:'',nickname:'',wishes:[],consent:false}, loadError:'',
   shopQuery:'',shopItems:[],shopSearched:false
 };
-const t = (ko,en) => S.lang==='ko'?ko:en;
+const t = (ko,en,zh,ja) => S.lang==='ko'?ko:S.lang==='en'?en:({zh,ja}[S.lang]||window.UI_STRINGS?.[ko]?.[S.lang]||en);
+const four=(ko,en,zh,ja)=>({ko,en,zh,ja});
 const tr = item => item?.[S.lang] ?? item?.en ?? '';
-const food = id => S.foods.find(f=>f.id===id);
+const food = id => {
+ const found=S.foods.find(f=>f.id===id);if(found)return found;
+ const r=[...(S.state?.records||[]),...(S.share?.foods||[])].find(r=>r.food_id===id);
+ if(String(id).startsWith('custom-')){const name=r?.custom_name||S.draft?.custom_name||t('직접 입력 음식','Custom food','自选美食','自分で追加した料理');return {id,name:four(name,name,name,name),emoji:'🍽️',category:'main',contains:[],image:null};}
+};
 const title = id => tr(food(id)?.name);
 const button = (text,action,value='',cls='btn',disabled=false) => `<button type="button" class="${cls}" data-action="${action}" data-value="${esc(value)}" ${disabled?'disabled':''}>${text}</button>`;
 const link = (text,action,value='') => button(text,action,value,'lnk');
@@ -36,7 +42,7 @@ async function networkApi(path,options={}) {
   if(!response.ok){
     let message=`HTTP ${response.status}`;
     try{const data=await response.json();message=typeof data.detail==='string'?data.detail:t('입력 내용을 확인해주세요.','Please check the form values.');}catch{}
-    const error=new Error(message);error.status=response.status;throw error;
+    const error=new Error(message);error.status=response.status;error.code=message;throw error;
   }
   return response.json();
 }
@@ -58,10 +64,10 @@ function emptyPlate(records=[],interactive=false,privatePhotos=true){
 function categoryLabel(c){return c==='main'?t('식사','Meals'):c==='snack'?t('간식','Snacks'):t('전통주','Alcohol');}
 function foodCards(choose=false){
   const query=S.search.trim().toLowerCase();
-  const list=S.foods.filter(f=>(S.filter==='all'||f.category===S.filter)&&(!query||f.name.ko.includes(query)||f.name.en.toLowerCase().includes(query)));
+  const list=S.foods.filter(f=>(S.filter==='all'||f.category===S.filter)&&(!query||Object.values(f.name).some(name=>name.toLowerCase().includes(query))));
   return list.length?`<div class="food-grid">${list.map(f=>{
     const used=choose&&S.state?.records.some(r=>r.food_id===f.id&&r.slot!==S.slot);
-    return `<button class="food-card" data-action="${choose?'pick-food':'detail'}" data-value="${f.id}" ${used?'disabled':''}>${picture(f,'food-art')}<b>${esc(tr(f.name))}</b><small>${esc(S.lang==='en'?f.name.ko:categoryLabel(f.category))}</small>${dietaryNote(f)?`<span class="pill">${dietaryNote(f)}</span>`:''}${used?`<span class="pill">${t('이미 기록한 음식','Already recorded')}</span>`:''}</button>`;
+    return `<button class="food-card" data-action="${choose?'pick-food':'detail'}" data-value="${f.id}" ${used?'disabled':''}>${picture(f,'food-art')}<b>${esc(tr(f.name))}</b><small>${esc(S.lang!=='ko'?f.name.ko:categoryLabel(f.category))}</small>${dietaryNote(f)?`<span class="pill">${dietaryNote(f)}</span>`:''}${used?`<span class="pill">${t('이미 기록한 음식','Already recorded')}</span>`:''}</button>`;
   }).join('')}</div>`:`<p class="empty">${t('검색한 음식이 없어요.','No matching food.')}</p>`;
 }
 function filters(){return `<div class="filter-tabs">${[['all',t('전체 12','All 12')],['main',t('식사','Meals')],['snack',t('간식','Snacks')],['drink',t('전통주','Alcohol')]].map(([id,label])=>button(label,'filter',id,S.filter===id?'active':'')).join('')}</div>`;}
@@ -110,15 +116,17 @@ function recommendationPage(){
 }
 function detailPage(){
   const f=food(S.detail);if(!f)return ['',link(t('음식 사전으로','Open food guide'),'dictionary')];
-  return [`<h2>${esc(tr(f.name))}</h2>${S.lang==='en'?`<p class="small muted">${esc(f.name.ko)}</p>`:''}${picture(f)}<b>${t('부산에서 만나는 이야기','Its Busan story')}</b><ol class="story">${tr(f.story).map(line=>`<li>${esc(line)}</li>`).join('')}</ol><div class="warning">${esc(tr(f.notice))}</div>${f.guide_image?`<img class="upload-preview" src="${esc(f.guide_image)}" alt="${t('음식 가이드','Food guide')}">`:''}<p class="field">${t('이 음식과 연결된 지역','An area associated with this food')}</p><p class="small">${esc(tr(f.area))}</p><p class="tiny muted">${t('특정 매장의 참여·영업·소상공인 여부를 보장하는 안내는 아니에요.','This does not confirm any restaurant’s participation, opening status or small-business eligibility.')}</p><div class="card"><b>${t('이렇게 물어보세요','A phrase to show the restaurant')}</b><p class="order-ko">${esc(f.order.ko)}</p><small>${esc(f.order.en)}</small>${button(t('한국어 문장 복사','Copy the Korean phrase'),'copy-order',f.id,'text-link')}</div><details><summary class="small">${t('이야기 참고 자료','Story references')}</summary>${f.sources.map(s=>`<a class="source" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`).join('')}</details>`,button(t('먹은 뒤 이 음식 기록하기','Record this after eating'),'record-food',f.id)+link(t('음식 사전 보기','Back to food guide'),'dictionary')];
+  if(f.id.startsWith('custom-'))return [`<h2>${esc(tr(f.name))}</h2><div class="callout">${t('참여자가 직접 기록한 음식입니다. 별도 서사나 재료 정보가 없으니 가게에 확인해주세요.','A participant added this food. No guide story or ingredient details are available; ask the restaurant.','这是参与者自行记录的美食，暂无故事或食材资料，请向店家确认。','参加者が追加した料理です。物語や材料の情報はないため、お店に確認してください。')}</div>`,button(t('먹은 뒤 이 음식 기록하기','Record this after eating'),'record-food',f.id)+link(t('음식 사전 보기','Back to food guide'),'dictionary')];
+  return [`<h2>${esc(tr(f.name))}</h2>${S.lang!=='ko'?`<p class="small muted">${esc(f.name.ko)}</p>`:''}${picture(f)}<b>${t('부산에서 만나는 이야기','Its Busan story')}</b><ol class="story">${tr(f.story).map(line=>`<li>${esc(line)}</li>`).join('')}</ol><div class="warning">${esc(tr(f.notice))}</div>${f.guide_image?`<img class="upload-preview" src="${esc(f.guide_image)}" alt="${t('음식 가이드','Food guide')}">`:''}<p class="field">${t('이 음식과 연결된 지역','An area associated with this food')}</p><p class="small">${esc(tr(f.area))}</p><p class="tiny muted">${t('특정 매장의 참여·영업·소상공인 여부를 보장하는 안내는 아니에요.','This does not confirm any restaurant’s participation, opening status or small-business eligibility.')}</p><div class="card"><b>${t('이렇게 물어보세요','A phrase to show the restaurant')}</b><p class="order-ko">${esc(f.order.ko)}</p><small>${esc(S.lang==='ko'?f.order.en:tr(f.order))}</small>${button(t('한국어 문장 복사','Copy the Korean phrase'),'copy-order',f.id,'text-link')}</div><details><summary class="small">${t('이야기 참고 자료','Story references')}</summary>${f.sources.map(s=>`<a class="source" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`).join('')}</details>`,button(t('먹은 뒤 이 음식 기록하기','Record this after eating'),'record-food',f.id)+link(t('음식 사전 보기','Back to food guide'),'dictionary')];
 }
 function dictionaryPage(){return [`<h2>${t('부산 맛 사전','Busan food guide')}</h2><p class="m left">${t('12가지 음식, 12개의 이야기. 마음에 드는 음식을 자유롭게 골라보세요.','12 foods and their stories. Explore freely and choose what appeals to you.')}</p><label class="field" for="food-search">${t('음식 검색','Find a food')}</label><input id="food-search" data-bind="food-search" value="${esc(S.search)}" placeholder="${t('예: 밀면, 국수','e.g. noodles, hotteok')}">${filters()}<div id="food-results">${foodCards()}</div>`,''];}
 function tablePage(){
   const records=S.state?.records||[],count=records.length,claim=S.state?.claim;
-  let body=`<h1>${t('나의 부산 한 상','My Busan Table')}</h1><p class="m">${count} / 5</p><span class="tip">${t('서로 다른 부산 음식 다섯 가지','Five different Busan foods')}</span>${emptyPlate(records,true)}<p class="small muted">${t('빈 자리에 먹은 음식을 기록해요. 메뉴 구분 없이 자유롭게 채울 수 있고, 술은 선택이에요.','Fill each place with a food you have tried. Any category is welcome, and alcohol is optional.')}</p><ul class="mission-list">${Array.from({length:5},(_,i)=>{const r=records.find(x=>x.slot===i);return `<li><span class="num">${r?'✓':i+1}</span><button data-action="slot" data-value="${i}"><strong>${r?esc(title(r.food_id)):t('아직 비어 있어요','An empty place')}</strong>${r?`<br><span class="muted">${esc(r.store_name)} · ${t('음식 기록 완료','Food choice recorded')}</span>`:''}</button></li>`;}).join('')}</ul>`;
+  let body=`<h1>${t('나의 부산 한 상','My Busan Table')}</h1><p class="m">${count} / 5</p><span class="tip">${t('서로 다른 부산 음식 다섯 가지','Five different Busan foods')}</span>${emptyPlate(records,true)}<p class="small muted">${t('빈 자리에 먹은 음식을 기록해요. 메뉴 구분 없이 자유롭게 채울 수 있고, 술은 선택이에요.','Fill each place with a food you have tried. Any category is welcome, and alcohol is optional.')}</p><ul class="mission-list">${Array.from({length:5},(_,i)=>{const r=records.find(x=>x.slot===i);return `<li><span class="num">${r?'✓':i+1}</span><button data-action="slot" data-value="${i}"><strong>${r?esc(title(r.food_id)):t('아직 비어 있어요','An empty place')}</strong>${r?`<br><span class="muted">${esc(r.store_name)} · ${t('음식 기록 완료','Food choice recorded')} ${r.rating?' · '+r.rating.toFixed(1)+'/5':''}</span>`:''}</button></li>`;}).join('')}</ul>`;
   if(count===5)body+=`<div class="success">${t('다섯 미션을 완료했어요! 식탁을 공유하거나 굿즈를 신청할 수 있어요.','All five missions are complete! Share your table or request a reward.')}</div><label class="field" for="share-message">${t('친구에게 전할 한마디 · 선택','A note for a friend · optional')}</label><input id="share-message" data-bind="shareMessage" maxlength="160" value="${esc(S.shareMessage)}" placeholder="${t('내가 고른 부산의 맛을 나눠요.','A taste of Busan I would like to share.')}"><p class="tiny muted">${t('공유되는 내용은 음식 구성과 이 메시지뿐이에요. 영수증·가게명·연락처는 공개하지 않아요.','Only food choices and this note are shared. Receipts, restaurant names and contact details stay private.')}</p>`;
   if(S.sharePath)body+=`<label class="field" for="shared-url">${t('내 식탁 공유 링크','My table link')}</label><input id="shared-url" class="share-link" readonly value="${esc(S.sharePath)}"><p class="tiny muted">${t('공유 링크에는 음식 구성과 메시지가 포함됩니다. 전달된 링크는 회수할 수 없어요.','The link contains food choices and your note. Sent links cannot be revoked.')}</p>`;
-  if(count===5)body+=`<div class="callout small">${S.state?.submission?.confirmed?t('집계 제출 완료 · 같은 제출은 중복 집계하지 않아요.','Counted · retries do not count twice.'):t('아래 제출 버튼을 누르면 음식 5개가 각각 1회 집계돼요. 사진·가게명은 전송하지 않아요.','Submit to count each of your five foods once. Photos and restaurant names stay local.')}</div>`;
+  if(count===5)body+=`<div class="callout small">${S.state?.submission?.confirmed?t('집계 제출 완료 · 같은 제출은 중복 집계하지 않아요.','Counted · retries do not count twice.'):t('제출하면 동의한 기본 정보와 음식·매장·별점이 저장돼요. 사진은 전송하지 않아요.','Submission saves the profile you consented to share, foods, restaurants and ratings. Photos are never sent.')}</div>`;
+  if(S.state?.submission?.confirmed)body+=`<p class="small submission-code">${t('제출번호','Submission ID','提交编号','送信番号')}: ${esc(S.state.submission.payload.submission_id)}</p>`;
   // Table actions live in the scrolling page, leaving only bottom navigation fixed.
   // Food recording remains available through each plate slot and food detail page.
   let actions='';
@@ -126,22 +134,32 @@ function tablePage(){
   if(count===5)actions+=button(t('내 식탁 공유하기','Share my table'),'share','','btn secondary');
   actions+=button(claim?t('굿즈 신청 내역','My reward request'):t('굿즈 신청하기','Request a reward'),'goods','','btn secondary',count<5);
   if(count<5)actions+=`<p class="tiny muted" style="text-align:center;margin-bottom:0">${t('다섯 자리를 기록하면 굿즈 신청이 열려요.','Reward requests open after all five places are recorded.')}</p>`;
-  body+=`<section class="settings" aria-label="${t('식탁 제출 및 굿즈','Table submission and rewards')}">${actions}</section><p class="debug-banner">${esc(COPYRIGHT)}</p>`;
+  body+=`<section class="settings" aria-label="${t('식탁 제출 및 굿즈','Table submission and rewards')}">${actions}</section>`;
   return [body,''];
 
 }
 function merchantResult(){
   if(!S.merchantSearched)return '';
-  if(!S.merchants.length)return `<p class="small muted">${t('등록된 매장 목록에서 찾지 못했어요. 소상공인이 아니라는 뜻은 아닙니다. 가게명을 직접 입력해 기록할 수 있어요.','Not found in our registered list. This does not mean it is ineligible. You can still enter the restaurant manually.')}</p>`;
-  return S.merchants.map((m,i)=>`<button class="merchant-option" data-action="merchant" data-value="${i}"><b>${esc(m.name)}</b><small>${esc(m.address)}</small><small>${m.small_business_status==='verified'?t('소상공인 확인 자료 등록','Small-business evidence registered'):m.small_business_status==='ineligible'?t('운영자 확인: 대상 조건 미충족','Operator review: eligibility requirements not met'):t('소상공인 여부 미확인','Small-business status unconfirmed')}${m.participating?' · '+t('참여 매장','Participating restaurant'):''}</small></button>`).join('');
+  if(!S.merchants.length)return `${S.merchantCandidates?.length?`<div class="candidate-list"><b>${t('공공데이터 등록 업소 · 소상공인 미확인','Public restaurant listings · SME status unconfirmed','公共登记店铺 · 小商户资格待核实','公的な飲食店登録・小規模店の資格は未確認')}</b>${S.merchantCandidates.map(c=>`<div class="card"><b>${esc(c.name)}</b><small>${esc(c.address)}</small></div>`).join('')}</div>`:''}<p class="warning">${t('등록된 참여 매장을 찾지 못했어요. 일반 음식점 등록만으로 소상공인 여부가 확인되지는 않아요.','No verified participating restaurant found. A restaurant listing alone does not confirm small-business eligibility.','未找到已核实的参与店铺。餐饮登记本身不能证明小商户资格。','確認済みの参加店が見つかりません。飲食店の登録だけでは小規模事業者の資格は確認できません。')}</p>`;
+  return S.merchants.map((m,i)=>`<button class="merchant-option" data-action="merchant" data-value="${i}"><b>${esc(m.name)}</b><small>${esc(m.address)}</small><small>${t('운영팀 확인 · 참여 소상공인','Operator-verified participating small business','运营团队已核实的参与小商户','運営チーム確認済みの参加小規模店')}</small></button>`).join('');
 }
+function readyDraft(){const d=S.draft;return !!(d&&(d.file||S.state?.records.find(r=>r.slot===S.slot)?.image_url)&&d.consent&&d.store_id&&d.merchant&&d.rating>=.5&&(d.food_id!=='sanseong-makgeolli'||(S.answers.adult&&S.state?.profile?.age_band!=='14_18'))&&(!d.food_id.startsWith('custom-')||d.custom_name.trim()));}
 function proofPage(){
-  const d=S.draft, f=food(d?.food_id);if(!f)return['',''];
+  const d=S.draft,f=food(d?.food_id);if(!f)return['',''];
   const old=S.state?.records.find(r=>r.slot===S.slot),locked=!!S.state?.submission;
-  if(locked&&old)return [`<h2>${esc(title(old.food_id))}</h2>${old.image_url?`<img class="upload-preview" src="${old.image_url}" alt="${t('이 기기의 사진','Photo on this device')}">`:`<p class="small">${t('이 브라우저에는 사진이 없어요. 음식 기록은 남아 있어요.','No photo in this browser. The food choice is still saved.')}</p>`}${button(t('기기에 사진 저장','Save photo to device'),'save-device','','text-link',!old.image_url)}<p>${esc(old.store_name)}</p><div class="success">${t('집계 제출을 시작한 식탁은 변경할 수 없어요. 실패한 제출은 다시 시도해주세요.','This table is locked for submission. Retry if counting was not confirmed.')}</div>`,button(t('내 식탁으로','My table'),'table')];
-  let body=`<h2>${esc(tr(f.name))} ${t('기록하기','record')}</h2><p class="small muted">${t('먹은 뒤 사진이나 영수증을 선택해 기기에 보관해요.','Choose a photo or receipt to keep on this device after trying the food.')}</p><div class="up">${d.preview?`<img class="upload-preview" src="${esc(d.preview)}" alt="${t('첨부할 이미지 미리보기','Selected image preview')}">`:old?.image_url?`<img class="upload-preview" src="${old.image_url}" alt="${t('기존 기록 사진','Existing record photo')}"><p class="small">${t('수정하려면 사진을 다시 선택해주세요.','Choose a photo again to update this record.')}</p>`:`📷 ${t('사진을 올려주세요','Add a photo')}`}</div>${button(t('기기에 사진 저장','Save photo to device'),'save-device','','text-link',!d.file&&!old?.image_url)}<p class="tiny muted">${t('사진은 이 브라우저에만 보관됩니다. 갤러리 자동 저장이 아니며, 브라우저 데이터를 지우면 사라질 수 있어요. 위 버튼으로 별도 저장할 수 있어요.','Photos stay only in this browser, not automatically in your gallery. Clearing browser data may remove them. Use the button above to download a copy.')}</p><input id="camera-input" type="file" accept="image/*" capture="environment" hidden><input id="album-input" type="file" accept="image/*" hidden><div class="two">${button(t('사진 찍기','Take a photo'),'camera','','')}${button(t('앨범에서 선택','Choose a photo'),'album','','')}</div><p class="tiny muted">${t('모바일에서는 기기의 카메라 또는 사진 선택창이 열려요. 사진은 서버에 전송되지 않아요.','On mobile, your device opens its camera or photo picker. Images are never uploaded to the server.')}</p><label class="field" for="file-kind">${t('첨부한 사진의 종류','What did you upload?')}</label><select id="file-kind" data-draft="file_kind"><option value="photo" ${d.file_kind==='photo'?'selected':''}>${t('음식 사진','Food photo')}</option><option value="receipt" ${d.file_kind==='receipt'?'selected':''}>${t('영수증 사진','Receipt photo')}</option></select><p class="receipt-note muted">${t('사진·영수증 이미지는 서버로 전송하지 않아요. 음식 선택 기록이며 구매 인증은 아닙니다.','Photo and receipt images are not sent to the server. This is a self-reported food choice, not proof of purchase.')}</p><label class="field" for="store-name">${t('먹은 가게','Restaurant name')} <span class="required">*</span></label><input id="store-name" data-draft="store_name" maxlength="120" value="${esc(d.store_name)}" placeholder="${t('가게명을 직접 입력','Type the restaurant name')}" autocomplete="organization"><label class="field" for="store-address">${t('가게 주소 또는 동네 · 선택','Address or neighbourhood · optional')}</label><input id="store-address" data-draft="store_address" maxlength="240" value="${esc(d.store_address)}" placeholder="${t('예: 부산 금정구…','e.g. Geumjeong-gu, Busan')}">${button(t('등록 매장과 확인 상태 찾아보기','Search our registered restaurants'),'search-merchant','','text-link')}<div id="merchant-results">${merchantResult()}</div>${d.merchant?`<div class="success">${esc(d.merchant.name)}<br>${d.merchant.small_business_status==='verified'?t('소상공인 확인 자료가 등록된 매장입니다.','Small-business evidence is registered for this restaurant.'):t('선택한 매장입니다. 소상공인 여부는 별도 확인이 필요해요.','Restaurant selected. Small-business eligibility still needs confirmation.')}</div>`:''}<div class="row"><div><label class="field" for="purchase-date">${t('먹은 날짜 · 선택','Visit date · optional')}</label><input id="purchase-date" type="date" data-draft="purchase_date" value="${esc(d.purchase_date)}"></div><div><label class="field" for="amount">${t('금액 · 원 · 선택','Amount · KRW · optional')}</label><input id="amount" inputmode="numeric" type="number" min="0" max="10000000" data-draft="amount_krw" value="${esc(d.amount_krw)}" placeholder="10000"></div></div><label class="check"><input id="record-consent" type="checkbox" data-draft="consent" ${checked(d.consent)}>${t('사진과 방문 정보를 이 브라우저에 저장합니다. 식탁 제출 시 음식 종류 5개만 집계용으로 전송하는 데 동의합니다.','Keep photos and visit details in this browser. I agree to sending only the five food choices when I submit the table.')}</label>`;
+  if(locked)return [`<h2>${esc(title(d.food_id))}</h2><div class="warning">${t('집계 제출을 시작한 식탁은 변경할 수 없어요. 실패한 제출은 다시 시도해주세요.','This table is locked for submission. Retry if counting was not confirmed.')}</div>`,button(t('내 식탁으로','My table'),'table')];
+  const custom=d.food_id.startsWith('custom-');
+  let body=`<h2>${esc(custom?t('직접 입력 음식','Custom food','自选美食','自分で追加した料理'):tr(f.name))}</h2>`;
+  if(custom)body+=`<label class="field" for="custom-name">${t('먹은 음식 이름 · 필수','Food name · required','美食名称 · 必填','食べた料理名・必須')}</label><input id="custom-name" data-draft="custom_name" maxlength="80" value="${esc(d.custom_name)}" placeholder="${t('예: 떡볶이, 해물칼국수','e.g. tteokbokki or seafood noodles','例如：辣炒年糕、海鲜刀切面','例：トッポッキ、海鮮カルグクス')}">`;
+  body+=`<div class="up">${d.preview||old?.image_url?`<img class="upload-preview" src="${esc(d.preview||old.image_url)}" alt="${t('이 기기의 사진','Photo on this device')}">`:`📷 ${t('사진을 올려주세요','Add a photo')}`}</div><input id="camera-input" type="file" accept="image/*" capture="environment" hidden><input id="album-input" type="file" accept="image/*" hidden><div class="two">${button(t('사진 찍기','Take a photo'),'camera','','')}${button(t('앨범에서 선택','Choose a photo'),'album','','')}</div>${button(t('기기에 사진 저장','Save photo to device'),'save-device','','text-link',!d.file&&!old?.image_url)}<p class="tiny muted">${t('사진은 이 브라우저에만 보관됩니다. 갤러리 자동 저장이 아니며, 브라우저 데이터를 지우면 사라질 수 있어요. 위 버튼으로 별도 저장할 수 있어요.','Photos stay only in this browser, not automatically in your gallery. Clearing browser data may remove them. Use the button above to download a copy.')}</p>`;
+  body+=`<section class="rating-section"><label class="field" for="rating">${t('이 음식은 어땠나요?','How was this food?','这道美食怎么样？','この料理はいかがでしたか？')}</label><div class="rating-control"><span class="rating-stars" id="rating-stars" aria-hidden="true" style="--fill:${(d.rating||0)*20}%">★★★★★</span><input id="rating" type="range" min="0" max="5" step="0.5" value="${d.rating||0}" aria-label="${t('별점','Food rating','美食评分','料理の評価')}" aria-valuetext="${d.rating||0} / 5"></div><output id="rating-value" for="rating">${d.rating?d.rating.toFixed(1)+' / 5':t('별점을 선택해주세요','Choose a rating','请选择评分','評価を選んでください')}</output><p class="tiny muted">${t('별 위에서 좌우로 밀어주세요. 0.5점씩, 5점 만점이에요.','Slide across the stars. Half-star steps, out of five.','在星星上左右滑动，每次半星，满分5分。','星の上を左右にスライド。0.5刻み、5点満点です。')}</p></section>`;
+  body+=`<label class="field" for="store-name">${t('먹은 가게','Restaurant name')}</label><input id="store-name" data-draft="store_name" maxlength="120" value="${esc(d.store_name)}" placeholder="${t('가게명이나 시장명을 검색해주세요','Search a restaurant or market name','搜索店名或市场名','店名や市場名を検索してください')}">${button(t('참여 소상공인 찾기','Find participating small businesses','查找参与小商户','参加する小規模店を探す'),'search-merchant','','btn secondary')}<div>${merchantResult()}</div>`;
+  if(d.merchant)body+=`<div class="success"><b>${esc(d.merchant.name)}</b><br>${esc(d.merchant.address)}<br>${t('운영팀이 확인한 참여 매장이에요.','A participating restaurant verified by the operator.','这是运营团队已核实的参与店铺。','運営チーム確認済みの参加店です。')}</div>`;
+  if(!S.config?.registered_eligible_merchants)body+=`<p class="warning">${t('아직 확인된 참여 매장이 등록되지 않았어요. 운영팀이 매장을 등록하면 기록을 완료할 수 있어요.','No verified participating restaurants are registered yet. Records can be completed once the operator adds them.','目前尚无已核实的参与店铺，待运营团队登记后即可完成记录。','確認済みの参加店がまだありません。運営チームが登録すると記録を完了できます。')}</p>`;
+  if(d.food_id==='sanseong-makgeolli')body+=`<label class="check"><input type="checkbox" data-bind="adult" ${checked(S.answers.adult)}>${t('법정 음주 가능 연령에 해당하는 성인입니다.','I am of legal drinking age.')}</label>`;
+  body+=`<div class="row"><div><label class="field" for="purchase-date">${t('먹은 날짜 · 선택','Visit date · optional')}</label><input id="purchase-date" type="date" data-draft="purchase_date" value="${esc(d.purchase_date)}"></div><div><label class="field" for="amount">${t('금액 · 원 · 선택','Amount · KRW · optional')}</label><input id="amount" inputmode="numeric" type="number" min="0" max="10000000" data-draft="amount_krw" value="${esc(d.amount_krw)}"></div></div><label class="check"><input id="record-consent" type="checkbox" data-draft="consent" ${checked(d.consent)}>${t('사진과 방문 정보를 이 기기에 보관합니다. 동의한 정보는 식탁 제출 때만 전송됩니다.','Keep photos and visit details on this device. Consented data is sent only when submitting the table.','照片和到店信息保存在本设备；同意提供的信息仅在提交食桌时发送。','写真と訪問情報はこの端末に保存します。同意した情報は食卓の送信時のみ送られます。')}</label>`;
   if(old)body+=button(t('이 자리 기록 삭제','Delete this record'),'delete-record',String(S.slot),'text-link danger');
-  return [body,button(S.busy?t('기록 저장 중…','Saving record…'):t('밥상에 올리기','Add to my table'),'save-record','','btn',S.busy||!d.file||!d.consent||!d.store_name.trim())];
+  return [body,button(t('밥상에 올리기','Add to my table'),'save-record','','btn',!readyDraft())];
 }
 function goodsPage(){
   const ready=S.state?.submission?.confirmed, claim=S.state?.claim;
@@ -149,27 +167,61 @@ function goodsPage(){
   return [body,claim?button(t('내 식탁으로','My table'),'table'):button(t('굿즈 신청 시연','Try reward request'),'submit-reward','','btn',!ready)];
 }
 function shopCheckPanel(){
-  let result='';
-  if(S.shopSearched){result=S.shopItems.length?S.shopItems.map(m=>`<div class="card"><b>${esc(m.name)}</b><small>${esc(m.address)}</small><p class="small">${m.small_business_status==='verified'?t('소상공인 확인 자료 등록','Small-business evidence registered'):m.small_business_status==='ineligible'?t('운영자 확인: 대상 조건 미충족','Operator review: eligibility requirements not met'):t('소상공인 여부 미확인','Small-business status unconfirmed')}${m.participating?' · '+t('참여 매장','Participating restaurant'):''}</p></div>`).join(''):`<p class="small muted">${t('등록 목록에서 찾지 못했어요. 소상공인이 아니라는 뜻은 아니에요. 실제 매장 자료를 등록하면 검색할 수 있습니다.','Not found in the registered list. This does not mean the restaurant is ineligible. Results will appear as real restaurant data is added.')}</p>`;}
-  return `<section class="callout"><b>${t('방문 전 가게 확인','Check a restaurant before visiting')}</b><label class="field" for="shop-query">${t('가게명 또는 주소','Restaurant name or address')}</label><input id="shop-query" data-bind="shop-query" value="${esc(S.shopQuery)}" placeholder="${t('지도에서 복사한 가게명도 좋아요.','You can paste the name from a map.')}" maxlength="100">${button(t('확인 상태 찾아보기','Check registered status'),'check-shop','','text-link')}<p class="tiny muted">${t('운영자가 등록한 목록을 조회해요. 상가정보 등재와 소상공인 자격 확인은 다릅니다.','Searches the operator’s registry. A business listing is different from confirmed small-business eligibility.')}</p>${result}</section>`;
+ let result='';
+ if(S.shopSearched)result=S.shopItems.length?S.shopItems.map(m=>`<div class="card"><b>${esc(m.name)}</b><small>${esc(m.address)}</small><p>${t('운영팀 확인 · 참여 소상공인','Operator-verified participating small business','运营团队已核实的参与小商户','運営チーム確認済みの参加小規模店')}</p></div>`).join(''):`<p class="small muted">${t('확인된 참여 매장이 없어요. 검색 결과가 없다고 소상공인이 아니라는 뜻은 아니에요.','No verified participating restaurant found. No result does not mean it is not a small business.','未找到已核实的参与店铺。没有搜索结果并不代表不是小商户。','確認済みの参加店が見つかりません。結果がなくても小規模店ではないとは限りません。')}</p>`;
+ return `<section class="callout"><b>${t('방문 전 가게 확인','Check a restaurant before visiting')}</b><label class="field" for="shop-query">${t('가게명 또는 주소','Restaurant name or address')}</label><input id="shop-query" data-bind="shop-query" value="${esc(S.shopQuery)}" maxlength="100">${button(t('참여 매장 검색','Search participating restaurants','搜索参与店铺','参加店を検索'),'check-shop','','text-link')}${result}</section>`;
 }
 function guidePage(){
-  return [`<h2>${t('한 상 이용 가이드','A guide to your table')}</h2>${shopCheckPanel()}<div class="guide-step"><b>① ${t('취향으로 시작해요','Start with your preferences')}</b>${t('간단한 질문으로 첫 음식을 추천받아요. 추천은 출발점일 뿐, 다른 음식도 자유롭게 볼 수 있어요.','Answer a few questions for a first food suggestion. It is a starting point; you can explore every food freely.')}</div><div class="guide-step"><b>② ${t('이야기를 읽고 골라요','Read a story and choose')}</b>${t('사전에서 12가지 음식의 이야기와 주문 문장을 확인해요. 재료·육수·소스는 가게에 다시 확인해주세요.','Explore 12 food stories and ordering phrases. Confirm ingredients, stock and sauces with the restaurant.')}</div><div class="guide-step"><b>③ ${t('먹고 사진을 남겨요','Try it and add a photo')}</b>${t('사진·음식 선택·가게명은 이 브라우저에 보관해요. 다섯 자리는 다른 음식으로 채워주세요.','Keep your photo, food choice and restaurant in this browser. Choose five different foods.')}</div><div class="guide-step"><b>④ ${t('식탁을 나누고 굿즈를 신청해요','Share your table and request a reward')}</b>${t('다섯 미션을 완료하면 공유와 굿즈 신청이 열려요. 공유는 선택이며 굿즈 조건이 아닙니다.','Sharing and reward requests open after five records. Sharing is optional and is not a reward requirement.')}</div><div class="warning">${t('매장 확인: 운영자가 등록한 자료만 조회합니다. 검색 결과가 없으면 미확인 상태이며, 소상공인이 아니라는 판정이 아닙니다. 영수증 사진은 자동 인증하지 않습니다.','Restaurant checks use the operator’s registered list. No search result means unconfirmed, not ineligible. Receipt images are not automatically verified.')}</div><p class="small">${t('식탁은 이 브라우저에 저장됩니다. 브라우저 데이터를 지우거나 기기를 바꾸면 복원되지 않아요.','Your table is stored in this browser. Clearing browser data or changing devices will not restore it.')}</p><div class="settings"><b>${t('내 데이터','My data')}</b><p class="small muted">${t('이 기기의 사진과 식탁을 삭제합니다. 이미 제출한 집계와 전달한 공유 링크는 삭제되지 않아요.','Delete this device’s photos and table. Submitted counts and sent share links remain.')}</p>${button(t('내 기록 전체 삭제','Delete all my data'),'delete-me','','text-link danger')}</div><p class="debug-banner">${esc(COPYRIGHT)}</p>`,button(t('내 식탁으로','My table'),'table')];
+ return [`<h2 class="page-title">${t('한 상 이용 가이드','A guide to your table')}</h2>${shopCheckPanel()}<div class="guide-step"><b>${t('기본 정보와 동의','About you and consent','基本信息与同意','基本情報と同意')}</b>${t('설문은 선택입니다. 동의하지 않아도 사전과 추천을 이용할 수 있어요.','The survey is optional. You can use the guide and recommendations without consent.','问卷为自愿填写，不同意也可以使用美食指南和推荐。','アンケートは任意です。同意しなくてもガイドやおすすめを利用できます。')}</div><div class="guide-step"><b>${t('사진과 별점 기록','Photos and ratings','照片与评分','写真と評価')}</b>${t('12가지 음식 또는 직접 입력한 음식을 기록하고 별점을 남겨요. 확인된 참여 매장에서 먹은 음식만 미션으로 제출할 수 있어요.','Record one of the 12 foods or add your own, then rate it. Only meals from verified participating stores can be submitted as missions.','记录12种美食或自行添加美食并评分。只有已核实参与店铺的美食才可作为任务提交。','12品または自分で追加した料理に評価を付けます。確認済み参加店で食べた料理のみミッションとして送信できます。')}</div><div class="guide-step"><b>${t('식탁 제출과 공유','Submit and share','提交与分享','食卓を送信・共有')}</b>${t('서로 다른 음식 다섯 개를 모아 제출합니다. 국적·성별·연령대와 음식·매장·별점이 시트에 저장되며 사진은 전송하지 않아요.','Submit five different foods. Country, gender, age band, foods, stores and ratings are saved to the sheet; photos are never sent.','集齐五道不同美食后提交。国籍、性别、年龄段及美食、店铺、评分会保存到表格，照片不会上传。','異なる料理5品を送信すると、国籍・性別・年代と料理・店・評価がシートに保存されます。写真は送信しません。')}</div><p class="small muted">${t('식탁은 이 브라우저에 저장됩니다. 브라우저 데이터를 지우거나 기기를 바꾸면 복원되지 않아요.','Your table is stored in this browser. Clearing browser data or changing devices will not restore it.')}</p><div class="settings">${button(t('기본 정보·동의 확인','Review profile and consent','查看基本信息与同意','基本情報と同意を確認'),'edit-profile','','text-link')}<p class="small muted">${t('제출한 데이터의 삭제를 원하면 제출번호와 함께 운영팀에 문의해주세요.','To request deletion of submitted data, contact the operator with your submission ID.','如需删除已提交的数据，请将提交编号告知运营团队。','送信済みデータの削除は、送信番号を添えて運営チームにお問い合わせください。')} ${esc(S.config?.privacy?.contact||'')}</p>${button(t('내 기록 전체 삭제','Delete all my data'),'delete-me','','text-link danger')}</div>`,button(t('내 식탁으로','My table'),'table')];
 }
 function sharedPage(){
   if(!S.share)return [`<h2>${t('공유된 식탁을 찾지 못했어요','Shared table not found')}</h2><p class="small">${t('링크 내용이 손상되었거나 지원하지 않는 형식이에요.','The link may be damaged or unsupported.')}</p>`,button(t('나의 식탁 시작','Start my own table'),'my-start')];
   return [`<h2>${t('친구가 나눈 부산의 맛','A taste of Busan, shared')}</h2>${emptyPlate(S.share.foods,false,false)}<div class="card">${esc(S.share.message||t('내가 고른 부산의 맛을 나눠요.','A few tastes of Busan I would like to share.'))}</div><div class="food-grid">${S.share.foods.map(r=>{const f=food(r.food_id);return f?`<button class="food-card" data-action="detail" data-value="${f.id}">${picture(f,'food-art')}<b>${esc(tr(f.name))}</b></button>`:'';}).join('')}</div>`,button(t('나도 부산 한 상 차리기','Start my own Busan table'),'my-start')];
 }
+const countryCodes=['KR','CN','JP','TW','HK','US','CA','GB','DE','FR','ES','IT','AU','NZ','VN','TH','PH','ID','MY','SG','IN','NP','PK','BD','LK','SA','AE','TR','RU','UA','BR','MX','AR','CL','ZA','EG','NG','KE','MA'];
+function profilePage(){
+ const d=S.profileDraft||{},privacy=S.config.privacy;
+ let names;try{names=new Intl.DisplayNames([S.lang],{type:'region'});}catch{names={of:x=>x};}
+ const option=(v,label)=>`<option value="${v}">${esc(label)}</option>`;
+ let body=`<h2 class="page-title">${t('부산의 맛을 만나기 전에','Before your first taste','品尝釜山之前','釜山の味に出会う前に')}</h2><p class="m">${t('어떤 여행자가 어떤 맛을 좋아하는지 알아보고 싶어요.','Help us learn which visitors enjoy which tastes.','帮助我们了解不同游客喜欢的味道。','どんな旅行者がどんな味を好むか教えてください。')}</p><label class="field" for="profile-country">${t('국적 · 국가/지역','Nationality · country/region','国籍 · 国家或地区','国籍・国や地域')}</label><select id="profile-country" data-profile="country">${option('',t('선택해주세요','Please choose','请选择','選んでください'))}${countryCodes.map(c=>`<option value="${c}" ${d.country===c?'selected':''}>${esc(names.of(c))}</option>`).join('')}<option value="OTHER" ${d.country==='OTHER'?'selected':''}>${t('직접 입력','Type here')}</option></select>`;
+ if(d.country==='OTHER')body+=`<label class="field" for="profile-country-other">${t('국적 직접 입력','Enter your nationality','手动填写国籍','国籍を入力')}</label><input id="profile-country-other" data-profile="country_other" maxlength="70" value="${esc(d.country_other||'')}">`;
+ body+=`<label class="field" for="profile-gender">${t('성별','Gender','性别','性別')}</label><select id="profile-gender" data-profile="gender">${option('',t('선택해주세요','Please choose','请选择','選んでください'))}${[['female',t('여성','Woman','女性','女性')],['male',t('남성','Man','男性','男性')],['non_binary',t('논바이너리 · 제3의 성별','Non-binary / third gender','非二元性别 / 第三性别','ノンバイナリー・第三の性別')],['other',t('그 밖의 성별','Another gender','其他性别','その他の性別')],['prefer_not',t('응답하지 않음','Prefer not to say','不愿回答','回答しない')]].map(([v,label])=>`<option value="${v}" ${d.gender===v?'selected':''}>${label}</option>`).join('')}</select>`;
+ body+=`<label class="field" for="profile-age">${t('연령대 · 만 나이 기준','Age band · age in years','年龄段 · 周岁','年代・満年齢')}</label><select id="profile-age" data-profile="age_band">${option('',t('선택해주세요','Please choose','请选择','選んでください'))}${[['under14',t('14세 미만','Under 14','未满14岁','14歳未満')],['14_18','14–18'],['19_24','19–24'],['25_34','25–34'],['35_44','35–44'],['45_54','45–54'],['55_64','55–64'],['65_plus','65+'],['prefer_not',t('응답하지 않음','Prefer not to say','不愿回答','回答しない')]].map(([v,label])=>`<option value="${v}" ${d.age_band===v?'selected':''}>${label}</option>`).join('')}</select>`;
+ body+=`<section class="privacy-notice card"><h3>${t('개인정보 수집·이용 안내','Personal data notice','个人信息收集与使用说明','個人情報の収集・利用について')}</h3><p>${t('운영팀','Operator','运营团队','運営者')}: ${esc(privacy.operator)}<br>${t('문의','Contact','联系方式','連絡先')}: <a href="mailto:${esc(privacy.contact)}">${esc(privacy.contact)}</a></p><p>${t('목적: 부산 음식 취향과 지역 소상공인 방문 경험 분석.','Purpose: analyse Busan food preferences and visits to local small businesses.','目的：分析釜山美食偏好与当地小商户到访体验。','目的：釜山の食の好みと地域の小規模店への訪問体験の分析。')}</p><p>${t('항목: 국적, 성별, 연령대, 언어, 음식명, 매장 ID·이름, 별점, 제출번호·시각, 동의 버전·시각. 사진·이메일·이름·정확한 생년월일은 수집하지 않습니다.','Items: nationality, gender, age band, language, food, store ID/name, rating, submission ID/time and consent version/time. No photos, email, name or exact birth date.','项目：国籍、性别、年龄段、语言、美食名称、店铺编号和名称、评分、提交编号和时间及同意版本和时间。不收集照片、邮箱、姓名或完整出生日期。','項目：国籍・性別・年代・言語・料理名・店舗IDと店名・評価・送信番号と時刻・同意の版と時刻。写真・メール・氏名・正確な生年月日は収集しません。')}</p><p>${t('보관 기간 표시','Retention label','保管期限标示','保管期間の表示')}: ${esc(privacy.retention_label)} (${t('프로토타입','Prototype','原型','プロトタイプ')})<br>${t('실제 테스트 보관:','Actual test retention:','实际测试保管期限：','実際のテスト保管期間：')} ${privacy.retention_days} ${t('일. 이후 개인정보·자유입력 원문을 지우고 음식·별점 통계만 남깁니다.','days. Personal and free-text fields are then removed; food/rating statistics remain.','天。之后删除个人信息和自由输入原文，仅保留美食和评分统计。','日。その後、個人情報・自由入力の原文を削除し、料理・評価の統計を残します。')}</p><p>${t('동의를 거부해도 사전·추천·기기 내 기록은 이용할 수 있습니다. 연구 데이터 제출에는 동의가 필요합니다. 14세 미만은 개인정보를 제출하지 않고 둘러보기를 이용해주세요.','You may refuse and still use the guide, recommendations and local records. Research submission requires consent. Visitors under 14 should browse without submitting personal data.','不同意仍可使用指南、推荐和本地记录；提交研究数据需要同意。未满14岁者请使用不提交个人信息的浏览模式。','同意しなくてもガイド・おすすめ・端末内記録を利用できます。研究データの送信には同意が必要です。14歳未満の方は個人情報を送らず閲覧してください。')}</p></section><label class="check"><input type="checkbox" id="profile-consent" data-profile="consent" ${checked(d.consent)}>${t('위 개인정보 수집·이용에 동의합니다.','I agree to the collection and use described above.','我同意以上个人信息收集与使用说明。','上記の個人情報の収集・利用に同意します。')}</label>`;
+ return [body,button(t('동의하고 계속하기','Agree and continue','同意并继续','同意して続ける'),'save-profile')+link(t('정보 제공 없이 둘러보기','Continue without sharing details','不提供信息，继续浏览','情報を提供せずに続ける'),'skip-profile')];
+}
+function beginProfile(next='quiz'){
+ S.afterProfile=next;const p=S.state?.profile;
+ S.profileDraft={country:p?.country?.length===2?p.country:p?'OTHER':'',country_other:p?.country?.length===2?'':p?.country||'',gender:p?.gender||'',age_band:p?.age_band||'',consent:false};go('profile');
+}
+function errorText(error){
+ const code=error.code||error.message;
+ const messages={
+ CONSENT_REQUIRED:four('먼저 기본 정보와 개인정보 수집 동의를 확인해주세요.','Review your profile and consent first.','请先确认基本信息和个人信息收集同意。','先に基本情報と同意を確認してください。'),
+ MERCHANT_INELIGIBLE:four('확인된 참여 소상공인 매장을 선택해주세요.','Choose a verified participating small business.','请选择已核实的参与小商户。','確認済みの参加小規模店を選んでください。'),
+ RATING_REQUIRED:four('별점을 선택해주세요.','Choose a rating.','请选择评分。','評価を選んでください。'),
+ CUSTOM_NAME_REQUIRED:four('직접 입력한 음식의 이름이 필요해요.','Your custom food needs a name.','请填写自选美食名称。','追加した料理の名前を入力してください。'),
+ SHEETS_RETRY:four('전송 확인에 실패했어요. 같은 제출번호로 다시 시도해주세요.','Confirmation failed. Retry with the same submission ID.','未确认提交，请使用同一提交编号重试。','送信を確認できません。同じ送信番号で再試行してください。'),
+ TABLE_LOCKED:four('제출한 식탁은 변경할 수 없어요.','A submitted table cannot be changed.','已提交的食桌无法修改。','送信済みの食卓は変更できません。'),
+ SHEETS_NOT_CONFIGURED:four('운영팀의 시트 연결 설정이 필요해요.','The operator needs to configure the sheet connection.','运营团队需要设置表格连接。','運営チームによるシート接続設定が必要です。'),
+ DIFFERENT_FOODS_REQUIRED:four('서로 다른 음식으로 채워주세요.','Choose different foods.','请选择不同的美食。','異なる料理を選んでください。'),
+ REVIEW_RECORDS:four('별점과 참여 매장 선택을 다시 확인해주세요.','Review the ratings and participating stores.','请检查评分和参与店铺。','評価と参加店を確認してください。')};
+ return tr(messages[code])||t('입력 내용과 연결을 확인해주세요.','Please check your inputs and connection.','请检查输入内容和网络连接。','入力内容と接続を確認してください。');
+}
 function render(){
   const sidebarCredit=document.querySelector('.nav small');
   if(sidebarCredit)sidebarCredit.textContent=COPYRIGHT;
-  document.documentElement.lang=S.lang;$('lang').textContent=S.lang==='ko'?'English':'한국어';
+  document.documentElement.lang=S.lang==='zh'?'zh-Hans':S.lang;
+  $('lang').setAttribute('aria-label',t('언어 선택','Language','选择语言','言語を選択'));
+  $('bk').setAttribute('aria-label',t('뒤로','Back','返回','戻る'));
+  $('lang').innerHTML=[['ko','한국어'],['en','English'],['zh','中文'],['ja','日本語']].map(([id,label])=>`<option value="${id}" ${S.lang===id?'selected':''}>${label}</option>`).join('');
   let body='',footer='';
   if(S.loadError){body=`<div class="error-screen"><h2>${t('잠시 연결을 확인해주세요','Let’s check the connection')}</h2><p>${esc(S.loadError)}</p><p class="small">${t('음식 목록과 집계를 위해 서버 연결이 필요해요.','The server is needed to load foods and submit counts.')}</p></div>`;footer=button(t('다시 연결','Try again'),'retry');}
   else if(S.screen==='start'){
-    body=`<h1>${t('나의 부산 한 상','My Busan Table')}</h1><p class="m">${t('부산에서 먹은 맛으로<br>나만의 한 상을 차려요.','Discover Busan through its food.<br>Fill a table with your own tastes.')}</p>${emptyPlate()}<div class="callout small">${t('내 취향에 맞는 첫 음식부터 시작해요.<br>먹고, 기록하고, 친구와 나누는 부산의 맛과 정.','Start with a food that fits your preferences.<br>Try it, record it and share a taste of Busan.')}</div><p class="debug-banner">${esc(COPYRIGHT)}</p>`;
+    body=`<h1>${t('나의 부산 한 상','My Busan Table')}</h1><p class="m">${t('부산에서 먹은 맛으로<br>나만의 한 상을 차려요.','Discover Busan through its food.<br>Fill a table with your own tastes.')}</p>${emptyPlate()}<div class="callout small">${t('내 취향에 맞는 첫 음식부터 시작해요.<br>먹고, 기록하고, 친구와 나누는 부산의 맛과 정.','Start with a food that fits your preferences.<br>Try it, record it and share a taste of Busan.')}</div><p class="prototype-note small">${t('프로토타입 안내: 사진은 기기에 보관하고, 동의한 설문·음식·별점은 식탁 제출 시에만 전송해요.','Prototype: photos stay on your device. Consented survey answers, foods and ratings are sent only when you submit your table.','原型说明：照片保存在本设备。同意提供的问卷、美食与评分仅在提交食桌时发送。','プロトタイプ：写真は端末に保存。同意したアンケート・料理・評価は食卓の送信時だけ送られます。')}</p>`;
     footer=button(t('첫 음식 추천받기','Find my first food'),'quiz-start')+link(t('음식 사전 먼저 보기','Explore the food guide'),'dictionary')+(S.state?.completed?link(t('내 식탁 이어가기','Continue my table'),'table'):'');
-  } else if(S.screen==='quiz') [body,footer]=quizPage();
+  } else if(S.screen==='profile') [body,footer]=profilePage();
+  else if(S.screen==='quiz') [body,footer]=quizPage();
   else if(S.screen==='recommendation') [body,footer]=recommendationPage();
   else if(S.screen==='dictionary') [body,footer]=dictionaryPage();
   else if(S.screen==='detail') [body,footer]=detailPage();
@@ -178,22 +230,22 @@ function render(){
   else if(S.screen==='goods') [body,footer]=goodsPage();
   else if(S.screen==='guide') [body,footer]=guidePage();
   else if(S.screen==='shared') [body,footer]=sharedPage();
-  $('bd').innerHTML=body;$('ft').innerHTML=footer;
+  $('bd').innerHTML=`<div class="page-content">${body}${footer?`<div class="page-actions">${footer}</div>`:''}<div class="page-scenery" aria-hidden="true"></div><p class="site-credit">${esc(COPYRIGHT)}</p></div>`;$('ft').innerHTML='';$('ft').hidden=true;
   $('bk').style.visibility=S.history.length||S.quiz>0&&S.screen==='quiz'||S.modal?'visible':'hidden';
   const nav=[['table',t('내 한 상','My table')],['dictionary',t('맛 사전','Food guide')],['guide',t('가이드','Guide')]];
   $('bottom').innerHTML=nav.map(([id,label])=>button(label,id,'',S.screen===id?'active':'')).join('');
   $('nv').innerHTML=[['my-start',t('시작','Start')],['quiz-start',t('취향 질문','Preferences')],['dictionary',t('음식 사전','Food guide')],['table',t('나의 한 상','My table')],['goods',t('굿즈 신청','Rewards')],['guide',t('이용 가이드','Guide')]].map(([id,label])=>button(label,id,'',S.screen===id?'on':'')).join('');
   $('sh').hidden=!S.modal;
   document.querySelectorAll('.hd,#bd,#ft,#bottom,.nav').forEach(el=>{el.inert=S.modal;});
-  if(S.modal){$('shb').innerHTML=`<div class="sheet-head"><h2 id="sheet-title">${t('기록할 음식 고르기','Choose a food to record')}</h2>${button('×','close-modal','','icon-button')}</div><p class="small muted">${t('음식 선택을 기록하면 식탁이 채워져요. 사진은 기기에만 보관돼요.','Record your food choice to fill a place. Photos stay only on your device.')}</p>${filters()}${foodCards(true)}`;}
+  if(S.modal){$('shb').innerHTML=`<div class="sheet-head"><h2 id="sheet-title">${t('기록할 음식 고르기','Choose a food to record')}</h2>${button('×','close-modal','','icon-button')}</div><p class="small muted">${t('음식 선택을 기록하면 식탁이 채워져요. 사진은 기기에만 보관돼요.','Record your food choice to fill a place. Photos stay only on your device.')}</p>${filters()}${foodCards(true)}${button(t('다른 음식 직접 입력','Add another food','手动添加其他美食','別の料理を追加'),'pick-custom','','btn secondary')}`;}
   else $('shb').innerHTML='';
   if(S.busy)document.querySelectorAll('.btn').forEach(el=>el.disabled=true);
 }
 function setDraft(fid,slot){
   if(S.draft?.preview)URL.revokeObjectURL(S.draft.preview);
   const old=S.state?.records.find(r=>r.slot===slot);
-  S.slot=slot;S.selected=fid;S.merchants=[];S.merchantSearched=false;
-  S.draft={food_id:fid,file:null,preview:'',file_kind:old?.file_kind||'photo',store_name:old?.store_name||'',store_address:old?.store_address||'',store_id:old?.store_id||'',merchant:old?.merchant||null,purchase_date:old?.purchase_date||'',amount_krw:String(old?.amount_krw??''),consent:false};
+  S.slot=slot;S.selected=fid;S.merchants=[];S.merchantCandidates=[];S.merchantSearched=false;
+  S.draft={food_id:fid,custom_name:old?.custom_name||S.share?.foods?.find(r=>r.food_id===fid)?.custom_name||'',rating:old?.rating||null,file:null,preview:'',file_kind:old?.file_kind||'photo',store_name:old?.store_name||'',store_address:old?.store_address||'',store_id:old?.store_id||'',merchant:old?.merchant||null,purchase_date:old?.purchase_date||'',amount_krw:String(old?.amount_krw??''),consent:false};
 }
 async function openSlot(slot){await ensureSession();S.slot=slot;const old=S.state.records.find(r=>r.slot===slot);if(old){setDraft(old.food_id,slot);go('proof');}else{S.filter='all';S.search='';S.modal=true;render();document.querySelector('.sheet').focus();}}
 async function copyText(text){
@@ -219,7 +271,7 @@ async function nextQuestion(){
   const q=questions()[S.quiz], value=q.key==='condition'?S.condition:S.answers[q.key];if(value===null)return;
   if(S.quiz===0&&S.condition!=='none'&&!S.answers.restrictions.length&&!S.answers.allergies.length&&!S.answers.other.trim()){toast(t('챙길 재료나 조건을 하나 이상 골라주세요.','Please select or enter at least one requirement.'));return;}
   if(S.quiz<5){S.quiz++;render();$('bd').scrollTop=0;return;}
-  if(S.answers.drink==='yes'&&!S.answers.adult){toast(t('성인 확인이 필요해요. 음식만 고르는 선택도 있어요.','Please confirm legal drinking age, or choose a food-only option.'));return;}
+  if(S.answers.drink==='yes'&&(!S.answers.adult||S.state?.profile?.age_band==='14_18')){toast(t('성인 확인이 필요해요. 음식만 고르는 선택도 있어요.','Please confirm legal drinking age, or choose a food-only option.'));return;}
   await ensureSession();S.recommendation=await api('/api/recommend',{method:'POST',body:JSON.stringify({...S.answers,language:S.lang})});S.state=await api('/api/state');await hydrateLocalPhotos();go('recommendation');
 }
 const photoURLs=new Map();
@@ -233,20 +285,14 @@ async function hydrateLocalPhotos(){
   }
 }
 async function saveRecord(){
-  const d=S.draft;if(!d.file||!d.consent||!d.store_name.trim()){toast(t('사진·가게명·저장 동의를 확인해주세요.','Add a local photo, restaurant name and consent.'));return;}
-  const previous=S.state.records.find(r=>r.slot===S.slot);
-  const rid=crypto.randomUUID();
-  await LocalPhotos.put(rid,d.file);
-  const payload={slot:S.slot,food_id:d.food_id,store_name:d.store_name,store_address:d.store_address,store_id:d.store_id,file_kind:d.file_kind,purchase_date:d.purchase_date,amount_krw:d.amount_krw.trim()?Number(d.amount_krw):null,consent:true};
-  try{
-    // The local adapter accepts our pre-saved photo ID; no request leaves this browser.
-    payload.id=rid;
-    S.state=await api('/api/records',{method:'POST',body:JSON.stringify(payload)});
-  }catch(error){await LocalPhotos.remove(rid).catch(()=>{});throw error;}
-  if(previous)await LocalPhotos.remove(previous.id).catch(()=>{});
-  await hydrateLocalPhotos();
-  URL.revokeObjectURL(d.preview);S.draft=null;S.history=S.history.filter(screen=>screen!=='proof');S.screen='table';S.modal=false;render();$('bd').scrollTop=0;
-  toast(t('사진과 식탁을 이 기기에 저장했어요. 제출 전에는 집계되지 않아요.','Photo and table saved on this device. Submit your table to count it.'));
+ const d=S.draft;if(!readyDraft()){toast(t('사진·음식 이름·별점·참여 매장·동의를 확인해주세요.','Check the photo, food name, rating, participating store and consent.','请检查照片、美食名称、评分、参与店铺和同意选项。','写真・料理名・評価・参加店・同意を確認してください。'));return;}
+ const previous=S.state.records.find(r=>r.slot===S.slot),rid=d.file?crypto.randomUUID():previous.id;
+ if(d.file)await LocalPhotos.put(rid,d.file);
+ const payload={id:rid,slot:S.slot,food_id:d.food_id,custom_name:d.food_id.startsWith('custom-')?d.custom_name.trim():'',rating:d.rating,adult_confirmed:d.food_id==='sanseong-makgeolli'&&S.answers.adult,store_id:d.store_id,store_name:d.merchant.name,store_address:d.merchant.address,merchant:d.merchant,file_kind:'photo',purchase_date:d.purchase_date,amount_krw:d.amount_krw.trim()?Number(d.amount_krw):null,consent:true};
+ try{S.state=await api('/api/records',{method:'POST',body:JSON.stringify(payload)});}catch(error){if(d.file)await LocalPhotos.remove(rid).catch(()=>{});throw error;}
+ if(previous&&previous.id!==rid)await LocalPhotos.remove(previous.id).catch(()=>{});
+ await hydrateLocalPhotos();if(d.preview)URL.revokeObjectURL(d.preview);S.draft=null;S.history=S.history.filter(x=>x!=='proof');S.screen='table';render();$('bd').scrollTop=0;
+ toast(t('사진과 식탁을 이 기기에 저장했어요. 제출 전에는 집계되지 않아요.','Photo and table saved on this device. Submit your table to count it.'));
 }
 async function action(action,value){
   switch(action){
@@ -254,7 +300,11 @@ async function action(action,value){
     case 'back':back();return;
     case 'language':S.lang=S.lang==='ko'?'en':'ko';localStorage.setItem('matta-language',S.lang);render();return;
     case 'my-start':history.replaceState(null,'',location.pathname);go('start');return;
-    case 'quiz-start':await ensureSession();S.quiz=0;go('quiz');return;
+    case 'quiz-start':await ensureSession();S.quiz=0;if(!S.state.profilePrompted){beginProfile('quiz');return;}go('quiz');return;
+    case 'edit-profile':if(S.state?.submission){toast(errorText({code:'TABLE_LOCKED'}));return;}await ensureSession();beginProfile('table');return;
+    case 'skip-profile':S.state=await api('/api/profile',{method:'POST',body:JSON.stringify({profile:null,consent:null})});go(S.afterProfile);return;
+    case 'save-profile':{const d=S.profileDraft;if(!d.consent||!d.country||!d.gender||!d.age_band||(d.country==='OTHER'&&!d.country_other.trim())){toast(t('정보와 동의 항목을 확인해주세요.','Complete the fields and consent.','请填写信息并确认同意。','項目と同意を確認してください。'));return;}if(d.age_band==='under14'){toast(t('14세 미만은 정보 제공 없이 둘러보기를 이용해주세요.','Visitors under 14 should continue without sharing details.','未满14岁者请使用不提供信息的浏览模式。','14歳未満の方は情報を提供せずに続けてください。'));return;}S.state=await api('/api/profile',{method:'POST',body:JSON.stringify({profile:{country:d.country==='OTHER'?d.country_other.trim():d.country,gender:d.gender,age_band:d.age_band},consent:{agreed:true,version:S.config.privacy.version,agreed_at:new Date().toISOString()}})});go(S.afterProfile);return;}
+    case 'pick-custom':setDraft('custom-'+crypto.randomUUID(),S.slot);go('proof');return;
     case 'answer':{
       const q=questions()[S.quiz];if(q.key==='condition'){S.condition=value;if(value==='none'){S.answers.restrictions=[];S.answers.allergies=[];S.answers.other='';}}
       else S.answers[q.key]=q.key==='spice'?Number(value):value;
@@ -286,10 +336,10 @@ async function action(action,value){
     case 'save-record':await saveRecord();return;
     case 'search-merchant':{
       if(S.draft.store_name.trim().length<2){toast(t('가게명을 두 글자 이상 입력해주세요.','Enter at least two characters of the restaurant name.'));return;}
-      const result=await api('/api/merchants?q='+encodeURIComponent(S.draft.store_name.trim()));S.merchants=result.items;S.merchantSearched=true;render();return;}
+      const result=await api('/api/merchants?q='+encodeURIComponent(S.draft.store_name.trim())+(S.draft.food_id.startsWith('custom-')?'':'&food_id='+encodeURIComponent(S.draft.food_id)));S.merchants=result.items;S.merchantCandidates=result.candidates||[];S.merchantSearched=true;render();return;}
     case 'merchant':{const m=S.merchants[Number(value)];S.draft.store_name=m.name;S.draft.store_address=m.address;S.draft.store_id=m.store_id;S.draft.merchant=m;S.merchantSearched=false;render();return;}
     case 'delete-record':if(confirm(t('이 자리의 사진과 기록을 삭제할까요?','Delete this photo and food record?'))){const deleted=S.state.records.find(r=>r.slot===Number(value));S.state=await api('/api/records/'+value,{method:'DELETE'});if(deleted)await LocalPhotos.remove(deleted.id);await hydrateLocalPhotos();go('table');}return;
-    case 'submit-table':S.state=await DeviceTable.submit(networkApi);await hydrateLocalPhotos();toast(t('음식 5개의 집계를 제출했어요.','Your five food choices have been counted.'));return;
+    case 'submit-table':if(!S.state.profile||!S.state.consent){beginProfile('table');return;}S.state=await DeviceTable.submit(networkApi,S.lang,S.answers.adult);await hydrateLocalPhotos();toast(t('음식 5개의 집계를 제출했어요.','Your five food choices have been counted.'));return;
     case 'submit-reward':S.state=DeviceTable.demoReward();await hydrateLocalPhotos();render();return;
     case 'share':{
       const result=await api('/api/share',{method:'POST',body:JSON.stringify({message:S.shareMessage})});S.sharePath=new URL(result.path,location.origin).href;render();
@@ -305,34 +355,38 @@ document.addEventListener('click',async e=>{
   const immediate=['camera','album','save-device','answer','filter','language','back','close-modal','copy-order','share'];
   const showBusy=!immediate.includes(el.dataset.action);
   try{if(showBusy){S.busy=true;document.querySelectorAll('.btn').forEach(b=>b.disabled=true);}await action(el.dataset.action,el.dataset.value);}
-  catch(error){toast(error.message);if(error.status===401){S.state=null;}}
+  catch(error){toast(errorText(error));if(error.status===401){S.state=null;}}
   finally{if(showBusy){S.busy=false;render();}}
 });
 document.addEventListener('input',e=>{
   const el=e.target;
+  if(el.dataset.profile&&S.profileDraft)S.profileDraft[el.dataset.profile]=el.type==='checkbox'?el.checked:el.value;
+  if(el.id==='rating'&&S.draft){S.draft.rating=Number(el.value);$('rating-stars').style.setProperty('--fill',Number(el.value)*20+'%');$('rating-value').textContent=Number(el.value).toFixed(1)+' / 5';el.setAttribute('aria-valuetext',Number(el.value).toFixed(1)+' / 5');const save=document.querySelector('[data-action="save-record"]');if(save)save.disabled=!readyDraft();}
   if(el.dataset.bind==='other')S.answers.other=el.value;
   if(el.dataset.bind==='shareMessage')S.shareMessage=el.value;
   if(el.dataset.bind==='shop-query')S.shopQuery=el.value;
   if(el.dataset.bind==='food-search'){S.search=el.value;$('food-results').innerHTML=foodCards();}
-  if(el.dataset.draft&&S.draft){S.draft[el.dataset.draft]=el.type==='checkbox'?el.checked:el.value;if(['store_name','store_address'].includes(el.dataset.draft)){S.draft.store_id='';S.draft.merchant=null;}const save=document.querySelector('[data-action="save-record"]');if(save)save.disabled=!S.draft.file||!S.draft.consent||!S.draft.store_name.trim();}
+  if(el.dataset.draft&&S.draft){S.draft[el.dataset.draft]=el.type==='checkbox'?el.checked:el.value;if(['store_name','store_address'].includes(el.dataset.draft)){S.draft.store_id='';S.draft.merchant=null;}const save=document.querySelector('[data-action="save-record"]');if(save)save.disabled=!readyDraft();}
   if(el.dataset.reward)S.reward[el.dataset.reward]=el.type==='checkbox'?el.checked:el.value;
 });
 document.addEventListener('change',async e=>{
   const el=e.target;
+  if(el.id==='lang'){S.lang=el.value;localStorage.setItem('matta-language',S.lang);render();return;}
+  if(el.dataset.profile&&S.profileDraft){S.profileDraft[el.dataset.profile]=el.type==='checkbox'?el.checked:el.value;if(el.dataset.profile==='country')render();}
   const toggle=(array,value,on)=>on?[...new Set([...array,value])]:array.filter(x=>x!==value);
   if(el.dataset.restriction)S.answers.restrictions=toggle(S.answers.restrictions,el.dataset.restriction,el.checked);
   if(el.dataset.allergy)S.answers.allergies=toggle(S.answers.allergies,el.dataset.allergy,el.checked);
-  if(['adult','research_consent'].includes(el.dataset.bind))S.answers[el.dataset.bind]=el.checked;
+  if(['adult','research_consent'].includes(el.dataset.bind)){S.answers[el.dataset.bind]=el.checked;const save=document.querySelector('[data-action="save-record"]');if(save)save.disabled=!readyDraft();}
   if(el.dataset.wish){if(el.checked&&S.reward.wishes.length>=2){el.checked=false;toast(t('최대 두 가지를 골라주세요.','Choose up to two designs.'));return;}S.reward.wishes=toggle(S.reward.wishes,el.dataset.wish,el.checked);}
   if(['camera-input','album-input'].includes(el.id)&&el.files?.[0]){
     try{S.busy=true;toast(t('사진을 준비하고 있어요.','Preparing your image…'));const blob=await compressImage(el.files[0]);if(S.draft.preview)URL.revokeObjectURL(S.draft.preview);S.draft.file=blob;S.draft.preview=URL.createObjectURL(blob);toast(t('사진을 선택했어요. 가게명과 동의를 확인하고 저장해주세요.','Photo selected. Add the restaurant and consent, then save.'));}
-    catch(error){toast(error.message);}finally{S.busy=false;render();}
+    catch(error){toast(errorText(error));}finally{S.busy=false;render();}
   }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.modal)closeModal();if(e.key==='Tab'&&S.modal){const items=[...$('sh').querySelectorAll('button:not(:disabled),input')];if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 async function boot(){
   try{
-    S.foods=await api('/api/foods');
+    [S.foods,S.config]=await Promise.all([api('/api/foods'),api('/api/config')]);
     try{S.state=await api('/api/state');await hydrateLocalPhotos();}catch(error){if(error.status!==401)throw error;}
     const shareToken=new URLSearchParams(location.search).get('table');
     if(shareToken){try{S.share=await api('/api/share/'+encodeURIComponent(shareToken));}catch{S.share=null;}S.screen='shared';}
