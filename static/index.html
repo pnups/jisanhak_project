@@ -4,13 +4,13 @@
 <meta name="theme-color" content="#fcf6e8"><meta name="description" content="Discover 12 Busan foods, record your visits and share your own Busan table.">
 <title>마따부산 · My Busan Table</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/base.css"><link rel="stylesheet" href="/static/app.css">
-<script defer src="/static/local-photos.js"></script><script defer src="/static/device-table.js"></script><script defer src="/static/app.js"></script>
+<link rel="stylesheet" href="/static/base.css?v=20261123-v2"><link rel="stylesheet" href="/static/app.css?v=20261123-v2">
+<script defer src="/static/local-photos.js?v=20261123-v2"></script><script defer src="/static/device-table.js?v=20261123-v2"></script><script defer src="/static/translations.js?v=20261123-v2"></script><script defer src="/static/app.js?v=20261123-v2"></script>
 </head><body>
 <div class="wrap">
   <aside class="nav"><h3>마따부산</h3><p>부산의 맛과 정<br>My Busan Table</p><div id="nv"></div><small>Prototype · 12 foods</small></aside>
   <main class="phone">
-    <header class="hd"><button class="back icon-button" id="bk" aria-label="Back" data-action="back">‹</button><span class="brand">마따부산</span><button id="lang" class="language" data-action="language">한국어</button></header>
+    <header class="hd"><button class="back icon-button" id="bk" aria-label="Back" data-action="back">‹</button><span class="brand">마따부산</span><select id="lang" class="language language-select" aria-label="Language"><option value="en">English</option></select></header>
     <div id="bd" tabindex="-1"><p class="m">Loading your Busan table…</p></div>
     <footer id="ft"></footer><nav id="bottom" class="bottom" aria-label="Main navigation"></nav>
     <div id="sh" class="overlay" hidden><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1"><div id="shb"></div></section></div>
