@@ -113,6 +113,7 @@ POLICY_VERSION = '2026-11-23-v2'
 LANGS = ['ko','en','zh','ja']
 _cache = {'at':0, 'rows':None}
 _registry_lock = asyncio.Lock()
+MERCHANT_LOOKUP_TIMEOUT = 2.0
 
 def settings():
     cfg=json.loads((ROOT/'settings.json').read_text(encoding='utf-8'))
@@ -181,8 +182,8 @@ def eligible(m):
 async def config():
     cfg=settings()
     try:
-        rows=await registry(); available=True
-    except HTTPException:
+        rows=await asyncio.wait_for(registry(),timeout=MERCHANT_LOOKUP_TIMEOUT); available=True
+    except (HTTPException,TimeoutError):
         rows=[]; available=False
     return {**cfg,'languages':LANGS,'registered_eligible_merchants':sum(eligible(m) for m in rows),
             'merchant_registry_available':available,'rating_scale':{'min':0.5,'max':5,'step':0.5}}
@@ -289,8 +290,8 @@ def candidates():
 
 @app.get('/api/merchants')
 async def merchants(q: str='',food_id: str=''):
-    try:rows=await registry()
-    except HTTPException:rows=[]
+    try:rows=await asyncio.wait_for(registry(),timeout=MERCHANT_LOOKUP_TIMEOUT)
+    except (HTTPException,TimeoutError):rows=[]
     q=q.strip()[:100].casefold()
     items=[m for m in rows if eligible(m) and (not q or q in (m['name']+' '+m['address']).casefold())
            and (not food_id or not m['food_ids'] or food_id in m['food_ids'])]

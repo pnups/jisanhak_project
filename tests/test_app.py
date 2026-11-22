@@ -74,6 +74,13 @@ class Features(unittest.TestCase):
  def test_manual_name_required(self):
   for r in self.payload['records']:r.update(store_id='manual-test',store_source='manual',store_name='   ')
   self.assertEqual(self.c.post('/api/submit',json=self.payload).status_code,422)
+ def test_slow_registry_does_not_block_public_search(self):
+  async def slow():
+   await server.asyncio.sleep(1)
+   return []
+  with patch.object(server,'registry',slow),patch.object(server,'MERCHANT_LOOKUP_TIMEOUT',.01):
+   config=self.c.get('/api/config');self.assertEqual(config.status_code,200);self.assertFalse(config.json()['merchant_registry_available'])
+   results=self.c.get('/api/merchants?q=국밥');self.assertEqual(results.status_code,200);self.assertGreater(len(results.json()['candidates']),0)
  def test_cross_origin(self):
   self.assertEqual(self.c.post('/api/submit',json=self.payload,headers={'Origin':'https://evil.example'}).status_code,403)
  def test_recommendations_still_exclude_pork(self):
