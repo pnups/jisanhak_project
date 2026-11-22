@@ -3,7 +3,9 @@
     "id": "jobang-nakji",
     "name": {
       "ko": "범일동 조방낙지",
-      "en": "Jobang Nakji"
+      "en": "Jobang Nakji",
+      "zh": "凡一洞 Jobang 辣炒章鱼",
+      "ja": "ジョバン・ナクチ"
     },
     "emoji": "🦑",
     "category": "main",
@@ -26,7 +28,9 @@
     ],
     "subtitle": {
       "ko": "조방 골목에서 만나는 매콤한 낙지 요리",
-      "en": "Spicy octopus from the Jobang neighbourhood"
+      "en": "Spicy octopus from the Jobang neighbourhood",
+      "zh": "Jobang 街区的香辣章鱼料理",
+      "ja": "ジョバン地区のピリ辛タコ料理"
     },
     "story": {
       "ko": [
@@ -42,19 +46,39 @@
         "Octopus cooks in a spicy sauce that is often eaten with rice.",
         "Nakgopsae adds tripe and shrimp; it is not the same ingredient combination.",
         "Explore how each restaurant gives this local dish its own flavour."
+      ],
+      "zh": [
+        "Jobang 这一釜山地名与过去的纺织工厂有关。",
+        "这一带的章鱼餐馆逐渐形成了当地的饮食特色。",
+        "章鱼在辣酱中煮熟，常配米饭食用。",
+        "낙곱새另外加入肠类和虾，与普通辣炒章鱼的配料不同。",
+        "可以比较各家餐馆不同的调味和口感。"
+      ],
+      "ja": [
+        "ジョバンは、かつての繊維工場に由来する釜山の地名です。",
+        "周辺のタコ料理店が、この地域の食の特色を育んできました。",
+        "タコを辛いタレで煮て、ご飯と一緒に味わいます。",
+        "ナッコプセは内臓とエビを加えた別の組み合わせです。",
+        "店ごとに異なる味付けや食感を楽しんでください。"
       ]
     },
     "notice": {
       "ko": "맵고 쫄깃한 낙지 요리입니다. 곱창·새우 추가 여부와 육수·양념 재료를 확인하세요.",
-      "en": "Spicy, chewy octopus. Check for added tripe or shrimp and ask about stock and sauce."
+      "en": "Spicy, chewy octopus. Check for added tripe or shrimp and ask about stock and sauce.",
+      "zh": "口感有嚼劲且偏辣。请确认是否加入肠类、虾，以及高汤和酱料的原料。",
+      "ja": "辛く、歯応えのあるタコ料理です。内臓やエビ、だしやタレの材料を確認してください。"
     },
     "area": {
       "ko": "범일동·조방 일대",
-      "en": "Beomil-dong / Jobang area"
+      "en": "Beomil-dong / Jobang area",
+      "zh": "凡一洞、Jobang 一带",
+      "ja": "凡一洞・ジョバン周辺"
     },
     "order": {
       "ko": "낙지볶음 주세요. 곱창이 들어가나요?",
-      "en": "Octopus, please. Does this version contain tripe?"
+      "en": "Octopus, please. Does this version contain tripe?",
+      "zh": "请来一份辣炒章鱼。里面有肠类吗？",
+      "ja": "タコ料理をください。内臓は入っていますか？"
     },
     "sources": [
       {
@@ -67,7 +91,9 @@
     "id": "milmyeon",
     "name": {
       "ko": "부산밀면",
-      "en": "Busan Milmyeon"
+      "en": "Busan Milmyeon",
+      "zh": "釜山小麦冷面",
+      "ja": "釜山ミルミョン"
     },
     "emoji": "🍜",
     "category": "main",
@@ -90,7 +116,9 @@
     ],
     "subtitle": {
       "ko": "차가운 육수와 쫄깃한 밀면의 만남",
-      "en": "Wheat noodles served refreshingly cold"
+      "en": "Wheat noodles served refreshingly cold",
+      "zh": "清凉的小麦冷面",
+      "ja": "冷たくさっぱりした小麦麺"
     },
     "story": {
       "ko": [
@@ -106,19 +134,39 @@
         "Broth milmyeon and spicy mixed milmyeon offer different experiences.",
         "Each shop develops its own balance of stock and seasoning.",
         "Mix the seasoning gradually to find the flavour you enjoy."
+      ],
+      "zh": [
+        "小麦冷面是釜山具有代表性的冷面料理。",
+        "用小麦和淀粉制成的面条，搭配冷汤或拌酱食用。",
+        "汤冷面和辣拌冷面的风味不同。",
+        "每家店都有自己的高汤与调味比例。",
+        "逐渐拌入调料，找到适合自己的味道。"
+      ],
+      "ja": [
+        "ミルミョンは釜山を代表する冷たい麺料理の一つです。",
+        "小麦とでんぷんの麺を、冷たいスープやタレで味わいます。",
+        "スープ入りと辛い混ぜ麺では、異なる味が楽しめます。",
+        "店ごとに、だしと味付けのバランスが異なります。",
+        "調味料を少しずつ混ぜて、好みの味を探してください。"
       ]
     },
     "notice": {
       "ko": "추천 기준은 물밀면입니다. 차갑게 제공되며 고기 육수·달걀·고추양념을 확인하세요.",
-      "en": "Our matching uses the cold broth version. Check meat stock, egg and chilli seasoning."
+      "en": "Our matching uses the cold broth version. Check meat stock, egg and chilli seasoning.",
+      "zh": "推荐以冷汤版本为准。请确认肉汤、鸡蛋和辣味调料。",
+      "ja": "おすすめは冷たいスープ入りを基準にしています。肉だし、卵、辛味調味料を確認してください。"
     },
     "area": {
       "ko": "부산 전역의 밀면 전문점",
-      "en": "Milmyeon shops across Busan"
+      "en": "Milmyeon shops across Busan",
+      "zh": "釜山各地的小麦冷面店",
+      "ja": "釜山市内のミルミョン店"
     },
     "order": {
       "ko": "물밀면 주세요. 매운 양념은 따로 주세요.",
-      "en": "Cold broth milmyeon, please. Chilli seasoning on the side, please."
+      "en": "Cold broth milmyeon, please. Chilli seasoning on the side, please.",
+      "zh": "请来一份汤冷面，辣酱另放。",
+      "ja": "スープ入りのミルミョンをください。辛い調味料は別添えにしてください。"
     },
     "sources": [
       {
@@ -131,7 +179,9 @@
     "id": "ssiat-hotteok",
     "name": {
       "ko": "씨앗호떡",
-      "en": "Ssiat Hotteok"
+      "en": "Ssiat Hotteok",
+      "zh": "籽仁糖饼",
+      "ja": "シアホットク"
     },
     "emoji": "🥮",
     "category": "snack",
@@ -154,7 +204,9 @@
     ],
     "subtitle": {
       "ko": "손에 쥐고 즐기는 부산의 달콤한 길거리 간식",
-      "en": "A sweet, seed-filled street snack"
+      "en": "A sweet, seed-filled street snack",
+      "zh": "香甜的籽仁街头小吃",
+      "ja": "種が入った甘い屋台のおやつ"
     },
     "story": {
       "ko": [
@@ -170,19 +222,39 @@
         "Chewy dough and nutty seeds bring contrasting textures to each bite.",
         "Stopping for one is part of exploring Busan's market streets.",
         "Enjoy it warm as a small introduction to the city's street food."
+      ],
+      "zh": [
+        "籽仁糖饼是南浦洞一带常见的街头小吃。",
+        "煎好的饼被切开，填入籽仁和甜馅。",
+        "有嚼劲的饼皮与香脆的籽仁形成不同口感。",
+        "边逛釜山市场边买一份，也是体验街区的方法。",
+        "趁热品尝，作为认识釜山街头饮食的起点。"
+      ],
+      "ja": [
+        "シアホットクは南浦洞周辺で親しまれる屋台のおやつです。",
+        "焼いた生地を開き、種や甘い具を詰めます。",
+        "もちっとした生地と香ばしい種の食感が楽しめます。",
+        "市場の通りを歩きながら、一つ買ってみるのも楽しみ方です。",
+        "温かいうちに、釜山の屋台の味を体験してください。"
       ]
     },
     "notice": {
       "ko": "속의 설탕이 매우 뜨거울 수 있어요. 씨앗·견과류 종류와 반죽·조리유를 확인하세요.",
-      "en": "The sugar filling can be very hot. Check the seeds, nuts, dough and cooking fat."
+      "en": "The sugar filling can be very hot. Check the seeds, nuts, dough and cooking fat.",
+      "zh": "糖馅可能很烫。请确认籽仁、坚果、面团和烹调用油。",
+      "ja": "砂糖の具は熱い場合があります。種、ナッツ、生地、調理油を確認してください。"
     },
     "area": {
       "ko": "남포동·BIFF광장 일대",
-      "en": "Nampo-dong / BIFF Square"
+      "en": "Nampo-dong / BIFF Square",
+      "zh": "南浦洞、BIFF广场",
+      "ja": "南浦洞・BIFF広場"
     },
     "order": {
       "ko": "씨앗호떡 하나 주세요. 어떤 견과류가 들어가나요?",
-      "en": "One seed hotteok, please. Which nuts does it contain?"
+      "en": "One seed hotteok, please. Which nuts does it contain?",
+      "zh": "请来一个籽仁糖饼。里面有哪些坚果？",
+      "ja": "シアホットクを一つください。どんなナッツが入っていますか？"
     },
     "sources": [
       {
@@ -195,7 +267,9 @@
     "id": "jaecheopguk",
     "name": {
       "ko": "사상 삼락동 재첩국",
-      "en": "Samnak Jaecheopguk"
+      "en": "Samnak Jaecheopguk",
+      "zh": "三乐蚬子汤",
+      "ja": "三楽洞のシジミスープ"
     },
     "emoji": "🥣",
     "category": "main",
@@ -218,7 +292,9 @@
     ],
     "subtitle": {
       "ko": "낙동강변의 음식 풍경을 담은 재첩국",
-      "en": "Small clam soup by the Nakdong River"
+      "en": "Small clam soup by the Nakdong River",
+      "zh": "洛东江边的小蚬子清汤",
+      "ja": "洛東江のそばで味わうシジミのスープ"
     },
     "story": {
       "ko": [
@@ -234,19 +310,39 @@
         "Small clam pieces are eaten with spoonfuls of hot broth.",
         "Some meals arrive with rice and several side dishes.",
         "Discover a riverside food tradition alongside Busan's better-known sea."
+      ],
+      "zh": [
+        "三乐洞在洛东江附近有供应蚬子料理的餐馆。",
+        "蚬子汤是用小型淡水贝类熬成的清汤。",
+        "用汤匙连同热汤一起品尝小蚬肉。",
+        "有些套餐会配米饭和几种小菜。",
+        "除了熟悉的海洋，也可以认识釜山的江畔饮食。"
+      ],
+      "ja": [
+        "三楽洞には、洛東江の近くで貝料理を出す店があります。",
+        "チェチョプククは、小さな淡水の貝を使った澄んだスープです。",
+        "熱いスープと小さな貝の身を、スプーンで味わいます。",
+        "ご飯や数種類のおかずが付く場合もあります。",
+        "海だけでなく、釜山の川辺の食文化にも触れてみてください。"
       ]
     },
     "notice": {
       "ko": "조개가 들어갑니다. 곁들임 반찬의 생선·양념과 추가 육수도 별도로 확인하세요.",
-      "en": "Contains clams. Side dishes may include fish and other ingredients; check the stock too."
+      "en": "Contains clams. Side dishes may include fish and other ingredients; check the stock too.",
+      "zh": "含贝类。小菜可能含鱼或其他原料，也请确认汤底。",
+      "ja": "貝類を含みます。おかずの魚などの材料と、だしも確認してください。"
     },
     "area": {
       "ko": "사상구 삼락동 재첩국 거리",
-      "en": "Samnak-dong clam soup area, Sasang-gu"
+      "en": "Samnak-dong clam soup area, Sasang-gu",
+      "zh": "沙上区三乐洞蚬子汤街区",
+      "ja": "沙上区・三楽洞の貝スープ店周辺"
     },
     "order": {
       "ko": "재첩국 주세요. 다른 육수도 들어가나요?",
-      "en": "Clam soup, please. Is any other stock added?"
+      "en": "Clam soup, please. Is any other stock added?",
+      "zh": "请来一份蚬子汤。还加入了其他高汤吗？",
+      "ja": "シジミのスープをください。他のだしも入っていますか？"
     },
     "sources": [
       {
@@ -259,7 +355,9 @@
     "id": "dwaeji-gukbap",
     "name": {
       "ko": "돼지국밥",
-      "en": "Dwaeji Gukbap"
+      "en": "Dwaeji Gukbap",
+      "zh": "猪肉汤饭",
+      "ja": "テジクッパ"
     },
     "emoji": "🍲",
     "category": "main",
@@ -282,7 +380,9 @@
     ],
     "subtitle": {
       "ko": "국과 밥으로 만나는 부산의 든든한 식사",
-      "en": "Pork soup and rice, a Busan favourite"
+      "en": "Pork soup and rice, a Busan favourite",
+      "zh": "釜山人喜爱的猪肉汤饭",
+      "ja": "釜山で親しまれる豚肉のスープとご飯"
     },
     "story": {
       "ko": [
@@ -298,19 +398,39 @@
         "The city's soup shops vary in their broth and choice of meat cuts.",
         "Chilli paste and salted shrimp are often offered to adjust the flavour.",
         "Taste the broth first, then season it to suit your own palate."
+      ],
+      "zh": [
+        "猪肉汤饭是釜山人日常喜爱的料理。",
+        "猪肉片放入猪肉高汤中，米饭可在汤里或另外盛放。",
+        "不同店家的高汤与肉的部位各有特色。",
+        "辣酱和虾酱常用来调整味道。",
+        "先尝原汤，再按自己的口味逐渐调味。"
+      ],
+      "ja": [
+        "テジクッパは、釜山で日常的に親しまれる料理です。",
+        "豚肉のだしに肉が入り、ご飯は中に入る場合と別添えの場合があります。",
+        "店ごとに、だしや使う肉の部位が異なります。",
+        "辛い薬味やアミの塩辛で、味を調整することができます。",
+        "まずスープを味わい、少しずつ好みの味にしてください。"
       ]
     },
     "notice": {
       "ko": "돼지고기와 돼지 육수가 들어갑니다. 새우젓과 다대기는 별도 재료입니다. 내장이 없는 메뉴인지 확인할 수 있어요.",
-      "en": "Contains pork and pork stock. Salted shrimp and chilli paste add other ingredients; ask about offal."
+      "en": "Contains pork and pork stock. Salted shrimp and chilli paste add other ingredients; ask about offal.",
+      "zh": "含猪肉和猪肉高汤。请确认虾酱、辣酱及内脏的使用情况。",
+      "ja": "豚肉と豚肉のだしを含みます。アミの塩辛、辛い薬味、内臓の有無を確認してください。"
     },
     "area": {
       "ko": "서면·초량 등 부산 전역",
-      "en": "Seomyeon, Choryang and across Busan"
+      "en": "Seomyeon, Choryang and across Busan",
+      "zh": "西面、草梁及釜山各地",
+      "ja": "西面・草梁など釜山市内"
     },
     "order": {
       "ko": "돼지국밥 주세요. 다대기와 새우젓은 따로 주세요.",
-      "en": "Pork soup with rice, please. Chilli paste and salted shrimp on the side."
+      "en": "Pork soup with rice, please. Chilli paste and salted shrimp on the side.",
+      "zh": "请来一份猪肉汤饭，辣酱和虾酱另放。",
+      "ja": "テジクッパをください。辛い薬味とアミの塩辛は別添えにしてください。"
     },
     "sources": [
       {
@@ -323,7 +443,9 @@
     "id": "sanseong-makgeolli",
     "name": {
       "ko": "금정산성막걸리",
-      "en": "Geumjeongsanseong Makgeolli"
+      "en": "Geumjeongsanseong Makgeolli",
+      "zh": "金井山城米酒",
+      "ja": "金井山城マッコリ"
     },
     "emoji": "🍶",
     "category": "drink",
@@ -341,7 +463,9 @@
     ],
     "subtitle": {
       "ko": "산성마을의 누룩과 발효 문화를 만나는 전통주",
-      "en": "A fermented rice drink from Sanseong Village"
+      "en": "A fermented rice drink from Sanseong Village",
+      "zh": "山城村的发酵米酒",
+      "ja": "山城村に伝わる発酵した米のお酒"
     },
     "story": {
       "ko": [
@@ -357,19 +481,39 @@
         "Rice, nuruk and water ferment to develop its distinctive flavour.",
         "Pairing it with food is one way to explore the area's fermentation culture.",
         "You can complete every table mission without choosing alcohol."
+      ],
+      "zh": [
+        "山城村保留着制作传统发酵酒曲的习惯。",
+        "金井山城米酒是与这一传统相连的当地酒类。",
+        "米、酒曲和水发酵后，形成独特的风味。",
+        "搭配食物品尝，也是认识当地发酵文化的方法。",
+        "即使不选酒类，也能完成所有食桌任务。"
+      ],
+      "ja": [
+        "山城村には、発酵に使うヌルクを作る伝統があります。",
+        "金井山城マッコリは、その伝統につながる地域のお酒です。",
+        "米、ヌルク、水を発酵させ、独特の風味を生み出します。",
+        "食事と合わせて、地域の発酵文化を味わうこともできます。",
+        "お酒を選ばなくても、すべての食卓ミッションを完了できます。"
       ]
     },
     "notice": {
       "ko": "알코올이 들어간 술입니다. 제품의 도수와 원재료를 확인하세요. 성인만 선택할 수 있습니다.",
-      "en": "This is alcohol. Check the bottle for its alcohol content and ingredients. Adults only."
+      "en": "This is alcohol. Check the bottle for its alcohol content and ingredients. Adults only.",
+      "zh": "这是含酒精饮品。请查看瓶身的酒精度和配料，仅限达到法定饮酒年龄者。",
+      "ja": "アルコール飲料です。ラベルで度数や原材料を確認してください。法定飲酒年齢の方のみ。"
     },
     "area": {
       "ko": "금정산성마을 및 판매점",
-      "en": "Sanseong Village and stockists"
+      "en": "Sanseong Village and stockists",
+      "zh": "山城村及销售店",
+      "ja": "山城村および取扱店"
     },
     "order": {
       "ko": "금정산성막걸리 있나요? 도수가 얼마인가요?",
-      "en": "Do you have Geumjeongsanseong makgeolli? What is its alcohol content?"
+      "en": "Do you have Geumjeongsanseong makgeolli? What is its alcohol content?",
+      "zh": "有金井山城米酒吗？酒精度是多少？",
+      "ja": "金井山城マッコリはありますか？アルコール度数は何度ですか？"
     },
     "sources": [
       {
@@ -386,7 +530,9 @@
     "id": "dongnae-pajeon",
     "name": {
       "ko": "동래파전",
-      "en": "Dongnae Pajeon"
+      "en": "Dongnae Pajeon",
+      "zh": "东莱葱饼",
+      "ja": "東莱パジョン"
     },
     "emoji": "🥞",
     "category": "main",
@@ -410,7 +556,9 @@
     ],
     "subtitle": {
       "ko": "동래의 이름을 이어온 파와 해산물의 부침",
-      "en": "A scallion and seafood pancake associated with Dongnae"
+      "en": "A scallion and seafood pancake associated with Dongnae",
+      "zh": "东莱的葱与海鲜煎饼",
+      "ja": "東莱の名前を持つネギと海鮮のチヂミ"
     },
     "story": {
       "ko": [
@@ -426,19 +574,39 @@
         "Recipes vary, including thick pancakes with a soft texture.",
         "Divide it into bite-sized pieces and add dipping sauce to taste.",
         "Discover how a neighbourhood's name lives on through its food."
+      ],
+      "zh": [
+        "东莱葱饼以釜山东莱地区命名。",
+        "大葱与海鲜和面糊一起煎制。",
+        "配方因店而异，也有厚实柔软的版本。",
+        "切成一口大小，按喜好蘸酱品尝。",
+        "从食物中感受一个地区名字的延续。"
+      ],
+      "ja": [
+        "東莱パジョンは、釜山の東莱地区の名を持つ料理です。",
+        "ネギと海鮮を生地に合わせて焼き上げます。",
+        "厚く柔らかな食感のものなど、作り方は店によって異なります。",
+        "食べやすく分け、好みの量のタレで味わってください。",
+        "料理を通して、地域の名前が受け継がれる様子に触れてみてください。"
       ]
     },
     "notice": {
       "ko": "일반 채소전이 아닙니다. 해산물·달걀·반죽과 고기 사용 여부를 확인하세요.",
-      "en": "This is not simply a vegetable pancake. Check seafood, egg, batter and any added meat."
+      "en": "This is not simply a vegetable pancake. Check seafood, egg, batter and any added meat.",
+      "zh": "并非单纯的蔬菜饼。请确认海鲜、鸡蛋、面糊及是否加肉。",
+      "ja": "野菜だけのチヂミではありません。海鮮、卵、生地、肉の有無を確認してください。"
     },
     "area": {
       "ko": "동래 일대",
-      "en": "Dongnae area"
+      "en": "Dongnae area",
+      "zh": "东莱地区",
+      "ja": "東莱周辺"
     },
     "order": {
       "ko": "동래파전 주세요. 해산물과 고기 종류를 알려주세요.",
-      "en": "Dongnae pajeon, please. What seafood and meat does it contain?"
+      "en": "Dongnae pajeon, please. What seafood and meat does it contain?",
+      "zh": "请来一份东莱葱饼。里面有哪些海鲜或肉类？",
+      "ja": "東莱パジョンをください。どんな海鮮や肉が入っていますか？"
     },
     "sources": [
       {
@@ -451,7 +619,9 @@
     "id": "busan-eomuk",
     "name": {
       "ko": "어묵과 물떡",
-      "en": "Busan Eomuk & Multteok"
+      "en": "Busan Eomuk & Multteok",
+      "zh": "釜山鱼糕与汤年糕",
+      "ja": "釜山おでんとムルトク"
     },
     "emoji": "🍢",
     "category": "snack",
@@ -476,7 +646,9 @@
     ],
     "subtitle": {
       "ko": "같은 국물에서 만나는 어묵과 쫄깃한 물떡",
-      "en": "Fish cake and chewy rice cake, together in warm broth"
+      "en": "Fish cake and chewy rice cake, together in warm broth",
+      "zh": "热汤中的鱼糕和软糯年糕",
+      "ja": "温かいだしで味わう練り物とお餅"
     },
     "story": {
       "ko": [
@@ -492,19 +664,39 @@
         "Busan market stalls serve fish cake skewers and long rice cakes in warm broth.",
         "Multteok is a rice cake softened in the broth for a tender, chewy bite.",
         "Compare the different textures of fish cake and rice cake in the same warming broth."
+      ],
+      "zh": [
+        "釜山鱼糕随着当地鱼类加工饮食产业一起发展。",
+        "鱼肉泥被制成形状与口感各异的鱼糕。",
+        "釜山市场摊位会把鱼糕串和长条年糕放入热汤。",
+        "汤年糕在汤中煮软，口感柔韧有嚼劲。",
+        "在同一碗暖汤中比较鱼糕和年糕的口感。"
+      ],
+      "ja": [
+        "釜山おでんは、地域の魚の加工産業とともに育まれてきました。",
+        "魚のすり身を、形や食感が異なる練り物にします。",
+        "市場の屋台では、串に刺した練り物と長い餅を温かいだしで出します。",
+        "ムルトクは、だしで柔らかくなった弾力のあるお餅です。",
+        "同じだしの中で、練り物とお餅の食感を比べてみてください。"
       ]
     },
     "notice": {
       "ko": "어묵에는 생선이 들어갑니다. 어묵의 밀·달걀·속재료와 물떡의 원재료, 함께 쓰는 육수를 확인하세요.",
-      "en": "Fish cake contains fish. Check its wheat, egg and fillings, the rice cake ingredients and the shared broth."
+      "en": "Fish cake contains fish. Check its wheat, egg and fillings, the rice cake ingredients and the shared broth.",
+      "zh": "鱼糕含鱼。请确认小麦、鸡蛋、馅料、年糕原料及共用汤底。",
+      "ja": "練り物には魚が入ります。小麦、卵、具、餅の原料、共通のだしを確認してください。"
     },
     "area": {
       "ko": "부평·남포 시장 및 부산 전역",
-      "en": "Bupyeong / Nampo markets and across Busan"
+      "en": "Bupyeong / Nampo markets and across Busan",
+      "zh": "富平、南浦市场及釜山各地",
+      "ja": "富平・南浦の市場など釜山市内"
     },
     "order": {
       "ko": "어묵과 물떡 주세요. 어묵과 국물에는 어떤 재료가 들어가나요?",
-      "en": "Fish cake and rice cake, please. What ingredients are in the fish cake and broth?"
+      "en": "Fish cake and rice cake, please. What ingredients are in the fish cake and broth?",
+      "zh": "请来鱼糕和年糕。鱼糕和汤底有哪些原料？",
+      "ja": "おでんとムルトクをください。練り物とだしの材料は何ですか？"
     },
     "sources": [
       {
@@ -521,7 +713,9 @@
     "id": "bibim-dangmyeon",
     "name": {
       "ko": "비빔당면",
-      "en": "Bibim Dangmyeon"
+      "en": "Bibim Dangmyeon",
+      "zh": "拌粉条",
+      "ja": "ビビムタンミョン"
     },
     "emoji": "🍝",
     "category": "snack",
@@ -544,7 +738,9 @@
     ],
     "subtitle": {
       "ko": "부산 시장에서 비벼 먹는 당면 한 접시",
-      "en": "Mixed glass noodles from Busan's market stalls"
+      "en": "Mixed glass noodles from Busan's market stalls",
+      "zh": "釜山市场里的拌粉条",
+      "ja": "釜山の市場で味わう混ぜ春雨"
     },
     "story": {
       "ko": [
@@ -560,19 +756,39 @@
         "Chewy noodles meet vegetables and, in some versions, fish cake.",
         "It is a dish often enjoyed at small seats inside the markets.",
         "Mix the toppings through the noodles to discover their combined flavour."
+      ],
+      "zh": [
+        "拌粉条与釜山的市场饮食紧密相连。",
+        "煮熟的粉条拌入配菜和调料。",
+        "有嚼劲的粉条搭配蔬菜，有些版本也加入鱼糕。",
+        "人们常坐在市场内的小座位上享用。",
+        "把配菜和粉条拌匀，尝试它们融合后的味道。"
+      ],
+      "ja": [
+        "ビビムタンミョンは、釜山の市場の食文化に結びついた料理です。",
+        "ゆでた春雨に具や調味料を混ぜます。",
+        "弾力のある春雨に野菜が合わさり、練り物が入る場合もあります。",
+        "市場の中の小さな席で味わうことも多い料理です。",
+        "具と春雨をよく混ぜて、合わさった風味を楽しんでください。"
       ]
     },
     "notice": {
       "ko": "당면이라도 비건·글루텐프리를 보장하지 않습니다. 어묵·간장·육수와 양념을 확인하세요.",
-      "en": "Glass noodles do not guarantee vegan or gluten-free food. Check fish cake, soy sauce, stock and seasoning."
+      "en": "Glass noodles do not guarantee vegan or gluten-free food. Check fish cake, soy sauce, stock and seasoning.",
+      "zh": "粉条不代表一定纯素或无麸质。请确认鱼糕、酱油、高汤和调料。",
+      "ja": "春雨でも、ヴィーガンやグルテンフリーとは限りません。練り物、醤油、だし、調味料を確認してください。"
     },
     "area": {
       "ko": "부평·국제시장 일대",
-      "en": "Bupyeong / Gukje Market area"
+      "en": "Bupyeong / Gukje Market area",
+      "zh": "富平、国际市场一带",
+      "ja": "富平・国際市場周辺"
     },
     "order": {
       "ko": "비빔당면 주세요. 매운 양념은 따로 주세요.",
-      "en": "Mixed glass noodles, please. Chilli seasoning on the side."
+      "en": "Mixed glass noodles, please. Chilli seasoning on the side.",
+      "zh": "请来一份拌粉条，辣味调料另放。",
+      "ja": "ビビムタンミョンをください。辛い調味料は別添えにしてください。"
     },
     "sources": [
       {
@@ -585,7 +801,9 @@
     "id": "multteok-yubu",
     "name": {
       "ko": "유부주머니",
-      "en": "Yubu Pouches"
+      "en": "Yubu Pouches",
+      "zh": "油豆腐福袋",
+      "ja": "油揚げの巾着"
     },
     "emoji": "🥟",
     "category": "snack",
@@ -610,7 +828,9 @@
     ],
     "subtitle": {
       "ko": "유부 안에 당면과 채소를 채운 따뜻한 시장 간식",
-      "en": "Fried tofu pouches filled with glass noodles and vegetables"
+      "en": "Fried tofu pouches filled with glass noodles and vegetables",
+      "zh": "装着粉条与蔬菜的油豆腐袋",
+      "ja": "春雨や野菜が詰まった油揚げの巾着"
     },
     "story": {
       "ko": [
@@ -626,19 +846,39 @@
         "The tofu is gathered into a pouch and cooked in broth.",
         "Opening the pouch lets its filling mingle with the broth.",
         "Enjoy the savoury tofu together with the chewy glass noodles."
+      ],
+      "zh": [
+        "油豆腐福袋是釜山市场里的暖胃小吃。",
+        "薄油豆腐里包入粉条、蔬菜等配料。",
+        "把豆腐皮收口成袋，在汤中煮熟。",
+        "打开福袋，里面的配料便与汤汁融合。",
+        "一起品尝豆腐的咸香与粉条的嚼劲。"
+      ],
+      "ja": [
+        "油揚げの巾着は、釜山の市場で出会う温かい軽食です。",
+        "薄い油揚げに、春雨や野菜などの具を詰めます。",
+        "口を閉じて巾着にし、だしで煮ます。",
+        "巾着を開くと、具とだしが合わさります。",
+        "香ばしい油揚げと、弾力のある春雨を一緒に味わってください。"
       ]
     },
     "notice": {
       "ko": "유부에는 대두가 들어갑니다. 당면·채소 외에 들어가는 속재료와 육수를 확인하세요. 속과 국물이 뜨거울 수 있어요.",
-      "en": "Fried tofu contains soy. Check the filling and broth for ingredients beyond glass noodles and vegetables. The filling and broth can be hot."
+      "en": "Fried tofu contains soy. Check the filling and broth for ingredients beyond glass noodles and vegetables. The filling and broth can be hot.",
+      "zh": "油豆腐含大豆。请确认馅料及汤底是否还有其他原料，内部可能很烫。",
+      "ja": "油揚げには大豆が含まれます。春雨や野菜以外の具、だしを確認してください。中身は熱い場合があります。"
     },
     "area": {
       "ko": "부평깡통시장 등 시장 일대",
-      "en": "Bupyeong Kkangtong Market and other markets"
+      "en": "Bupyeong Kkangtong Market and other markets",
+      "zh": "富平罐头市场等市场",
+      "ja": "富平カントン市場など"
     },
     "order": {
       "ko": "유부주머니 주세요. 속재료와 국물은 무엇으로 만드나요?",
-      "en": "A tofu pouch, please. What is in the filling and broth?"
+      "en": "A tofu pouch, please. What is in the filling and broth?",
+      "zh": "请来一个油豆腐福袋。馅和汤里有什么？",
+      "ja": "油揚げの巾着をください。具とだしの材料は何ですか？"
     },
     "sources": [
       {
@@ -651,7 +891,9 @@
     "id": "gupo-guksu",
     "name": {
       "ko": "구포국수",
-      "en": "Gupo Guksu"
+      "en": "Gupo Guksu",
+      "zh": "龟浦面条",
+      "ja": "亀浦ククス"
     },
     "emoji": "🍜",
     "category": "main",
@@ -676,7 +918,9 @@
     ],
     "subtitle": {
       "ko": "구포의 국수 만드는 문화를 잇는 소박한 식사",
-      "en": "A simple noodle meal linked to Gupo's noodle-making tradition"
+      "en": "A simple noodle meal linked to Gupo's noodle-making tradition",
+      "zh": "连接龟浦制面传统的朴素一餐",
+      "ja": "亀浦の製麺文化につながる素朴な麺"
     },
     "story": {
       "ko": [
@@ -692,19 +936,39 @@
         "Cooked noodles are served with anchovy broth and simple garnishes.",
         "The focus is the combination of noodles and stock rather than heavy sauce.",
         "This meal connects a local food-making tradition with everyday eating."
+      ],
+      "zh": [
+        "龟浦面条与釜山北部龟浦的制面业相连。",
+        "当地制作和晾晒面条的技术，形成了独特的特色。",
+        "煮熟的面条配凤尾鱼高汤和简单配菜。",
+        "比起浓重酱料，更注重面条与高汤的搭配。",
+        "这一餐把当地制作食物的传统与日常饮食连接起来。"
+      ],
+      "ja": [
+        "亀浦ククスは、釜山北部の亀浦の製麺業に結びついています。",
+        "麺を作り、乾燥させる地域の技術が、その特色を育みました。",
+        "ゆでた麺を、煮干しのだしとシンプルな具で味わいます。",
+        "濃いタレよりも、麺とだしの組み合わせを楽しむ料理です。",
+        "地域の食づくりの伝統と、毎日の食事を結ぶ一杯です。"
       ]
     },
     "notice": {
       "ko": "밀 국수이며 보통 멸치 육수를 씁니다. 고명·양념과 추가 육수의 재료를 확인하세요.",
-      "en": "Wheat noodles, usually with anchovy broth. Check garnishes, seasoning and any additional stock."
+      "en": "Wheat noodles, usually with anchovy broth. Check garnishes, seasoning and any additional stock.",
+      "zh": "通常为小麦面和凤尾鱼高汤。请确认配菜、调料及额外高汤。",
+      "ja": "小麦の麺に、通常は煮干しのだしを使います。具、調味料、追加のだしを確認してください。"
     },
     "area": {
       "ko": "북구 구포시장 일대",
-      "en": "Gupo Market area, Buk-gu"
+      "en": "Gupo Market area, Buk-gu",
+      "zh": "北区龟浦市场一带",
+      "ja": "北区・亀浦市場周辺"
     },
     "order": {
       "ko": "구포국수 주세요. 육수와 고명에 무엇이 들어가나요?",
-      "en": "Gupo noodles, please. What is in the broth and garnishes?"
+      "en": "Gupo noodles, please. What is in the broth and garnishes?",
+      "zh": "请来一份龟浦面条。高汤和配菜里有什么？",
+      "ja": "亀浦ククスをください。だしと具の材料は何ですか？"
     },
     "sources": [
       {
@@ -717,7 +981,9 @@
     "id": "busan-wandang",
     "name": {
       "ko": "부산완당",
-      "en": "Busan Wandang"
+      "en": "Busan Wandang",
+      "zh": "釜山云吞",
+      "ja": "釜山ワンダン"
     },
     "emoji": "🥟",
     "category": "main",
@@ -742,7 +1008,9 @@
     ],
     "subtitle": {
       "ko": "얇은 피에 담긴 남포동의 부드러운 맛",
-      "en": "Delicate dumplings associated with Nampo-dong"
+      "en": "Delicate dumplings associated with Nampo-dong",
+      "zh": "与南浦洞相连的薄皮小馄饨",
+      "ja": "南浦洞で親しまれる薄皮の小さなワンタン"
     },
     "story": {
       "ko": [
@@ -758,19 +1026,39 @@
         "The delicate dumplings are served in hot broth.",
         "Some menus add noodles or use different fillings.",
         "Try the light wrapper texture for another side of Busan's food scene."
+      ],
+      "zh": [
+        "釜山云吞与南浦洞经营多年的云吞店相连。",
+        "极薄的面皮包着少量碎蔬菜和肉。",
+        "小云吞装在热汤里端上桌。",
+        "有些菜单会加面条或采用不同馅料。",
+        "通过轻薄面皮的口感，认识釜山饮食的另一面。"
+      ],
+      "ja": [
+        "釜山ワンダンは、南浦洞で長く続くワンタン店と結びついています。",
+        "とても薄い皮で、少量の刻んだ野菜や肉を包みます。",
+        "小さなワンタンを温かいスープで味わいます。",
+        "麺を加えたり、異なる具を使ったりするメニューもあります。",
+        "軽やかな皮の食感から、釜山の食の別の一面に触れてください。"
       ]
     },
     "notice": {
       "ko": "작은 만두 모양이지만 고기나 새우가 들어갈 수 있어요. 속과 육수를 확인하세요.",
-      "en": "These small dumplings may contain meat or shrimp. Check the filling and the broth."
+      "en": "These small dumplings may contain meat or shrimp. Check the filling and the broth.",
+      "zh": "馅料可能含肉或虾。请确认馅和高汤的原料。",
+      "ja": "具に肉やエビが入る場合があります。具とだしの材料を確認してください。"
     },
     "area": {
       "ko": "남포동 일대",
-      "en": "Nampo-dong area"
+      "en": "Nampo-dong area",
+      "zh": "南浦洞一带",
+      "ja": "南浦洞周辺"
     },
     "order": {
       "ko": "완당 주세요. 만두 속과 육수 재료를 알려주세요.",
-      "en": "Wandang soup, please. What is in the filling and broth?"
+      "en": "Wandang soup, please. What is in the filling and broth?",
+      "zh": "请来一份云吞汤。馅和汤底里有什么？",
+      "ja": "ワンダンのスープをください。具とだしの材料は何ですか？"
     },
     "sources": [
       {
