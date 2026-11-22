@@ -136,6 +136,7 @@ async def script_call(payload):
             result=response.json()
         if not isinstance(result,dict) or result.get('ok') is not True:
             code=result.get('error') if isinstance(result,dict) else ''
+            if code=='upgrade_required':raise HTTPException(503,'SHEETS_UPDATE_REQUIRED')
             if code in ('merchant_ineligible','consent_required','invalid_payload','id_payload_conflict'):
                 raise HTTPException(422,code.upper())
             raise ValueError('Unconfirmed script response')
@@ -210,6 +211,9 @@ class FoodRecord(BaseModel):
     food_id: str | None=None
     custom_name: str=Field(default='',max_length=80)
     store_id: str=Field(min_length=1,max_length=100)
+    store_name: str=Field(default='',max_length=120)
+    store_address: str=Field(default='',max_length=240)
+    store_source: Literal['verified','public_data','manual']='verified'
     rating: float=Field(ge=0.5,le=5,allow_inf_nan=False)
     @model_validator(mode='after')
     def food_and_rating(self):
@@ -244,17 +248,34 @@ async def submit(body: Submission):
     if body.consent.version!=POLICY_VERSION:raise HTTPException(422,'CONSENT_REQUIRED')
     if body.consent.agreed_at.tzinfo is None or body.consent.agreed_at>datetime.now(timezone.utc)+timedelta(minutes=5):raise HTTPException(422,'CONSENT_REQUIRED')
     if not body.profile.country.strip():raise HTTPException(422,'PROFILE_REQUIRED')
-    rows={m['store_id']:m for m in await registry()}
+    # Public listings and manually entered restaurants are recordable without
+    # claiming that their small-business eligibility has been verified.
+    rows={m['store_id']:m for m in await registry()} if any(r.store_source=='verified' for r in body.records) else {}
+    public={c['candidate_id']:c for c in candidates()} if any(r.store_source=='public_data' for r in body.records) else {}
     records=[]
     for r in sorted(body.records,key=lambda x:x.slot):
-        m=rows.get(r.store_id)
-        if not m or not eligible(m):raise HTTPException(422,'MERCHANT_INELIGIBLE')
-        if r.food_id and m['food_ids'] and r.food_id not in m['food_ids']:raise HTTPException(422,'MERCHANT_MENU_MISMATCH')
+        if r.store_source=='verified':
+            m=rows.get(r.store_id)
+            if not m or not eligible(m):raise HTTPException(422,'MERCHANT_INELIGIBLE')
+            if r.food_id and m['food_ids'] and r.food_id not in m['food_ids']:raise HTTPException(422,'MERCHANT_MENU_MISMATCH')
+            name,address,until,status=m['name'],m['address'],m['verified_until'],'verified'
+        else:
+            if not cfg.get('allow_unverified_merchants',True):raise HTTPException(422,'MERCHANT_INELIGIBLE')
+            until,status='','unconfirmed'
+            if r.store_source=='public_data':
+                m=public.get(r.store_id.removeprefix('public-')) if r.store_id.startswith('public-') else None
+                if not m:raise HTTPException(422,'UNKNOWN_PUBLIC_STORE')
+                name,address=m['name'],m['address']
+            else:
+                if not r.store_id.startswith('manual-') or not r.store_name.strip():raise HTTPException(422,'STORE_NAME_REQUIRED')
+                name,address=r.store_name.strip(),r.store_address.strip()
         records.append({**r.model_dump(),'custom_name':r.custom_name.strip(),
                         'food_name':FOOD[r.food_id]['name']['ko'] if r.food_id else r.custom_name.strip(),
-                        'store_name':m['name'],'store_address':m['address'],'store_verified_until':m['verified_until']})
-    payload={**body.model_dump(mode='json'),'action':'submit_v2','records':records,
-             'retention_days':cfg['privacy']['retention_days'],'merchant_source':cfg['merchant_source']}
+                        'store_name':name,'store_address':address,'store_verified_until':until,'store_verification':status})
+    needs_flexible=any(r['store_verification']!='verified' for r in records)
+    payload={**body.model_dump(mode='json'),'action':'submit_v3' if needs_flexible else 'submit_v2','records':records,
+             'retention_days':cfg['privacy']['retention_days'],'merchant_source':cfg['merchant_source'],
+             'allow_unverified_merchants':cfg.get('allow_unverified_merchants',True)}
     result=await script_call(payload)
     if result.get('submission_id')!=body.submission_id:raise HTTPException(502,'SHEETS_RETRY')
     return {'ok':True,'submission_id':body.submission_id,'duplicate':bool(result.get('duplicate'))}
@@ -275,7 +296,7 @@ async def merchants(q: str='',food_id: str=''):
            and (not food_id or not m['food_ids'] or food_id in m['food_ids'])]
     search_candidates=[c for c in candidates() if q and q in (c['name']+' '+c['address']).casefold()][:12]
     return {'items':items[:50],'candidates':search_candidates,'total':len(items),'source':settings()['merchant_source'],
-            'automatic_sme_check':False,'verified_only':True}
+            'automatic_sme_check':False,'verified_only':False,'manual_entry_allowed':True}
 
 @app.get('/admin')
 def admin():
@@ -284,3 +305,4 @@ def admin():
 app.mount('/static',StaticFiles(directory=ROOT/'static'),name='static')
 @app.get('/')
 def index(): return FileResponse(ROOT/'static/index.html')
+

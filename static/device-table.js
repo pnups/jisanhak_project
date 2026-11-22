@@ -18,7 +18,7 @@ window.DeviceTable=(()=>{
       }
       if(path==='/api/records'&&method==='POST'){
         mutable(s);
-        if(!b.consent||!b.store_id||!b.merchant||b.merchant.small_business_status!=='verified'||!b.merchant.participating)throw error('MERCHANT_INELIGIBLE');
+        if(!b.consent||!b.store_id||!b.store_name?.trim())throw error('STORE_NAME_REQUIRED');
         if(!Number.isFinite(b.rating)||b.rating<.5||b.rating>5||b.rating*2%1)throw error('RATING_REQUIRED');
         if(!b.food_id||!Number.isInteger(b.slot)||b.slot<0||b.slot>4||b.food_id.startsWith('custom-')&&!b.custom_name?.trim())throw error('CUSTOM_NAME_REQUIRED');
         if(s.records.some(r=>r.slot!==b.slot&&foodKey(r)===foodKey(b)))throw error('DIFFERENT_FOODS_REQUIRED');
@@ -48,7 +48,7 @@ window.DeviceTable=(()=>{
       if(s.records.some(r=>!r.store_id||!Number.isFinite(r.rating)||r.rating<.5))throw error('REVIEW_RECORDS');
       if(!s.submission){
         const payload={submission_id:crypto.randomUUID(),language,profile:s.profile,consent:s.consent,adult_confirmed:!!adult||s.records.some(r=>r.adult_confirmed),
-          records:s.records.slice().sort((a,b)=>a.slot-b.slot).map(r=>({slot:r.slot,food_id:r.custom_name?null:r.food_id,custom_name:r.custom_name||'',store_id:r.store_id,rating:r.rating}))};
+          records:s.records.slice().sort((a,b)=>a.slot-b.slot).map(r=>({slot:r.slot,food_id:r.custom_name?null:r.food_id,custom_name:r.custom_name||'',store_id:r.store_id,store_name:r.store_name,store_address:r.store_address||'',store_source:r.store_source||(r.merchant?.small_business_status==='verified'?'verified':'manual'),rating:r.rating}))};
         s.submission={payload,confirmed:false};write(s);
       }
       const result=await network('/api/submit',{method:'POST',body:JSON.stringify(s.submission.payload)});
@@ -58,3 +58,4 @@ window.DeviceTable=(()=>{
     demoReward(){const s=read();if(!s.submission?.confirmed)throw error('SUBMIT_FIRST');s.claim={code:'DEMO-'+s.submission.payload.submission_id.slice(0,8),status:'demo'};return write(s);}
   };
 })();
+

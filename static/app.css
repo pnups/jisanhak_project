@@ -474,3 +474,17 @@ select {
 }
 
 .submission-code { overflow-wrap: anywhere; padding: 12px; border: 1px solid var(--ln); border-radius: 10px; background: var(--paper); }
+
+
+/* Sea illustration is a non-interactive background, never a content block. */
+.phone::before {
+  display: block;
+  background: url("images/background.png") center bottom / 100% auto no-repeat;
+  opacity: .72;
+}
+#bd { background: transparent; }
+.page-content::before { display: none; }
+.page-scenery { display: none; }
+.site-credit { background: transparent; margin-top: 24px; }
+.merchant-option { cursor: pointer; }
+.merchant-option:hover, .merchant-option:focus-visible { background: var(--mist); border-color: var(--sea); }
