@@ -1,0 +1,11 @@
+{
+  "merchant_source": "sheet",
+  "require_verified_merchants": true,
+  "privacy": {
+    "operator": "jisanhak_mattabusan_team2",
+    "contact": "jisanhak@jisanhak.com",
+    "retention_days": 30,
+    "retention_label": "00개월",
+    "prototype": true
+  }
+}
