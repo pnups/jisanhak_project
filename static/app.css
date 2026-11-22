@@ -23,3 +23,42 @@ select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg
 .wish-food-image{display:block;width:56px;height:56px;object-fit:contain}
 .reward-art{display:flex;justify-content:center;align-items:center;gap:8px;margin:16px 0}
 .reward-art img{width:45%;height:145px;object-fit:contain}
+
+/* ================================================================
+   MATTABUSAN · Busan blue / paper theme
+   Only this stylesheet changes. Keep base.css and all JS as they are.
+   Assets (case-sensitive): static/images/table.png, background.png
+   ================================================================ */
+:root {
+  --paper: #F9F8F4;
+  --mist: #E7F0F3;
+  --sea-light: #A9C3D1;
+  --sea: #4F7992;
+  --brown: #332C28;
+  --bg: var(--mist);
+  --nav: var(--brown);
+  --navb: var(--paper);
+  --cream: var(--paper);
+  --ink: var(--brown);
+  --g: var(--sea);
+  --ln: rgba(79, 121, 146, .24);
+  --mut: #526B79;
+  color-scheme: light;
+}
+
+body {
+  color: var(--ink);
+  background: var(--mist);
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.wrap { gap: 32px; padding: 18px; min-height: 0; }
+.phone {
+  isolation: isolate;
+  width: 410px;
+  max-width: 100%;
+  height: min(880px, 100%);
+  min-height: 0;
+  color: var(--ink);
+  background: var(--paper);
