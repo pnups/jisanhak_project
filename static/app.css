@@ -62,3 +62,366 @@ body {
   min-height: 0;
   color: var(--ink);
   background: var(--paper);
+  border: 1px solid rgba(79, 121, 146, .20);
+  border-radius: 24px;
+  box-shadow: 0 16px 48px rgba(51, 44, 40, .10);
+}
+/* Keep the whole illustration visible on every aspect ratio.
+   Unlike cover or 100% 100%, contain neither crops nor distorts it.
+   Paper fills the remaining space on particularly tall/wide screens.
+   Absolute positioning also avoids mobile background-attachment bugs. */
+.phone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("images/background.png") center center / contain no-repeat;
+  opacity: .88;
+}
+.hd {
+  min-height: 62px;
+  padding: 10px 16px;
+  background: rgba(249, 248, 244, .91);
+  border-color: var(--ln);
+  flex-shrink: 0;
+}
+.brand { font-size: 16px; letter-spacing: .04em; color: var(--sea); }
+.icon-button { color: var(--sea); }
+.language {
+  color: var(--sea);
+  background: rgba(231, 240, 243, .80);
+  border: 1px solid rgba(79, 121, 146, .25);
+  border-radius: 10px;
+  font-size: 14px;
+  padding: 7px 11px;
+}
+#bd {
+  min-height: 0;
+  padding: 8px 24px 24px;
+  scrollbar-color: var(--sea-light) transparent;
+  scrollbar-gutter: stable;
+}
+#ft {
+  padding: 14px 24px 12px;
+  background: rgba(249, 248, 244, .96);
+  border-top: 1px solid rgba(79, 121, 146, .15);
+  box-shadow: 0 -6px 20px rgba(79, 121, 146, .035);
+  flex-shrink: 0;
+}
+.bottom {
+  background: rgba(249, 248, 244, .98);
+  border-color: rgba(79, 121, 146, .15);
+  padding-top: 4px;
+}
+.bottom button { position: relative; color: var(--mut); min-height: 46px; }
+.bottom button.active { color: var(--sea); }
+.bottom button.active::before {
+  content: "";
+  position: absolute;
+  left: 32%; right: 32%; top: -5px;
+  height: 3px;
+  background: var(--sea);
+  border-radius: 0 0 4px 4px;
+}
+h1, h2 {
+  color: var(--brown);
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: -.025em;
+}
+h1 { font-size: clamp(25px, 6.5vw, 30px); margin: 22px 0 10px; }
+h2 { font-size: clamp(22px, 5.7vw, 25px); margin-top: 20px; }
+.m { font-size: 16px; color: var(--mut); line-height: 1.75; }
+.small { font-size: 14px; line-height: 1.75; }
+.tiny, .debug-banner, .source { font-size: 13px; line-height: 1.7; }
+.muted { color: var(--mut); }
+.debug-banner { margin-top: 12px; }
+
+.btn {
+  color: var(--paper);
+  background: var(--sea);
+  border: 1px solid var(--sea);
+  border-radius: 12px;
+  min-height: 50px;
+  padding: 13px 16px;
+  font-family: inherit;
+  line-height: 1.5;
+  box-shadow: 0 3px 9px rgba(79, 121, 146, .10);
+}
+.btn.secondary {
+  color: var(--sea);
+  background: rgba(231, 240, 243, .65);
+  border-color: rgba(79, 121, 146, .48);
+  box-shadow: none;
+}
+.lnk, .text-link { color: var(--sea); text-underline-offset: 4px; }
+.lnk { font-size: 14px; padding: 6px; }
+button:disabled { opacity: .48; }
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .btn:not(:disabled):hover { filter: brightness(.94); }
+  .food-card:not(:disabled):hover, .result-option:hover {
+    background: var(--mist);
+    border-color: var(--sea-light);
+  }
+}
+
+/* Inputs: keep date and amount on separate rows, including desktop. */
+.row { display: flex; flex-direction: column; gap: 2px; }
+.row > * { flex: none; min-width: 0; width: 100%; }
+.field { color: var(--brown); font-size: 14px; margin: 18px 0 7px; }
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background-color: rgba(249, 248, 244, .98);
+  border: 1px solid rgba(79, 121, 146, .42);
+  border-radius: 10px;
+}
+input[type="date"] {
+  display: block;
+  min-inline-size: 0;
+  inline-size: 100%;
+  text-align: left;
+}
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+input::placeholder, textarea::placeholder { color: #607887; opacity: 1; }
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+  border-color: var(--sea);
+}
+input[type="checkbox"], input[type="radio"] {
+  min-height: 20px;
+  padding: 0;
+  accent-color: var(--sea);
+}
+.check { color: var(--ink); line-height: 1.7; }
+.check input { margin-top: 3px; border-radius: 4px; }
+.required, .danger { color: var(--brown); }
+select {
+  padding-right: 38px;
+  background-image: linear-gradient(45deg, transparent 50%, #4F7992 50%),
+                    linear-gradient(135deg, #4F7992 50%, transparent 50%);
+  background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* Soft blue surfaces keep words legible over the background drawing. */
+.card, .callout, .checks, .merchant-option {
+  color: var(--ink);
+  background: rgba(249, 248, 244, .94);
+  border: 1px solid rgba(79, 121, 146, .24);
+  border-radius: 12px;
+}
+.card { padding: 16px; font-size: 15px; }
+.callout { padding: 16px 18px; }
+.warning, .success {
+  color: var(--brown);
+  background: rgba(231, 240, 243, .95);
+  border-left: 3px solid var(--sea);
+  border-radius: 0 10px 10px 0;
+  padding: 13px 15px;
+  line-height: 1.75;
+}
+.warning { border-left-color: var(--brown); }
+.tip, .pill, .chip {
+  color: var(--sea);
+  background: rgba(231, 240, 243, .90);
+  border: 1px solid rgba(79, 121, 146, .34);
+  border-radius: 20px;
+  font-size: 13px;
+}
+.tip { padding: 5px 13px; }
+.pg { gap: 7px; margin: 20px 0 12px; }
+.pg i { height: 4px; border-radius: 4px; background: rgba(169, 195, 209, .42); }
+.pg i.on { background: var(--sea); }
+.option {
+  padding: 15px 13px;
+  margin: 9px 0;
+  border: 1px solid rgba(79, 121, 146, .26);
+  border-radius: 12px;
+  background: rgba(249, 248, 244, .93);
+  color: var(--brown);
+  line-height: 1.6;
+}
+.option.selected { background: var(--mist); border-color: var(--sea); }
+.rd { border-color: var(--sea-light); }
+.rd.on { border-color: var(--sea); }
+.food-grid { gap: 12px; margin: 20px 0; }
+.food-card {
+  color: var(--brown);
+  background: rgba(249, 248, 244, .94);
+  border: 1px solid rgba(79, 121, 146, .22);
+  border-radius: 14px;
+  padding: 14px 9px;
+  box-shadow: 0 3px 10px rgba(79, 121, 146, .04);
+}
+.food-card b { font-size: 15px; font-weight: 600; line-height: 1.6; }
+.food-card small { font-size: 13px; line-height: 1.5; }
+.filter-tabs { gap: 7px; margin: 16px 0; }
+.filter-tabs button {
+  background: rgba(249, 248, 244, .94);
+  border-color: rgba(79, 121, 146, .34);
+  color: var(--sea);
+  padding: 8px 13px;
+}
+.filter-tabs .active { color: var(--paper); background: var(--sea); border-color: var(--sea); }
+.result-option { background: rgba(249, 248, 244, .93); border-color: var(--ln); border-radius: 12px; }
+.story { font-size: 16px; line-height: 1.85; padding-left: 24px; }
+.story li { margin: 12px 0; }
+.source { color: var(--sea); }
+
+/* Original table.png is opaque with black outer corners.
+   Clip only its decorative layer to a circle INSIDE the plate rim;
+   never clip the food buttons or change the supplied image file. */
+.plate {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 22px auto 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("images/table.png") center / contain no-repeat;
+  clip-path: circle(45.5% at 49.2% 49.8%);
+}
+/* Five centres form a regular pentagon, shifted slightly up/left
+   to leave the illustration's cutlery and MATTA lettering visible.
+   Each neighbour has the same centre-to-centre distance (~30%). */
+.plate .sl {
+  position: absolute;
+  width: 26%;
+  height: auto;
+  min-height: 44px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  margin: 0;
+  border: 1.5px dashed var(--sea);
+  border-radius: 50%;
+  background: rgba(231, 240, 243, .68);
+  color: var(--sea);
+  font-family: inherit;
+  font-size: clamp(12px, 3vw, 14px);
+  font-weight: 600;
+  line-height: 1.4;
+  box-shadow: none;
+  cursor: default;
+  overflow: visible;
+}
+.plate button.sl { cursor: pointer; }
+.plate .s0 { left: 33.01%; top: 26.37%; }
+.plate .s1 { left: 62.99%; top: 26.37%; }
+.plate .s2 { left: 23.75%; top: 54.88%; }
+.plate .s3 { left: 72.25%; top: 54.88%; }
+.plate .s4 { left: 48%; top: 72.5%; }
+.plate .sl.on { border-color: transparent; background: transparent; filter: none; }
+.plate .sl img.table-food-art { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+.plate .sl img.local-record-photo {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(51, 44, 40, .15);
+}
+.plate .sp { display: none; } /* Cutlery is already part of table.png. */
+@media (hover: hover) {
+  .plate button.sl:not(.on):hover { background: var(--mist); border-style: solid; }
+}
+.mission-list { margin: 16px 0; }
+.mission-list li { padding: 13px 0; border-color: rgba(79, 121, 146, .22); }
+.mission-list button { color: var(--brown); }
+.mission-list .num { color: var(--sea); }
+.mission-list strong { font-weight: 600; }
+
+.up { background: rgba(231, 240, 243, .78); border-color: var(--sea-light); border-radius: 14px; }
+.upload-preview { background: var(--mist); border-radius: 10px; }
+.two button { color: var(--sea); background: rgba(249, 248, 244, .93); border-color: rgba(79, 121, 146, .40); border-radius: 10px; }
+.merchant-option { line-height: 1.7; }
+.receipt-code { border-color: var(--sea); border-radius: 12px; color: var(--sea); background: rgba(249, 248, 244, .94); }
+.wish-grid .check { background: rgba(249, 248, 244, .93); border-color: var(--ln); border-radius: 10px; }
+.guide-step, .settings { border-color: var(--ln); }
+#tt { background: var(--brown); color: var(--paper); border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+.overlay { background: rgba(51, 44, 40, .32); }
+/* The supplied markup uses <section class=sheet>; give it bottom-sheet
+   positioning explicitly rather than relying on the old #sh > div rule. */
+#sh > .sheet {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  max-height: 90%;
+  background: var(--paper);
+  border: 1px solid var(--ln);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  padding: 14px 20px max(25px, env(safe-area-inset-bottom));
+}
+.sheet-head { background: var(--paper); }
+.nav { width: 180px; color: var(--brown); font-size: 14px; }
+.nav h3 { color: var(--sea); font-family: "Noto Serif KR", serif; font-size: 20px; font-weight: 600; }
+.nav button { padding: 10px 13px; background: rgba(249, 248, 244, .85); border-radius: 10px; color: var(--mut); }
+.nav button.on { background: var(--paper); border-color: var(--sea-light); color: var(--sea); }
+
+@media (max-width: 700px) {
+  .wrap { height: 100dvh; padding: 0; gap: 0; min-height: 0; }
+  .phone {
+    width: 100%;
+    max-width: 520px;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin: auto;
+  }
+  .hd { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+  #bd { padding-right: 22px; padding-left: 22px; }
+  #ft { padding: 12px 22px 10px; }
+  body { background: var(--paper); }
+}
+@media (max-width: 350px) {
+  #bd { padding-right: 16px; padding-left: 16px; }
+  #ft { padding-right: 16px; padding-left: 16px; }
+  .food-grid { gap: 8px; }
+  .food-card { padding: 12px 6px; }
+  .filter-tabs { gap: 5px; }
+  .filter-tabs button { padding: 7px 10px; }
+  .plate .sl { padding: 5px; font-size: 12px; }
+}
+/* Leave room for page content in landscape / with the keyboard open. */
+@media (max-height: 520px) {
+  .hd { min-height: 46px; padding-top: 5px; padding-bottom: 5px; }
+  #ft { padding-top: 7px; padding-bottom: 7px; }
+  #ft .btn { padding-top: 8px; padding-bottom: 8px; min-height: 40px; }
+  .bottom button { min-height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
