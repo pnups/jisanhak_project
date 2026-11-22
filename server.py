@@ -1,7 +1,11 @@
 """Stateless prototype. Device records stay local; only submitted food IDs go to Sheets."""
 from pathlib import Path
 from typing import Literal
-from datetime import date
+from datetime import date, datetime, timezone, timedelta
+import asyncio
+import time
+import unicodedata
+from functools import lru_cache
 import csv
 import json
 import os
@@ -10,7 +14,7 @@ import httpx
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, model_validator
 ROOT = Path(__file__).resolve().parent
 FOODS = json.loads((ROOT/'foods.json').read_text(encoding='utf-8'))
 FOOD = {f['id']:f for f in FOODS}
@@ -52,7 +56,7 @@ class Answers(BaseModel):
     allergies: list[Literal['wheat','egg','milk','soy','nuts','fish','shellfish','seeds']] = Field(default_factory=list, max_length=8)
     other: str = Field(default='',max_length=240)
     research_consent: bool = False
-    language: Literal['ko','en'] = 'en'
+    language: Literal['ko','en','zh','ja'] = 'en'
 
 def recommend(body: Answers):
     restrictions = set(body.restrictions)
@@ -104,48 +108,174 @@ def foods(): return FOODS
 def recommendation(body: Answers):
     return recommend(body)  # transient matching only; no answers are persisted
 
-@app.get('/api/health')
-def health():
-    return {'ok':True,'foods':len(FOODS),'storage':'google_sheets','photo_storage':'device_only',
-            'sheets_configured':bool(os.getenv('GOOGLE_SCRIPT_URL') and os.getenv('GOOGLE_SCRIPT_SECRET'))}
 
-class Submission(BaseModel):
-    model_config = ConfigDict(extra='forbid')
-    submission_id: str = Field(pattern=r'^[a-zA-Z0-9_-]{16,100}$')
-    foods: list[str] = Field(min_length=5,max_length=5)
+POLICY_VERSION = '2026-11-23-v2'
+LANGS = ['ko','en','zh','ja']
+_cache = {'at':0, 'rows':None}
+_registry_lock = asyncio.Lock()
 
-@app.post('/api/submit')
-async def submit(body: Submission):
-    if len(set(body.foods))!=5 or any(fid not in FOOD for fid in body.foods):
-        raise HTTPException(422,'Choose five different foods from the twelve-item guide.')
+def settings():
+    cfg=json.loads((ROOT/'settings.json').read_text(encoding='utf-8'))
+    cfg['privacy']['contact']=os.getenv('PRIVACY_CONTACT',cfg['privacy']['contact']).strip()
+    cfg['privacy']['ready']=bool(re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',cfg['privacy']['contact']))
+    cfg['privacy']['version']=POLICY_VERSION
+    cfg['merchant_source']=os.getenv('MERCHANTS_SOURCE',cfg.get('merchant_source','sheet'))
+    return cfg
+
+async def script_call(payload):
     url=os.getenv('GOOGLE_SCRIPT_URL','').strip()
     secret=os.getenv('GOOGLE_SCRIPT_SECRET','').strip()
     if not url or len(secret)<24:
-        raise HTTPException(503,'집계 연결을 설정하지 않았어요. / Food counting is not configured yet.')
+        raise HTTPException(503,'SHEETS_NOT_CONFIGURED')
     if not re.fullmatch(r'https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec',url):
-        raise HTTPException(503,'GOOGLE_SCRIPT_URL must be an Apps Script /exec URL.')
+        raise HTTPException(503,'INVALID_SCRIPT_URL')
     try:
-        async with httpx.AsyncClient(follow_redirects=True,timeout=40) as client:
-            response=await client.post(url,json={**body.model_dump(),'secret':secret})
+        async with httpx.AsyncClient(follow_redirects=True,timeout=45) as client:
+            response=await client.post(url,json={**payload,'secret':secret})
             response.raise_for_status()
             result=response.json()
-        if result.get('ok') is not True or result.get('submission_id')!=body.submission_id:
-            raise ValueError('Script did not confirm submission')
-        return {'ok':True,'submission_id':body.submission_id,'duplicate':bool(result.get('duplicate'))}
+        if not isinstance(result,dict) or result.get('ok') is not True:
+            code=result.get('error') if isinstance(result,dict) else ''
+            if code in ('merchant_ineligible','consent_required','invalid_payload','id_payload_conflict'):
+                raise HTTPException(422,code.upper())
+            raise ValueError('Unconfirmed script response')
+        return result
     except (httpx.HTTPError,ValueError,TypeError,AttributeError):
-        raise HTTPException(502,'집계 확인에 실패했어요. 같은 제출번호로 다시 시도해주세요. / Retry with the same submission ID.')
+        raise HTTPException(502,'SHEETS_RETRY')
+
+def parse_merchant(row):
+    sid=str(row.get('store_id','')).strip()
+    status=str(row.get('small_business_status','unconfirmed')).strip()
+    until=str(row.get('verified_until','')).strip()[:10]
+    source=str(row.get('verification_source','')).strip()
+    try: valid_until=date.fromisoformat(until)>=date.today()
+    except ValueError: valid_until=False
+    if status=='verified' and (not source or not valid_until): status='unconfirmed'
+    return {'store_id':sid,'name':str(row.get('name','')).strip()[:120],
+            'address':str(row.get('address','')).strip()[:240],
+            'small_business_status':status,'verified_until':until,
+            'evidence_registered':bool(source),'participating':str(row.get('participating','')).lower() in ('1','true'),
+            'food_ids':[x.strip() for x in str(row.get('food_ids','')).split('|') if x.strip()]}
+
+async def registry():
+    cfg=settings()
+    if cfg['merchant_source']=='csv':
+        with (ROOT/'data_templates/merchants.csv').open(encoding='utf-8-sig',newline='') as stream:
+            rows=list(csv.DictReader(stream))
+    else:
+        async with _registry_lock:
+            if _cache['rows'] is None or time.monotonic()-_cache['at']>60:
+                result=await script_call({'action':'merchants'})
+                _cache.update(rows=result.get('items',[]),at=time.monotonic())
+            rows=_cache['rows']
+    parsed=[parse_merchant(r) for r in rows]
+    ids=[r['store_id'] for r in parsed]
+    if len(set(ids))!=len(ids):raise HTTPException(503,'DUPLICATE_MERCHANT_ID')
+    return [r for r in parsed if r['store_id'] and r['name']]
+
+def eligible(m):
+    return m['small_business_status']=='verified' and m['participating'] and m['evidence_registered'] and m['verified_until']>=date.today().isoformat()
+
+@app.get('/api/config')
+async def config():
+    cfg=settings()
+    try:
+        rows=await registry(); available=True
+    except HTTPException:
+        rows=[]; available=False
+    return {**cfg,'languages':LANGS,'registered_eligible_merchants':sum(eligible(m) for m in rows),
+            'merchant_registry_available':available,'rating_scale':{'min':0.5,'max':5,'step':0.5}}
+
+@app.get('/api/health')
+def health():
+    return {'ok':True,'foods':len(FOODS),'storage':'google_sheets_v2','photo_storage':'device_only',
+            'sheets_configured':bool(os.getenv('GOOGLE_SCRIPT_URL') and os.getenv('GOOGLE_SCRIPT_SECRET')),
+            'privacy_ready':settings()['privacy']['ready']}
+
+class Profile(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    country: str=Field(min_length=1,max_length=80)
+    gender: Literal['female','male','non_binary','other','prefer_not']
+    age_band: Literal['14_18','19_24','25_34','35_44','45_54','55_64','65_plus','prefer_not']
+
+class Consent(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    agreed: Literal[True]
+    version: str=Field(max_length=40)
+    agreed_at: datetime
+
+class FoodRecord(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    slot: int=Field(ge=0,le=4)
+    food_id: str | None=None
+    custom_name: str=Field(default='',max_length=80)
+    store_id: str=Field(min_length=1,max_length=100)
+    rating: float=Field(ge=0.5,le=5,allow_inf_nan=False)
+    @model_validator(mode='after')
+    def food_and_rating(self):
+        if self.rating*2!=int(self.rating*2): raise ValueError('Rating must use half-star increments.')
+        if self.food_id:
+            if self.food_id not in FOOD or self.custom_name.strip(): raise ValueError('Invalid food')
+        elif not self.custom_name.strip():raise ValueError('Custom food requires a name')
+        if any(ord(c)<32 for c in self.custom_name):raise ValueError('Invalid characters')
+        return self
+
+class Submission(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    submission_id: str=Field(pattern=r'^[a-zA-Z0-9_-]{16,100}$')
+    language: Literal['ko','en','zh','ja']='en'
+    profile: Profile
+    consent: Consent
+    adult_confirmed: bool=False
+    records: list[FoodRecord]=Field(min_length=5,max_length=5)
+    @model_validator(mode='after')
+    def different(self):
+        if len({r.slot for r in self.records})!=5:raise ValueError('Duplicate slots')
+        keys=[r.food_id or 'custom:'+unicodedata.normalize('NFKC',r.custom_name).strip().casefold() for r in self.records]
+        if len(set(keys))!=5:raise ValueError('Choose five different foods')
+        if any(r.food_id=='sanseong-makgeolli' for r in self.records) and (not self.adult_confirmed or self.profile.age_band=='14_18'):
+            raise ValueError('Alcohol requires legal drinking age confirmation')
+        return self
+
+@app.post('/api/submit')
+async def submit(body: Submission):
+    cfg=settings()
+    if not cfg['privacy']['ready']:raise HTTPException(503,'PRIVACY_NOT_CONFIGURED')
+    if body.consent.version!=POLICY_VERSION:raise HTTPException(422,'CONSENT_REQUIRED')
+    if body.consent.agreed_at.tzinfo is None or body.consent.agreed_at>datetime.now(timezone.utc)+timedelta(minutes=5):raise HTTPException(422,'CONSENT_REQUIRED')
+    if not body.profile.country.strip():raise HTTPException(422,'PROFILE_REQUIRED')
+    rows={m['store_id']:m for m in await registry()}
+    records=[]
+    for r in sorted(body.records,key=lambda x:x.slot):
+        m=rows.get(r.store_id)
+        if not m or not eligible(m):raise HTTPException(422,'MERCHANT_INELIGIBLE')
+        if r.food_id and m['food_ids'] and r.food_id not in m['food_ids']:raise HTTPException(422,'MERCHANT_MENU_MISMATCH')
+        records.append({**r.model_dump(),'custom_name':r.custom_name.strip(),
+                        'food_name':FOOD[r.food_id]['name']['ko'] if r.food_id else r.custom_name.strip(),
+                        'store_name':m['name'],'store_address':m['address'],'store_verified_until':m['verified_until']})
+    payload={**body.model_dump(mode='json'),'action':'submit_v2','records':records,
+             'retention_days':cfg['privacy']['retention_days'],'merchant_source':cfg['merchant_source']}
+    result=await script_call(payload)
+    if result.get('submission_id')!=body.submission_id:raise HTTPException(502,'SHEETS_RETRY')
+    return {'ok':True,'submission_id':body.submission_id,'duplicate':bool(result.get('duplicate'))}
+
+@lru_cache(maxsize=1)
+def candidates():
+    path=ROOT/'data_templates/restaurant_candidates.csv'
+    if not path.exists():return []
+    with path.open(encoding='utf-8-sig',newline='') as stream:
+        return [{'candidate_id':r['candidate_id'],'name':r['name'],'address':r['address']} for r in csv.DictReader(stream)]
 
 @app.get('/api/merchants')
-def merchants(q: str=''):
-    items=[]
-    if len(q.strip())>=2:
-        with (ROOT/'data_templates/merchants.csv').open(encoding='utf-8-sig',newline='') as stream:
-            for row in csv.DictReader(stream):
-                if q.strip().casefold() not in (row.get('name','')+' '+row.get('address','')).casefold(): continue
-                status=row.get('small_business_status','unconfirmed')
-                if status=='verified' and (not row.get('verification_source') or row.get('verified_until','')<date.today().isoformat()): status='unconfirmed'
-                items.append({**row,'small_business_status':status,'participating':row.get('participating')=='1'})
-    return {'items':items[:20],'source':'operator_csv','automatic_sme_check':False}
+async def merchants(q: str='',food_id: str=''):
+    try:rows=await registry()
+    except HTTPException:rows=[]
+    q=q.strip()[:100].casefold()
+    items=[m for m in rows if eligible(m) and (not q or q in (m['name']+' '+m['address']).casefold())
+           and (not food_id or not m['food_ids'] or food_id in m['food_ids'])]
+    search_candidates=[c for c in candidates() if q and q in (c['name']+' '+c['address']).casefold()][:12]
+    return {'items':items[:50],'candidates':search_candidates,'total':len(items),'source':settings()['merchant_source'],
+            'automatic_sme_check':False,'verified_only':True}
 
 @app.get('/admin')
 def admin():
