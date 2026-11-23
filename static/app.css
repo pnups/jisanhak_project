@@ -488,3 +488,12 @@ select {
 .site-credit { background: transparent; margin-top: 24px; }
 .merchant-option { cursor: pointer; }
 .merchant-option:hover, .merchant-option:focus-visible { background: var(--mist); border-color: var(--sea); }
+
+
+/* SVG cells and pointer hit regions use the exact same five equal widths. */
+.rating-control { height: 60px; user-select: none; -webkit-user-select: none; }
+.rating-stars { display: flex; width: 100%; height: 100%; background: none; color: inherit; font: inherit; letter-spacing: 0; }
+.rating-star { display: block; flex: 1 1 0; min-width: 0; width: 20%; height: 100%; overflow: visible; pointer-events: none; }
+.rating-star-empty { fill: var(--sea-light); }
+.rating-star-full { fill: var(--sea); }
+.rating-control input[type="range"] { pointer-events: none; }

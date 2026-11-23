@@ -31,5 +31,9 @@ assert.equal(sheets.get('matta_submissions_v2').cells[2][42],'manual');assert.eq
 assert.equal(post({...manual,submission_id:'manual-script-test-bad-123',records:manual.records.map(r=>({...r,store_verification:'verified'}))}).ok,false);
 assert.equal(post({...manual,submission_id:'manual-script-test-deny-123',allow_unverified_merchants:false}).ok,false);
 assert.equal(sheets.get('matta_submissions_v2').getLastRow(),3);
+const market={...manual,submission_id:'market-script-test-123456',records:manual.records.map(r=>({...r,store_id:'manual-market-a51010013',market_code:'a51010013',market_stall:'12번 노점',store_name:'부평깡통시장 · 12번 노점'}))};
+assert.equal(post(market).ok,true);assert.equal(post(market).duplicate,true);
+assert.equal(sheets.get('matta_submissions_v2').cells[3][10],'manual-market-a51010013');assert.equal(sheets.get('matta_submissions_v2').cells[3][11],'부평깡통시장 · 12번 노점');
 sheets.get('matta_submissions_v2').cells[1][40]='2000-01-01';ctx.anonymizeExpired();const cleaned=sheets.get('matta_submissions_v2').cells[1];assert.equal(cleaned[2],'');assert.equal(cleaned[3],'');assert.equal(cleaned[9],'Custom food');assert.equal(cleaned[12],4.5);assert(cleaned[0].startsWith('ANON-'));assert(!locked);
 console.log('Apps Script v2 mock: consent, registry, half-star/custom data, one-write dedup, formula safety and retention cleanup passed.');
+

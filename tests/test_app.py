@@ -81,9 +81,34 @@ class Features(unittest.TestCase):
   with patch.object(server,'registry',slow),patch.object(server,'MERCHANT_LOOKUP_TIMEOUT',.01):
    config=self.c.get('/api/config');self.assertEqual(config.status_code,200);self.assertFalse(config.json()['merchant_registry_available'])
    results=self.c.get('/api/merchants?q=국밥');self.assertEqual(results.status_code,200);self.assertGreater(len(results.json()['candidates']),0)
+ def test_official_market_codes_and_search(self):
+  markets=server.market_by_code();self.assertEqual(len(markets),158)
+  self.assertEqual(markets['a51010013']['name'],'부평깡통시장')
+  with patch.object(server,'registry',AsyncMock(return_value=[])):
+   for query in ['부평','a51010013']:
+    results=self.c.get('/api/merchants',params={'q':query}).json()
+    self.assertIn('a51010013',[r['market_code'] for r in results['markets']])
+ def test_market_stall_is_canonical_and_unverified(self):
+  for r in self.payload['records']:r.update(store_id='manual-market-a51010013',store_source='manual',store_name='untrusted market name',market_code='a51010013',market_stall='12번 노점')
+  mock=AsyncMock(return_value={'ok':True,'submission_id':self.payload['submission_id']})
+  with patch.object(server,'script_call',mock):
+   response=self.c.post('/api/submit',json=self.payload);self.assertEqual(response.status_code,200,response.text)
+  sent=mock.call_args.args[0];r=sent['records'][0];self.assertEqual(r['store_name'],'부평깡통시장 · 12번 노점');self.assertEqual(r['store_id'],'manual-market-a51010013');self.assertEqual(r['store_source'],'manual');self.assertEqual(r['store_verification'],'unconfirmed')
+ def test_market_without_stall_can_be_recorded(self):
+  for r in self.payload['records']:r.update(store_id='manual-market-a51010013',store_source='manual',store_name='부평깡통시장',market_code='a51010013')
+  mock=AsyncMock(return_value={'ok':True,'submission_id':self.payload['submission_id']})
+  with patch.object(server,'script_call',mock):
+   self.assertEqual(self.c.post('/api/submit',json=self.payload).status_code,200)
+  self.assertEqual(mock.call_args.args[0]['records'][0]['store_name'],'부평깡통시장 · 점포명 미상')
+ def test_unknown_and_mismatched_markets_are_rejected(self):
+  for r in self.payload['records']:r.update(store_id='manual-market-invented',store_source='manual',store_name='Fake',market_code='invented')
+  self.assertEqual(self.c.post('/api/submit',json=self.payload).status_code,422)
+  self.payload['records'][0]['market_code']='a51010013'
+  self.assertEqual(self.c.post('/api/submit',json=self.payload).status_code,422)
  def test_cross_origin(self):
   self.assertEqual(self.c.post('/api/submit',json=self.payload,headers={'Origin':'https://evil.example'}).status_code,403)
  def test_recommendations_still_exclude_pork(self):
   r=self.c.post('/api/recommend',json={'form':'hot','spice':0,'base':'meat','texture':'soft','drink':'no','restrictions':['no_pork'],'language':'zh'}).json()
   self.assertNotIn('dwaeji-gukbap',[i['food_id'] for i in r['needs_confirmation']])
 if __name__=='__main__':unittest.main()
+

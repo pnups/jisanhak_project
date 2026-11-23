@@ -215,6 +215,8 @@ class FoodRecord(BaseModel):
     store_name: str=Field(default='',max_length=120)
     store_address: str=Field(default='',max_length=240)
     store_source: Literal['verified','public_data','manual']='verified'
+    market_code: str=Field(default='',max_length=24)
+    market_stall: str=Field(default='',max_length=80)
     rating: float=Field(ge=0.5,le=5,allow_inf_nan=False)
     @model_validator(mode='after')
     def food_and_rating(self):
@@ -223,6 +225,8 @@ class FoodRecord(BaseModel):
             if self.food_id not in FOOD or self.custom_name.strip(): raise ValueError('Invalid food')
         elif not self.custom_name.strip():raise ValueError('Custom food requires a name')
         if any(ord(c)<32 for c in self.custom_name):raise ValueError('Invalid characters')
+        if self.market_code and (self.store_source!='manual' or self.store_id!='manual-market-'+self.market_code):raise ValueError('Invalid market selection')
+        if self.market_stall.strip() and not self.market_code:raise ValueError('A market is required for a stall')
         return self
 
 class Submission(BaseModel):
@@ -267,7 +271,13 @@ async def submit(body: Submission):
                 m=public.get(r.store_id.removeprefix('public-')) if r.store_id.startswith('public-') else None
                 if not m:raise HTTPException(422,'UNKNOWN_PUBLIC_STORE')
                 name,address=m['name'],m['address']
+            elif r.market_code:
+                m=market_by_code().get(r.market_code)
+                if not m:raise HTTPException(422,'UNKNOWN_MARKET')
+                name=m['name']+' · '+(r.market_stall.strip() or '점포명 미상')
+                address=m['address']
             else:
+                if r.store_id.startswith('manual-market-'):raise HTTPException(422,'UNKNOWN_MARKET')
                 if not r.store_id.startswith('manual-') or not r.store_name.strip():raise HTTPException(422,'STORE_NAME_REQUIRED')
                 name,address=r.store_name.strip(),r.store_address.strip()
         records.append({**r.model_dump(),'custom_name':r.custom_name.strip(),
@@ -288,6 +298,13 @@ def candidates():
     with path.open(encoding='utf-8-sig',newline='') as stream:
         return [{'candidate_id':r['candidate_id'],'name':r['name'],'address':r['address']} for r in csv.DictReader(stream)]
 
+@lru_cache(maxsize=1)
+def market_by_code():
+    path=ROOT/'data_templates/busan_markets.csv'
+    if not path.exists():return {}
+    with path.open(encoding='utf-8-sig',newline='') as stream:
+        return {r['market_code']:{k:r[k] for k in ('market_code','name','address','district','source','data_date')} for r in csv.DictReader(stream)}
+
 @app.get('/api/merchants')
 async def merchants(q: str='',food_id: str=''):
     try:rows=await asyncio.wait_for(registry(),timeout=MERCHANT_LOOKUP_TIMEOUT)
@@ -296,7 +313,8 @@ async def merchants(q: str='',food_id: str=''):
     items=[m for m in rows if eligible(m) and (not q or q in (m['name']+' '+m['address']).casefold())
            and (not food_id or not m['food_ids'] or food_id in m['food_ids'])]
     search_candidates=[c for c in candidates() if q and q in (c['name']+' '+c['address']).casefold()][:12]
-    return {'items':items[:50],'candidates':search_candidates,'total':len(items),'source':settings()['merchant_source'],
+    search_markets=[m for m in market_by_code().values() if q and q in (m['name']+' '+m['address']+' '+m['market_code']).casefold()][:12]
+    return {'items':items[:50],'candidates':search_candidates,'markets':search_markets,'total':len(items),'source':settings()['merchant_source'],
             'automatic_sme_check':False,'verified_only':False,'manual_entry_allowed':True}
 
 @app.get('/admin')
@@ -306,4 +324,5 @@ def admin():
 app.mount('/static',StaticFiles(directory=ROOT/'static'),name='static')
 @app.get('/')
 def index(): return FileResponse(ROOT/'static/index.html')
+
 
