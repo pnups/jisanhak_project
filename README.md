@@ -36,4 +36,5 @@ node tests/test_device.cjs
 node tests/test_rating.cjs
 node tests/test_script.cjs
 node tests/test_sharing.cjs
+node tests/test_share_consent.cjs
 ```

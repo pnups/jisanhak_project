@@ -9,7 +9,7 @@ const S = {
   answers:{form:null,spice:null,base:null,texture:null,drink:null,adult:false,restrictions:[],allergies:[],other:'',research_consent:false},
   recommendation:null, detail:null, modal:false, slot:0, selected:null, draft:null,
   filter:'all', search:'', merchants:[], merchantCandidates:[], merchantMarkets:[], merchantSearched:false, busy:false,
-  share:null, sharePath:'', shareMessage:'', tableImage:null, imageMode:'illustrations', photoShareConsent:false, downloaded:false, manualShareDone:false, nativeShareFailed:false, nativePending:false, imageError:'', pickups:null, pickupError:false, reward:{email:'',nickname:'',wishes:[],consent:false}, loadError:'',
+  share:null, sharePath:'', shareMessage:'', tableImage:null, imageMode:'illustrations', photoShareConsent:false, downloaded:false, manualShareDone:false, nativeShareFailed:false, nativePending:false, imageJob:0, imageError:'', pickups:null, pickupError:false, reward:{email:'',nickname:'',wishes:[],consent:false}, loadError:'',
   shopQuery:'',shopItems:[],shopSearched:false
 };
 const t = (ko,en,zh,ja) => S.lang==='ko'?ko:S.lang==='en'?en:({zh,ja}[S.lang]||window.UI_STRINGS?.[ko]?.[S.lang]||en);
@@ -196,9 +196,9 @@ async function prepareTableImage(){
   if(S.state?.completed!==5)throw Error('FIVE_FOODS_REQUIRED');
   if(S.imageMode==='photos'&&!S.photoShareConsent)throw Error('PHOTO_SHARE_CONSENT');
   if(S.tableImage)URL.revokeObjectURL(S.tableImage.url);S.tableImage=null;S.downloaded=false;S.manualShareDone=false;S.nativeShareFailed=false;S.imageError='';
-  const key=DeviceTable.tableKey(S.state);render();
-  try{const result=await TableImage.create({records:S.state.records,foods:S.foods,lang:S.lang,message:S.shareMessage,mode:S.imageMode,labels:{title:t('나의 부산 한 상','My Busan Table','我的釜山一桌','私の釜山の食卓'),tagline:t('부산의 맛과 정을 나눠요.','A taste of Busan, shared with you.','分享釜山的美味与情。','釜山の味と情を分かち合おう。')}});if(key!==DeviceTable.tableKey(await api('/api/state'))){URL.revokeObjectURL(result.url);throw Error('TABLE_CHANGED');}S.tableImage={...result,key};}
-  catch(error){S.imageError=errorText(error);throw error;}finally{render();}
+  const key=DeviceTable.tableKey(S.state),job=++S.imageJob,mode=S.imageMode,lang=S.lang;render();
+  try{const result=await TableImage.create({records:S.state.records,foods:S.foods,lang,message:S.shareMessage,mode,labels:{title:t('나의 부산 한 상','My Busan Table','我的釜山一桌','私の釜山の食卓'),tagline:t('부산의 맛과 정을 나눠요.','A taste of Busan, shared with you.','分享釜山的美味与情。','釜山の味と情を分かち合おう。')}});if(job!==S.imageJob){URL.revokeObjectURL(result.url);return;}if(mode==='photos'&&!S.photoShareConsent){URL.revokeObjectURL(result.url);throw Error('PHOTO_SHARE_CONSENT');}if(key!==DeviceTable.tableKey(await api('/api/state'))){URL.revokeObjectURL(result.url);throw Error('TABLE_CHANGED');}S.tableImage={...result,key};}
+  catch(error){if(job!==S.imageJob)return;S.imageError=errorText(error);throw error;}finally{if(job===S.imageJob)render();}
 }
 function goodsPage(){
   if(!S.state?.reward_eligible)return [`<h2>${t('굿즈 수령 안내','Reward pickup','周边领取说明','グッズ受取案内')}</h2><div class="callout">${t('음식 다섯 가지를 기록하고 밥상 이미지를 공유하면 수령 안내가 열려요.','Record five foods and share the table image to unlock pickup.','记录五道美食并分享食桌图片后即可解锁。','料理5品を記録し、食卓画像を共有すると案内が開きます。')}</div>`,button(t('내 식탁으로','My table'),'table')];
@@ -402,8 +402,9 @@ async function action(action,value){
     case 'submit-reward':S.state=DeviceTable.demoReward();await hydrateLocalPhotos();render();return;
     case 'share':await ensureSession();S.state=await api('/api/state');await hydrateLocalPhotos();go('share-image');await prepareTableImage();return;
     case 'prepare-image':await prepareTableImage();return;
-    case 'download-image':if(!S.tableImage||S.tableImage.key!==DeviceTable.tableKey(S.state))throw Error('TABLE_CHANGED');TableImage.download(S.tableImage);S.downloaded=true;render();return;
+    case 'download-image':if(S.imageMode==='photos'&&!S.photoShareConsent)throw Error('PHOTO_SHARE_CONSENT');if(!S.tableImage||S.tableImage.key!==DeviceTable.tableKey(S.state))throw Error('TABLE_CHANGED');TableImage.download(S.tableImage);S.downloaded=true;render();return;
     case 'native-share':{
+      if(S.imageMode==='photos'&&!S.photoShareConsent)throw Error('PHOTO_SHARE_CONSENT');
       if(!S.tableImage||S.tableImage.key!==DeviceTable.tableKey(S.state))throw Error('TABLE_CHANGED');
       if(S.nativePending)return;const snapshot=S.tableImage.key;
       try{const sharing=TableImage.nativeSend(S.tableImage.file,t('나의 부산 한 상','My Busan Table','我的釜山一桌','私の釜山の食卓'),S.shareMessage);S.nativePending=true;render();await sharing;S.state=DeviceTable.markShared('native',snapshot);await hydrateLocalPhotos();toast(t('공유창으로 이미지를 전달했어요. 굿즈 안내가 열렸어요.','Image handed to the share sheet. Pickup is unlocked.','图片已交给分享菜单，领取说明已解锁。','共有メニューに画像を渡しました。受取案内が開きました。'));}
@@ -437,8 +438,8 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',async e=>{
   const el=e.target;
   if(el.id==='lang'){S.lang=el.value;localStorage.setItem('matta-language',S.lang);render();if(S.screen==='share-image'&&(S.imageMode!=='photos'||S.photoShareConsent)){try{await prepareTableImage();}catch(error){toast(errorText(error));}}return;}
-  if(el.id==='image-mode'){S.imageMode=el.value;S.photoShareConsent=false;if(S.tableImage)URL.revokeObjectURL(S.tableImage.url);S.tableImage=null;S.imageError=t('이미지 만들기를 눌러 선택한 구성을 확인하세요.','Create the image to preview your choice.','点击生成图片预览。','画像を作成して内容を確認してください。');S.downloaded=false;S.manualShareDone=false;render();return;}
-  if(el.id==='photo-share-consent'){S.photoShareConsent=el.checked;const make=document.querySelector('[data-action="prepare-image"]');if(make)make.disabled=!el.checked;}
+  if(el.id==='image-mode'){S.imageJob++;S.imageMode=el.value;S.photoShareConsent=false;if(S.tableImage)URL.revokeObjectURL(S.tableImage.url);S.tableImage=null;S.imageError=t('이미지 만들기를 눌러 선택한 구성을 확인하세요.','Create the image to preview your choice.','点击生成图片预览。','画像を作成して内容を確認してください。');S.downloaded=false;S.manualShareDone=false;render();return;}
+  if(el.id==='photo-share-consent'){S.photoShareConsent=el.checked;if(!el.checked){S.imageJob++;if(S.tableImage)URL.revokeObjectURL(S.tableImage.url);S.tableImage=null;S.downloaded=false;S.manualShareDone=false;S.imageError=errorText({code:'PHOTO_SHARE_CONSENT'});render();return;}const make=document.querySelector('[data-action="prepare-image"]');if(make)make.disabled=false;}
   if(el.dataset.profile&&S.profileDraft){S.profileDraft[el.dataset.profile]=el.type==='checkbox'?el.checked:el.value;if(el.dataset.profile==='country')render();}
   const toggle=(array,value,on)=>on?[...new Set([...array,value])]:array.filter(x=>x!==value);
   if(el.dataset.restriction)S.answers.restrictions=toggle(S.answers.restrictions,el.dataset.restriction,el.checked);
