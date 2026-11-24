@@ -40,7 +40,7 @@ async def protect(request: Request, call_next):
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
     response.headers['X-Frame-Options'] = 'SAMEORIGIN'
-    response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+    response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
     if request.url.path.startswith('/api/'):
         response.headers['Cache-Control'] = 'no-store'
     return response
@@ -103,6 +103,24 @@ def recommend(body: Answers):
 
 @app.get('/api/foods')
 def foods(): return FOODS
+
+@app.get('/api/pickups')
+def pickup_locations():
+    """Public venue proposals, not promises of a staffed collection point."""
+    try:
+        data=json.loads((ROOT/'pickup_locations.json').read_text(encoding='utf-8'))
+        rows=data['locations']
+        assert isinstance(rows,list) and len(rows)<=50
+        assert len({r['id'] for r in rows})==len(rows)
+        for row in rows:
+            assert row['status'] in ('candidate','active')
+            assert row['category'] in ('airport','bus_terminal','ferry_terminal','public_office','metro')
+            assert 34.8<float(row['latitude'])<35.5 and 128.7<float(row['longitude'])<129.5
+            assert all(isinstance(row['name'][lang],str) and row['name'][lang].strip() for lang in ('ko','en','zh','ja'))
+            assert row['address'] and row['source_url'].startswith('https://')
+        return data
+    except (OSError,ValueError,KeyError,TypeError,AssertionError):
+        raise HTTPException(503,'PICKUP_LOCATIONS_UNAVAILABLE')
 
 @app.post('/api/recommend')
 def recommendation(body: Answers):
@@ -324,5 +342,6 @@ def admin():
 app.mount('/static',StaticFiles(directory=ROOT/'static'),name='static')
 @app.get('/')
 def index(): return FileResponse(ROOT/'static/index.html')
+
 
 

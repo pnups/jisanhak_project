@@ -15,7 +15,10 @@ vm.runInThisContext(fs.readFileSync('static/device-table.js','utf8'));
  assert(!JSON.stringify(calls[1]).includes('photo-'));assert.equal(calls[1].records[0].store_name,'Local only');assert.equal(result.submission.confirmed,true);assert.equal(calls[1].records[0].store_source,'manual');assert.equal(calls[1].records[0].market_code,'a51010013');assert.equal(calls[1].records[0].market_stall,'12번 노점');
  await assert.rejects(()=>api('/api/profile',{method:'POST',body:JSON.stringify({profile:null})},network));
  const share=await api('/api/share',{method:'POST',body:JSON.stringify({message:'hello'})},network);assert(!share.path.includes('gender'));assert(!share.path.includes('rating'));assert(!share.path.includes('store'));
+ assert.throws(()=>window.DeviceTable.demoReward(),/SHARE_FIRST/);
+ const shared=window.DeviceTable.markShared('native',window.DeviceTable.tableKey(result));assert.equal(shared.reward_eligible,true);
  assert.equal(window.DeviceTable.demoReward().claim.status,'demo');
  console.log('Device state, profile consent, rating/custom payload, immutable retry, no image upload and private share checks passed.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
 

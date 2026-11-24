@@ -2,14 +2,24 @@
 'use strict';
 window.DeviceTable=(()=>{
   const key='matta-device-table-v2';
-  const fresh=()=>({records:[],claim:null,submission:null,profile:null,consent:null,profilePrompted:false});
+  const fresh=()=>({records:[],claim:null,submission:null,profile:null,consent:null,profilePrompted:false,share_completion:null});
   const read=()=>{try{const s={...fresh(),...(JSON.parse(localStorage.getItem(key))||{})};if(s.submission&&!s.submission.payload){s.legacySubmission=s.submission;s.submission=null;s.claim=null;}return s;}catch{return fresh();}};
-  const view=s=>({...s,completed:s.records.length,required:5,eligible:s.records.length===5});
+  const tableKey=s=>JSON.stringify(s.records.slice().sort((a,b)=>a.slot-b.slot).map(r=>[r.slot,r.food_id,r.custom_name||'',r.id]));
+  const hasShared=s=>s.records.length===5&&s.share_completion?.table_key===tableKey(s)&&['native','manual'].includes(s.share_completion.method);
+  const view=s=>({...s,completed:s.records.length,required:5,eligible:s.records.length===5,shared:hasShared(s),reward_eligible:hasShared(s)});
   const write=s=>{localStorage.setItem(key,JSON.stringify(s));return view(s);};
   const error=code=>{const e=new Error(code);e.code=code;return e;};
   const mutable=s=>{if(s.submission)throw error('TABLE_LOCKED');};
   const foodKey=r=>r.custom_name?'custom:'+r.custom_name.normalize('NFKC').trim().toLocaleLowerCase():r.food_id;
   return {
+    tableKey,
+    markShared(method,snapshot){
+      const s=read();
+      if(s.records.length!==5)throw error('FIVE_FOODS_REQUIRED');
+      if(snapshot!==tableKey(s))throw error('TABLE_CHANGED');
+      if(!['native','manual'].includes(method))throw error('SHARE_FIRST');
+      s.share_completion={method,table_key:snapshot,completed_at:new Date().toISOString()};return write(s);
+    },
     async route(path,options={},network){
       const method=options.method||'GET',b=options.body?JSON.parse(options.body):{},s=read();
       if(path==='/api/session'||path==='/api/state')return view(s);
@@ -22,9 +32,10 @@ window.DeviceTable=(()=>{
         if(!Number.isFinite(b.rating)||b.rating<.5||b.rating>5||b.rating*2%1)throw error('RATING_REQUIRED');
         if(!b.food_id||!Number.isInteger(b.slot)||b.slot<0||b.slot>4||b.food_id.startsWith('custom-')&&!b.custom_name?.trim())throw error('CUSTOM_NAME_REQUIRED');
         if(s.records.some(r=>r.slot!==b.slot&&foodKey(r)===foodKey(b)))throw error('DIFFERENT_FOODS_REQUIRED');
+        s.share_completion=null;s.claim=null;
         s.records=s.records.filter(r=>r.slot!==b.slot);s.records.push({...b,id:b.id||crypto.randomUUID(),photo_storage:'device_only'});return write(s);
       }
-      if(path.startsWith('/api/records/')&&method==='DELETE'){mutable(s);s.records=s.records.filter(r=>r.slot!==Number(path.split('/').pop()));return write(s);}
+      if(path.startsWith('/api/records/')&&method==='DELETE'){mutable(s);s.share_completion=null;s.claim=null;s.records=s.records.filter(r=>r.slot!==Number(path.split('/').pop()));return write(s);}
       if(path==='/api/me'&&method==='DELETE'){localStorage.removeItem(key);return {ok:true};}
       if(path==='/api/recommend')return network(path,options);
       if(path==='/api/events')return {ok:true};
@@ -55,8 +66,9 @@ window.DeviceTable=(()=>{
       if(result.ok!==true||result.submission_id!==s.submission.payload.submission_id)throw error('SHEETS_RETRY');
       s.submission.confirmed=true;return write(s);
     },
-    demoReward(){const s=read();if(!s.submission?.confirmed)throw error('SUBMIT_FIRST');s.claim={code:'DEMO-'+s.submission.payload.submission_id.slice(0,8),status:'demo'};return write(s);}
+    demoReward(){const s=read();if(!hasShared(s))throw error('SHARE_FIRST');if(!s.submission?.confirmed)throw error('SUBMIT_FIRST');s.claim={code:'DEMO-'+s.submission.payload.submission_id.slice(0,8),status:'demo'};return write(s);}
   };
 })();
+
 
 

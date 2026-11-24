@@ -85,7 +85,25 @@
         "title": "부산관광공사 · 원조할매낙지",
         "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=92"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [
+        "molluscs"
+      ],
+      "allergens_check": [
+        "crustaceans",
+        "soy",
+        "wheat",
+        "fish",
+        "sesame"
+      ],
+      "vegan": "no",
+      "alcohol": "check",
+      "sources": [
+        "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=92"
+      ]
+    }
   },
   {
     "id": "milmyeon",
@@ -173,7 +191,24 @@
         "title": "문화체육관광부 · 부산 음식 소개",
         "url": "https://www.korean-culture.org/koreanet/view.do?RN=4&seq=11157"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [
+        "wheat"
+      ],
+      "allergens_check": [
+        "egg",
+        "soy",
+        "sesame",
+        "fish"
+      ],
+      "vegan": "no",
+      "alcohol": "check",
+      "sources": [
+        "https://www.korean-culture.org/koreanet/view.do?RN=4&seq=11157"
+      ]
+    }
   },
   {
     "id": "ssiat-hotteok",
@@ -261,7 +296,26 @@
         "title": "부산관광공사 · 부산 길거리 음식",
         "url": "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [
+        "wheat",
+        "seeds"
+      ],
+      "allergens_check": [
+        "nuts",
+        "sesame",
+        "milk",
+        "egg",
+        "soy"
+      ],
+      "vegan": "check",
+      "alcohol": "check",
+      "sources": [
+        "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
+      ]
+    }
   },
   {
     "id": "jaecheopguk",
@@ -349,7 +403,23 @@
         "title": "부산관광공사 · 하동재첩국",
         "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=164"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [
+        "molluscs"
+      ],
+      "allergens_check": [
+        "fish",
+        "soy",
+        "wheat"
+      ],
+      "vegan": "no",
+      "alcohol": "check",
+      "sources": [
+        "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=164"
+      ]
+    }
   },
   {
     "id": "dwaeji-gukbap",
@@ -437,7 +507,23 @@
         "title": "국립민속박물관 · 돼지국밥",
         "url": "https://folkency.nfm.go.kr/topic/detail/7523"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [],
+      "allergens_check": [
+        "crustaceans",
+        "fish",
+        "soy",
+        "wheat",
+        "sesame"
+      ],
+      "vegan": "no",
+      "alcohol": "check",
+      "sources": [
+        "https://folkency.nfm.go.kr/topic/detail/7523"
+      ]
+    }
   },
   {
     "id": "sanseong-makgeolli",
@@ -456,7 +542,8 @@
     "texture": "sip",
     "spice": 0,
     "contains": [
-      "alcohol"
+      "alcohol",
+      "wheat"
     ],
     "possible": [
       "wheat"
@@ -524,7 +611,21 @@
         "title": "국립민속박물관 · 산성막걸리",
         "url": "https://folkency.nfm.go.kr/topic/detail/7719"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [
+        "wheat"
+      ],
+      "allergens_check": [],
+      "vegan": "check",
+      "alcohol": "contains",
+      "sources": [
+        "https://www.geumjeong.go.kr/tour/index.geumj?menuCd=DOM_000000413008000000",
+        "https://folkency.nfm.go.kr/topic/detail/7719",
+        "https://thesool.com/front/find/M000000082/view.do?productId=PR00000209"
+      ]
+    }
   },
   {
     "id": "dongnae-pajeon",
@@ -613,7 +714,27 @@
         "title": "부산관광공사 · 동래할매파전",
         "url": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201002002001&uc_seq=1607"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [
+        "molluscs",
+        "crustaceans",
+        "egg"
+      ],
+      "allergens_check": [
+        "wheat",
+        "soy",
+        "fish",
+        "sesame"
+      ],
+      "vegan": "no",
+      "alcohol": "check",
+      "sources": [
+        "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201002002001&uc_seq=1607",
+        "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000404002000000"
+      ]
+    }
   },
   {
     "id": "busan-eomuk",
@@ -707,7 +828,26 @@
         "title": "부산관광공사 · 부산 길거리 음식",
         "url": "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [
+        "fish"
+      ],
+      "allergens_check": [
+        "wheat",
+        "egg",
+        "soy",
+        "crustaceans",
+        "milk"
+      ],
+      "vegan": "no",
+      "alcohol": "check",
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0079935",
+        "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
+      ]
+    }
   },
   {
     "id": "bibim-dangmyeon",
@@ -795,7 +935,23 @@
         "title": "부산관광공사 · 부산 길거리 음식",
         "url": "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [],
+      "allergens_check": [
+        "fish",
+        "wheat",
+        "egg",
+        "soy",
+        "sesame"
+      ],
+      "vegan": "check",
+      "alcohol": "check",
+      "sources": [
+        "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
+      ]
+    }
   },
   {
     "id": "multteok-yubu",
@@ -885,7 +1041,24 @@
         "title": "부산관광공사 · 부산 길거리 음식",
         "url": "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [
+        "soy"
+      ],
+      "allergens_check": [
+        "fish",
+        "wheat",
+        "egg",
+        "crustaceans"
+      ],
+      "vegan": "check",
+      "alcohol": "check",
+      "sources": [
+        "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
+      ]
+    }
   },
   {
     "id": "gupo-guksu",
@@ -975,7 +1148,25 @@
         "title": "한국학중앙연구원 · 구포국수",
         "url": "https://encykorea.aks.ac.kr/Article/E0079937"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [
+        "wheat",
+        "fish"
+      ],
+      "allergens_check": [
+        "egg",
+        "soy",
+        "sesame",
+        "crustaceans"
+      ],
+      "vegan": "no",
+      "alcohol": "check",
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0079937"
+      ]
+    }
   },
   {
     "id": "busan-wandang",
@@ -1065,6 +1256,24 @@
         "title": "부산관광공사 · 18번완당집",
         "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=2474"
       }
-    ]
+    ],
+    "dietary": {
+      "basis": "typical_recipe_not_certified",
+      "allergens_present": [
+        "wheat"
+      ],
+      "allergens_check": [
+        "egg",
+        "soy",
+        "crustaceans",
+        "fish",
+        "sesame"
+      ],
+      "vegan": "no",
+      "alcohol": "check",
+      "sources": [
+        "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=2474"
+      ]
+    }
   }
 ]

@@ -497,3 +497,43 @@ select {
 .rating-star-empty { fill: var(--sea-light); }
 .rating-star-full { fill: var(--sea); }
 .rating-control input[type="range"] { pointer-events: none; }
+
+/* Food details, image sharing and collection venues stay in the page scroll. */
+.dietary-summary { display: block; color: var(--sea); font-size: 11px; line-height: 1.5; margin-top: 9px; }
+.dietary-info { margin: 18px 0 24px; padding: 16px; border: 1px solid var(--sea-light); background: rgba(231,240,243,.78); border-radius: 14px; text-align: left; line-height: 1.65; }
+.dietary-info > b { font-size: 16px; }
+.dietary-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.dietary-badges span { border-radius: 8px; background: var(--paper); border: 1px solid var(--sea-light); font-size: 12px; padding: 4px 7px; }
+.dietary-badges .alcohol-badge { color: #754129; border-color: #c6a28b; }
+.dietary-info dl { margin: 10px 0; font-size: 13px; }
+.dietary-info dt { color: var(--sea); font-weight: 600; margin-top: 10px; }
+.dietary-info dd { margin: 3px 0 0; overflow-wrap: anywhere; }
+.dietary-info .tiny { margin-bottom: 0; }
+.table-image-preview { margin: 20px 0; }
+.table-image-preview img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--sea-light); box-shadow: 0 8px 24px #4f799215; }
+.table-image-preview figcaption { text-align: center; margin-top: 8px; }
+.pickup-section { margin: 22px 0; text-align: left; }
+.pickup-section h3 { font-size: 20px; margin: 24px 0 12px; }
+#pickup-map { height: 310px; width: 100%; border: 1px solid var(--sea-light); border-radius: 12px; isolation: isolate; background: var(--mist); }
+#pickup-map[hidden] { display: none; }
+#pickup-map-status:empty { display: none; }
+.pickup-list { display: grid; gap: 10px; margin-top: 14px; }
+.pickup-card { background: rgba(249,248,244,.95); border: 1px solid var(--sea-light); border-radius: 12px; padding: 13px; }
+.pickup-card.selected { border-color: var(--sea); box-shadow: 0 0 0 1px var(--sea); }
+.pickup-focus { display: flex; gap: 10px; width: 100%; padding: 0; background: none; border: 0; color: var(--ink); text-align: left; cursor: pointer; line-height: 1.5; }
+.pickup-focus b { font-size: 15px; }
+.pickup-focus small { display: block; font-size: 12px; margin-top: 4px; overflow-wrap: anywhere; }
+.pickup-number { flex: 0 0 26px; height: 26px; background: var(--mist); border-radius: 50%; text-align: center; color: var(--sea); font-size: 13px; padding-top: 3px; }
+.pickup-status { display: inline-block; color: #705645; background: #eee5dc; border-radius: 5px; font-size: 11px; margin: 10px 0 0 36px; padding: 3px 7px; }
+.pickup-status.active { color: #295d44; background: #e2eee5; }
+.pickup-card .source { margin: 8px 0 0 36px; font-size: 12px; }
+.pickup-pin { background: none; border: 0; }
+.pickup-pin span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #4F7992; border: 2px solid #fff; box-shadow: 0 2px 5px #332c2840; color: #fff; font: bold 13px sans-serif; }
+.pickup-pin b { display: block; transform: rotate(45deg); font-weight: 700; }
+.leaflet-container { font-family: inherit; }
+.leaflet-popup-content { font-size: 13px; line-height: 1.6; }
+.leaflet-popup-content p { margin: 7px 0; }
+.leaflet-container .leaflet-control-attribution { font-size: 9px; }
+.leaflet-control-zoom a { color: #332C28; }
+@media (max-width:350px) { #pickup-map { height: 280px; } .dietary-info { padding: 12px; } }
+

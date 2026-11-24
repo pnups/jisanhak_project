@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-25",
+  "prototype": true,
+  "coordinate_note": "facility_representative_point_not_collection_booth",
+  "geodata_attribution": "Some coordinates © OpenStreetMap contributors, ODbL 1.0; public data coordinates credited per venue.",
+  "locations": [
+    {
+      "id": "gimhae-airport",
+      "name": {
+        "ko": "김해국제공항",
+        "en": "Gimhae International Airport",
+        "zh": "金海国际机场",
+        "ja": "金海国際空港"
+      },
+      "category": "airport",
+      "address": "부산광역시 강서구 공항진입로 108",
+      "latitude": 35.179444,
+      "longitude": 128.938056,
+      "status": "candidate",
+      "source_url": "https://www.airport.co.kr/gimhae/main.do",
+      "coordinate_source_url": "https://www.data.go.kr/data/15002851/fileData.do",
+      "collection_detail": null,
+      "hours": null
+    },
+    {
+      "id": "nopo-terminal",
+      "name": {
+        "ko": "부산종합버스터미널 · 노포",
+        "en": "Busan Central Bus Terminal · Nopo",
+        "zh": "釜山综合客运站 · 老圃",
+        "ja": "釜山総合バスターミナル・老圃"
+      },
+      "category": "bus_terminal",
+      "address": "부산광역시 금정구 중앙대로 2238",
+      "latitude": 35.2847366,
+      "longitude": 129.0954603,
+      "status": "candidate",
+      "source_url": "https://bta.or.kr/centerList",
+      "coordinate_source_url": "https://www.openstreetmap.org/node/1430562320",
+      "collection_detail": null,
+      "hours": null
+    },
+    {
+      "id": "seobu-terminal",
+      "name": {
+        "ko": "부산서부버스터미널 · 사상",
+        "en": "Busan Seobu Bus Terminal · Sasang",
+        "zh": "釜山西部客运站 · 沙上",
+        "ja": "釜山西部バスターミナル・沙上"
+      },
+      "category": "bus_terminal",
+      "address": "부산광역시 사상구 사상로 201",
+      "latitude": 35.1631611,
+      "longitude": 128.9830186,
+      "status": "candidate",
+      "source_url": "https://www.openstreetmap.org/way/471714279",
+      "coordinate_source_url": "https://www.openstreetmap.org/way/471714279",
+      "collection_detail": null,
+      "hours": null
+    },
+    {
+      "id": "port-terminal",
+      "name": {
+        "ko": "부산항국제여객터미널",
+        "en": "Busan Port International Passenger Terminal",
+        "zh": "釜山港国际客运码头",
+        "ja": "釜山港国際旅客ターミナル"
+      },
+      "category": "ferry_terminal",
+      "address": "부산광역시 동구 충장대로 206",
+      "latitude": 35.117439,
+      "longitude": 129.0489621,
+      "status": "candidate",
+      "source_url": "https://www.busanpa.com/bpt/index.bpa?menuCd=DOM_000000401008000000",
+      "coordinate_source_url": "https://www.openstreetmap.org/way/368597686",
+      "collection_detail": null,
+      "hours": null
+    },
+    {
+      "id": "busan-city-hall",
+      "name": {
+        "ko": "부산광역시청",
+        "en": "Busan City Hall",
+        "zh": "釜山市政府",
+        "ja": "釜山市役所"
+      },
+      "category": "public_office",
+      "address": "부산광역시 연제구 중앙대로 1001",
+      "latitude": 35.1799421,
+      "longitude": 129.0752054,
+      "status": "candidate",
+      "source_url": "https://www.busan.go.kr/bhintro02",
+      "coordinate_source_url": "https://www.openstreetmap.org/way/468977727",
+      "collection_detail": null,
+      "hours": null
+    },
+    {
+      "id": "geumjeong-office",
+      "name": {
+        "ko": "금정구청",
+        "en": "Geumjeong District Office",
+        "zh": "金井区政府",
+        "ja": "金井区役所"
+      },
+      "category": "public_office",
+      "address": "부산광역시 금정구 중앙대로 1777",
+      "latitude": 35.242586,
+      "longitude": 129.092097,
+      "status": "candidate",
+      "source_url": "https://www.geumjeong.go.kr/index.geumj?menuCd=DOM_000000139006000000",
+      "coordinate_source_url": "https://www.data.go.kr/data/15025842/fileData.do",
+      "collection_detail": null,
+      "hours": null
+    },
+    {
+      "id": "busan-metro",
+      "name": {
+        "ko": "부산역 · 도시철도 1호선",
+        "en": "Busan Station · Metro Line 1",
+        "zh": "釜山站 · 地铁1号线",
+        "ja": "釜山駅・地下鉄1号線"
+      },
+      "category": "metro",
+      "address": "부산광역시 동구 초량동 · 도시철도 부산역",
+      "latitude": 35.1155992,
+      "longitude": 129.039936,
+      "status": "candidate",
+      "source_url": "https://www.openstreetmap.org/node/1768514188",
+      "coordinate_source_url": "https://www.openstreetmap.org/node/1768514188",
+      "collection_detail": null,
+      "hours": null
+    },
+    {
+      "id": "seomyeon-metro",
+      "name": {
+        "ko": "서면역 · 도시철도 1·2호선",
+        "en": "Seomyeon Station · Lines 1 & 2",
+        "zh": "西面站 · 地铁1、2号线",
+        "ja": "西面駅・地下鉄1・2号線"
+      },
+      "category": "metro",
+      "address": "부산광역시 부산진구 부전동 · 도시철도 서면역",
+      "latitude": 35.1581652,
+      "longitude": 129.0595263,
+      "status": "candidate",
+      "source_url": "https://www.openstreetmap.org/node/5782717001",
+      "coordinate_source_url": "https://www.openstreetmap.org/node/5782717001",
+      "collection_detail": null,
+      "hours": null
+    },
+    {
+      "id": "pnu-metro",
+      "name": {
+        "ko": "부산대역 · 도시철도 1호선",
+        "en": "Pusan National University Station · Line 1",
+        "zh": "釜山大学站 · 地铁1号线",
+        "ja": "釜山大駅・地下鉄1号線"
+      },
+      "category": "metro",
+      "address": "부산광역시 금정구 장전동 · 도시철도 부산대역",
+      "latitude": 35.2296377,
+      "longitude": 129.0893608,
+      "status": "candidate",
+      "source_url": "https://www.openstreetmap.org/node/5584656519",
+      "coordinate_source_url": "https://www.openstreetmap.org/node/5584656519",
+      "collection_detail": null,
+      "hours": null
+    }
+  ]
+}
