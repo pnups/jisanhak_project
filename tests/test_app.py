@@ -16,7 +16,7 @@ class Features(unittest.TestCase):
   for f in foods:
    for lang in ('ko','en','zh','ja'):
     for key in ('name','subtitle','story','notice','area','order'):self.assertTrue(f[key][lang])
-    self.assertEqual(len(f['story'][lang]),5)
+    self.assertEqual(len(f['story'][lang]),7)
    self.assertEqual(self.c.get(f['image']).status_code,200)
  def test_rating_validation(self):
   for invalid in [0,5.5,4.2]:
@@ -111,4 +111,5 @@ class Features(unittest.TestCase):
   r=self.c.post('/api/recommend',json={'form':'hot','spice':0,'base':'meat','texture':'soft','drink':'no','restrictions':['no_pork'],'language':'zh'}).json()
   self.assertNotIn('dwaeji-gukbap',[i['food_id'] for i in r['needs_confirmation']])
 if __name__=='__main__':unittest.main()
+
 

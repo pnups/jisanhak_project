@@ -34,32 +34,40 @@
     },
     "story": {
       "ko": [
-        "조방은 옛 조선방직 공장 주변을 가리키던 부산의 지명입니다.",
-        "그 일대에서 낙지 요리를 파는 식당들이 지역의 맛을 이어왔습니다.",
-        "자작한 양념에 낙지를 익혀 밥과 함께 즐깁니다.",
-        "낙곱새는 곱창과 새우를 더한 별도 조합으로, 기본 낙지와 재료가 다릅니다.",
-        "같은 이름 안에서도 가게마다 달라지는 양념과 식감을 만나보세요."
+        "조방은 옛 조선방직 공장의 줄임말입니다.",
+        "공장은 부산 범일동 일대에 있었습니다.",
+        "그 주변에서 낙지볶음 가게들이 자리를 잡았습니다.",
+        "공장 노동자들이 즐겨 찾던 음식으로 전해집니다.",
+        "낙지를 매콤한 양념에 익혀 먹습니다.",
+        "밥과 함께 먹으면 든든한 한 끼가 됩니다.",
+        "음식 이름에 부산의 공장과 노동자들의 기억이 남아 있습니다."
       ],
       "en": [
-        "Jobang is a Busan place name linked to a former textile factory.",
-        "Octopus restaurants around this neighbourhood helped establish its food identity.",
-        "Octopus cooks in a spicy sauce that is often eaten with rice.",
-        "Nakgopsae adds tripe and shrimp; it is not the same ingredient combination.",
-        "Explore how each restaurant gives this local dish its own flavour."
+        "Jobang is short for Joseon Bangjik, a former textile factory.",
+        "The factory stood around Beomil-dong in Busan.",
+        "Octopus restaurants grew around it.",
+        "Local accounts describe the dish as a favourite of factory workers.",
+        "The octopus is cooked in a spicy sauce.",
+        "It makes a filling meal with rice.",
+        "Its name keeps a memory of Busan’s factories and workers."
       ],
       "zh": [
-        "Jobang 这一釜山地名与过去的纺织工厂有关。",
-        "这一带的章鱼餐馆逐渐形成了当地的饮食特色。",
-        "章鱼在辣酱中煮熟，常配米饭食用。",
-        "낙곱새另外加入肠类和虾，与普通辣炒章鱼的配料不同。",
-        "可以比较各家餐馆不同的调味和口感。"
+        "Jobang是旧朝鲜纺织工厂名称的简称。",
+        "工厂曾位于釜山凡一洞一带。",
+        "周围逐渐出现了炒章鱼店。",
+        "据当地介绍，这是工人们喜爱的食物。",
+        "章鱼在香辣酱料中煮熟。",
+        "配米饭就能吃成饱足的一餐。",
+        "这个名字保留了釜山工厂与劳动者的记忆。"
       ],
       "ja": [
-        "ジョバンは、かつての繊維工場に由来する釜山の地名です。",
-        "周辺のタコ料理店が、この地域の食の特色を育んできました。",
-        "タコを辛いタレで煮て、ご飯と一緒に味わいます。",
-        "ナッコプセは内臓とエビを加えた別の組み合わせです。",
-        "店ごとに異なる味付けや食感を楽しんでください。"
+        "ジョバンは、かつての朝鮮紡織工場の略称です。",
+        "工場は釜山の凡一洞周辺にありました。",
+        "その周りにタコ料理店が集まりました。",
+        "工場で働く人々に親しまれた料理と伝えられています。",
+        "タコを辛いタレで煮て食べます。",
+        "ご飯と一緒に食べると、しっかりした食事になります。",
+        "名前には釜山の工場と働く人々の記憶が残っています。"
       ]
     },
     "notice": {
@@ -82,8 +90,8 @@
     },
     "sources": [
       {
-        "title": "부산관광공사 · 원조할매낙지",
-        "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=92"
+        "title": "한국문화원연합회 · 노동자들의 삶과 조방낙지",
+        "url": "https://ncms.nculture.org/food/story/703"
       }
     ],
     "dietary": {
@@ -103,6 +111,18 @@
       "sources": [
         "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=92"
       ]
+    },
+    "story_theme": {
+      "ko": "산업화와 노동자의 삶",
+      "en": "Industry and working lives",
+      "zh": "工业与劳动者生活",
+      "ja": "産業と働く人々"
+    },
+    "history_note": {
+      "ko": "노동자들의 음식이라는 설명은 지역 문화자료의 전승을 따랐습니다.",
+      "en": "The workers’ food account follows local cultural records.",
+      "zh": "工人饮食的说法参考了地方文化资料。",
+      "ja": "労働者の料理という説明は地域文化資料の伝承に基づきます。"
     }
   },
   {
@@ -140,32 +160,40 @@
     },
     "story": {
       "ko": [
-        "밀면은 부산을 대표하는 차가운 면 음식 중 하나입니다.",
-        "밀가루와 전분으로 만든 면을 차가운 육수 또는 비빔양념과 먹습니다.",
-        "같은 밀면도 물밀면과 비빔밀면의 경험은 다릅니다.",
-        "육수와 양념의 배합에는 가게마다 쌓아온 방식이 담깁니다.",
-        "처음에는 양념을 조금씩 섞으며 자신에게 맞는 맛을 찾아보세요."
+        "한국전쟁 때 많은 피란민이 부산으로 왔습니다.",
+        "북에서 온 사람들은 고향의 냉면을 그리워했습니다.",
+        "구하기 힘든 메밀 대신 구호품인 밀가루를 썼다고 전해집니다.",
+        "이렇게 만든 면이 부산의 입맛에 맞게 바뀌었습니다.",
+        "차가운 육수에 담거나 양념에 비벼 먹습니다.",
+        "우암동에는 밀면의 시작을 이야기하는 오래된 가게가 있습니다.",
+        "밀면에는 고향을 떠난 사람들의 기억이 담겨 있습니다."
       ],
       "en": [
-        "Milmyeon is one of Busan's signature cold noodle dishes.",
-        "Wheat-and-starch noodles are served in chilled broth or with a mixing sauce.",
-        "Broth milmyeon and spicy mixed milmyeon offer different experiences.",
-        "Each shop develops its own balance of stock and seasoning.",
-        "Mix the seasoning gradually to find the flavour you enjoy."
+        "Many people fled to Busan during the Korean War.",
+        "Those from the north missed the cold noodles of home.",
+        "Accounts say they used relief flour when buckwheat was hard to find.",
+        "The noodles gradually changed to suit local tastes.",
+        "They are served in cold broth or mixed with sauce.",
+        "Old restaurants in Uam-dong tell part of this story.",
+        "Milmyeon carries memories of people far from home."
       ],
       "zh": [
-        "小麦冷面是釜山具有代表性的冷面料理。",
-        "用小麦和淀粉制成的面条，搭配冷汤或拌酱食用。",
-        "汤冷面和辣拌冷面的风味不同。",
-        "每家店都有自己的高汤与调味比例。",
-        "逐渐拌入调料，找到适合自己的味道。"
+        "韩国战争时期，许多人来到釜山避难。",
+        "来自北方的人们想念家乡的冷面。",
+        "据说，他们用救济面粉代替难以买到的荞麦。",
+        "这种面条逐渐适应了釜山人的口味。",
+        "它可以配冷汤，也可以拌酱食用。",
+        "牛岩洞的老店讲述着米面的起源故事。",
+        "米面保留了离开故乡的人们的记忆。"
       ],
       "ja": [
-        "ミルミョンは釜山を代表する冷たい麺料理の一つです。",
-        "小麦とでんぷんの麺を、冷たいスープやタレで味わいます。",
-        "スープ入りと辛い混ぜ麺では、異なる味が楽しめます。",
-        "店ごとに、だしと味付けのバランスが異なります。",
-        "調味料を少しずつ混ぜて、好みの味を探してください。"
+        "朝鮮戦争の時、多くの人が釜山へ避難しました。",
+        "北から来た人々は故郷の冷麺を懐かしみました。",
+        "手に入りにくいそば粉の代わりに、救援物資の小麦粉を使ったと伝わります。",
+        "その麺は釜山の人々の好みに合わせて変わりました。",
+        "冷たいスープに入れたり、タレと混ぜたりして食べます。",
+        "牛岩洞の老舗には、ミルミョンの始まりの話が残っています。",
+        "ミルミョンには、故郷を離れた人々の記憶が込められています。"
       ]
     },
     "notice": {
@@ -188,8 +216,16 @@
     },
     "sources": [
       {
-        "title": "문화체육관광부 · 부산 음식 소개",
-        "url": "https://www.korean-culture.org/koreanet/view.do?RN=4&seq=11157"
+        "title": "부산시보 · 우암동과 밀면",
+        "url": "https://www.busan.go.kr/news/totalnews01/view?dataNo=65044&gugun=Next"
+      },
+      {
+        "title": "부산 임시수도기념관 · 피란민이 만든 음식, 부산 밀면",
+        "url": "https://www.busan.go.kr/monument/mmexhibinfo03006"
+      },
+      {
+        "title": "부산미래유산 · 동항성당과 밀면",
+        "url": "https://www.busan.go.kr/futureheritage/meetfuture01/1685601"
       }
     ],
     "dietary": {
@@ -208,6 +244,18 @@
       "sources": [
         "https://www.korean-culture.org/koreanet/view.do?RN=4&seq=11157"
       ]
+    },
+    "story_theme": {
+      "ko": "전쟁과 피란의 기억",
+      "en": "War and memories of home",
+      "zh": "战争与避难的记忆",
+      "ja": "戦争と避難の記憶"
+    },
+    "history_note": {
+      "ko": "최초 가게와 탄생 시점에 대한 설명은 자료마다 차이가 있습니다.",
+      "en": "Accounts differ on the first shop and exact starting date.",
+      "zh": "关于首家店铺及确切起源年份，各资料存在差异。",
+      "ja": "最初の店や正確な成立時期は、資料によって異なります。"
     }
   },
   {
@@ -245,32 +293,40 @@
     },
     "story": {
       "ko": [
-        "씨앗호떡은 남포동 일대에서 만날 수 있는 부산의 길거리 간식입니다.",
-        "구운 호떡을 갈라 씨앗과 달콤한 속을 채워 먹습니다.",
-        "반죽의 쫄깃함과 씨앗의 고소함이 한입에 겹쳐집니다.",
-        "시장과 거리를 걸으며 잠시 멈춰 먹는 재미가 있습니다.",
-        "따뜻한 호떡 하나로 부산의 거리 음식을 경험해보세요."
+        "호떡은 중국 상인들을 통해 한국에 전해졌다고 알려져 있습니다.",
+        "한국에서는 달콤한 속을 넣는 간식으로 바뀌었습니다.",
+        "씨앗호떡은 1980년대 남포동 거리에서 시작됐다고 전해집니다.",
+        "구운 호떡을 갈라 씨앗과 견과류를 넣습니다.",
+        "해바라기씨와 땅콩 등이 고소한 맛을 냅니다.",
+        "손에 들고 먹는 부산의 길거리 간식이 되었습니다.",
+        "다른 곳의 음식이 부산의 거리에서 새로워진 모습입니다."
       ],
       "en": [
-        "Ssiat hotteok is a familiar street snack around Nampo-dong.",
-        "A cooked pancake is opened and filled with seeds and a sweet mixture.",
-        "Chewy dough and nutty seeds bring contrasting textures to each bite.",
-        "Stopping for one is part of exploring Busan's market streets.",
-        "Enjoy it warm as a small introduction to the city's street food."
+        "Hotteok is believed to have reached Korea through Chinese traders.",
+        "In Korea, it became a snack with a sweet filling.",
+        "Busan’s seed-filled version is said to have started in Nampo-dong in the 1980s.",
+        "The cooked pancake is split open and filled with seeds and nuts.",
+        "Sunflower seeds and peanuts add a nutty taste.",
+        "It became a Busan snack to eat while walking.",
+        "It shows how a food can take a new form on a city’s streets."
       ],
       "zh": [
-        "籽仁糖饼是南浦洞一带常见的街头小吃。",
-        "煎好的饼被切开，填入籽仁和甜馅。",
-        "有嚼劲的饼皮与香脆的籽仁形成不同口感。",
-        "边逛釜山市场边买一份，也是体验街区的方法。",
-        "趁热品尝，作为认识釜山街头饮食的起点。"
+        "据说，糖饼由中国商人传入韩国。",
+        "在韩国，它逐渐变成了包甜馅的小吃。",
+        "据说，籽仁糖饼在1980年代的南浦洞街头出现。",
+        "做好的糖饼会被切开，再装入种子和坚果。",
+        "葵花籽和花生带来香味。",
+        "它成了可以边走边吃的釜山街头小吃。",
+        "一道外来的食物，在釜山街头有了新模样。"
       ],
       "ja": [
-        "シアホットクは南浦洞周辺で親しまれる屋台のおやつです。",
-        "焼いた生地を開き、種や甘い具を詰めます。",
-        "もちっとした生地と香ばしい種の食感が楽しめます。",
-        "市場の通りを歩きながら、一つ買ってみるのも楽しみ方です。",
-        "温かいうちに、釜山の屋台の味を体験してください。"
+        "ホットクは中国の商人を通じて韓国に伝わったとされています。",
+        "韓国では甘い具を入れるおやつになりました。",
+        "種入りのホットクは、1980年代の南浦洞で始まったと伝えられます。",
+        "焼いたホットクを開き、種やナッツを詰めます。",
+        "ヒマワリの種や落花生が香ばしさを加えます。",
+        "歩きながら食べられる釜山の屋台おやつになりました。",
+        "外から来た食べ物が、釜山の街で新しくなった姿です。"
       ]
     },
     "notice": {
@@ -293,8 +349,12 @@
     },
     "sources": [
       {
-        "title": "부산관광공사 · 부산 길거리 음식",
-        "url": "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
+        "title": "한국학중앙연구원 · 부산 남포동 씨앗호떡",
+        "url": "https://encykorea.aks.ac.kr/Article/E0079938"
+      },
+      {
+        "title": "한국문화원연합회 · 부산 씨앗호떡",
+        "url": "https://ncms.nculture.org/food/story/5375"
       }
     ],
     "dietary": {
@@ -315,6 +375,18 @@
       "sources": [
         "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
       ]
+    },
+    "story_theme": {
+      "ko": "남포동과 거리문화",
+      "en": "Nampo-dong street life",
+      "zh": "南浦洞与街头文化",
+      "ja": "南浦洞と屋台文化"
+    },
+    "history_note": {
+      "ko": "전래 경로와 1980년대 기원은 자료에 소개된 설입니다.",
+      "en": "The arrival route and 1980s origin are accounts reported in the references.",
+      "zh": "传入路线及1980年代起源为参考资料中的说法。",
+      "ja": "伝来経路や1980年代の起源は、参考資料で紹介された説です。"
     }
   },
   {
@@ -352,32 +424,40 @@
     },
     "story": {
       "ko": [
-        "사상 삼락동에는 낙동강변을 따라 재첩 요리를 내는 식당들이 있습니다.",
-        "작은 민물조개인 재첩을 맑은 국으로 즐기는 음식입니다.",
-        "작은 조갯살과 뜨거운 국물을 함께 떠먹습니다.",
-        "국과 밥, 여러 반찬이 함께 나오는 상차림도 만날 수 있습니다.",
-        "부산의 바다뿐 아니라 강변에도 이어지는 음식 문화를 느껴보세요."
+        "삼락동은 낙동강 가까이에 있는 부산의 동네입니다.",
+        "낙동강 하구에서는 재첩을 많이 잡았습니다.",
+        "이 작은 조개를 끓여 재첩국을 만들었습니다.",
+        "재첩국을 이고 새벽 골목을 다니던 여성들이 있었습니다.",
+        "국을 팔아 가족의 생계를 꾸렸습니다.",
+        "산업화와 하천 오염은 재첩잡이에도 영향을 주었습니다.",
+        "재첩국에는 강의 환경과 부산 여성들의 생활이 함께 담겨 있습니다."
       ],
       "en": [
-        "Samnak-dong has restaurants serving clam dishes near the Nakdong River.",
-        "Jaecheopguk is a clear soup made with tiny freshwater clams.",
-        "Small clam pieces are eaten with spoonfuls of hot broth.",
-        "Some meals arrive with rice and several side dishes.",
-        "Discover a riverside food tradition alongside Busan's better-known sea."
+        "Samnak-dong is a Busan neighbourhood near the Nakdong River.",
+        "The river’s estuary was once a rich source of small freshwater clams.",
+        "People boiled these clams to make jaecheopguk.",
+        "Women carried the soup through neighbourhoods at dawn.",
+        "Selling it helped support their families.",
+        "Industrial growth and river pollution also affected clam harvesting.",
+        "The soup tells a story of the river and the women who lived by it."
       ],
       "zh": [
-        "三乐洞在洛东江附近有供应蚬子料理的餐馆。",
-        "蚬子汤是用小型淡水贝类熬成的清汤。",
-        "用汤匙连同热汤一起品尝小蚬肉。",
-        "有些套餐会配米饭和几种小菜。",
-        "除了熟悉的海洋，也可以认识釜山的江畔饮食。"
+        "三乐洞是釜山靠近洛东江的街区。",
+        "洛东江河口曾有丰富的河蚬。",
+        "人们把这些小贝煮成河蚬汤。",
+        "过去有妇女顶着汤罐，在清晨走过街巷。",
+        "卖汤帮助她们维持家庭生活。",
+        "工业发展和河流污染也影响了捕捞。",
+        "这碗汤记录着江河环境与釜山女性的生活。"
       ],
       "ja": [
-        "三楽洞には、洛東江の近くで貝料理を出す店があります。",
-        "チェチョプククは、小さな淡水の貝を使った澄んだスープです。",
-        "熱いスープと小さな貝の身を、スプーンで味わいます。",
-        "ご飯や数種類のおかずが付く場合もあります。",
-        "海だけでなく、釜山の川辺の食文化にも触れてみてください。"
+        "三楽洞は、洛東江に近い釜山の町です。",
+        "洛東江の河口では、多くのシジミが採れました。",
+        "この小さな貝を煮て、シジミ汁を作りました。",
+        "夜明けの路地で、汁を運んで売る女性たちがいました。",
+        "その売り上げが家族の暮らしを支えました。",
+        "工業化と川の汚染は、シジミ漁にも影響を与えました。",
+        "この汁には、川の環境と釜山の女性たちの生活が重なっています。"
       ]
     },
     "notice": {
@@ -400,8 +480,12 @@
     },
     "sources": [
       {
-        "title": "부산관광공사 · 하동재첩국",
-        "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=164"
+        "title": "부산광역시 · 낙동강 하구의 재첩",
+        "url": "https://www.busan.go.kr/depart/ahspeciality08"
+      },
+      {
+        "title": "국립민속박물관 · 부산, 바다와 뭍의 나들목",
+        "url": "https://webzine.nfm.go.kr/2021/06/02/부산-바다와-뭍의-나들목/"
       }
     ],
     "dietary": {
@@ -419,6 +503,18 @@
       "sources": [
         "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=164"
       ]
+    },
+    "story_theme": {
+      "ko": "낙동강과 여성의 생계",
+      "en": "The river and women’s livelihoods",
+      "zh": "洛东江与女性的生计",
+      "ja": "洛東江と女性の暮らし"
+    },
+    "history_note": {
+      "ko": "",
+      "en": "",
+      "zh": "",
+      "ja": ""
     }
   },
   {
@@ -456,32 +552,40 @@
     },
     "story": {
       "ko": [
-        "돼지국밥은 부산에서 일상적으로 만나는 국과 밥의 음식입니다.",
-        "돼지 육수에 고기를 담고 밥을 곁들이거나 말아 먹습니다.",
-        "부산의 여러 국밥집은 저마다 다른 국물과 고기 구성을 이어갑니다.",
-        "다대기와 새우젓을 따로 더하며 맛을 조절하는 즐거움도 있습니다.",
-        "먼저 국물을 맛본 뒤 자신에게 맞는 한 끼를 만들어보세요."
+        "돼지국밥은 부산과 경남에서 사랑받아 온 서민음식입니다.",
+        "처음 시작된 곳에 대해서는 여러 설이 있습니다.",
+        "한국전쟁 때 피란민들이 만들었다는 이야기가 있습니다.",
+        "밀양의 장터음식이 부산으로 퍼졌다는 이야기도 있습니다.",
+        "돼지고기와 국물에 밥을 곁들여 먹습니다.",
+        "일하는 사람들의 배를 든든하게 채워 주었습니다.",
+        "지금도 부산 사람들의 일상 가까이에 있는 음식입니다."
       ],
       "en": [
-        "Pork soup with rice is an everyday favourite in Busan.",
-        "Slices of pork sit in a pork-based broth, with rice inside or alongside.",
-        "The city's soup shops vary in their broth and choice of meat cuts.",
-        "Chilli paste and salted shrimp are often offered to adjust the flavour.",
-        "Taste the broth first, then season it to suit your own palate."
+        "Pork gukbap has long been an everyday meal in Busan and Gyeongnam.",
+        "There is more than one account of its beginnings.",
+        "One links it to people displaced by the Korean War.",
+        "Another traces it to market food from Miryang.",
+        "Pork and broth are served with rice.",
+        "It gave working people a filling meal.",
+        "It remains part of everyday life in Busan."
       ],
       "zh": [
-        "猪肉汤饭是釜山人日常喜爱的料理。",
-        "猪肉片放入猪肉高汤中，米饭可在汤里或另外盛放。",
-        "不同店家的高汤与肉的部位各有特色。",
-        "辣酱和虾酱常用来调整味道。",
-        "先尝原汤，再按自己的口味逐渐调味。"
+        "猪肉汤饭一直是釜山和庆南受欢迎的平民食物。",
+        "关于它的起源，有不同的说法。",
+        "一种说法把它与战争时期的避难者联系起来。",
+        "另一种说法认为，它从密阳的集市传到釜山。",
+        "人们把猪肉、热汤和米饭一起吃。",
+        "这顿饭曾让劳动者吃饱肚子。",
+        "今天，它仍是釜山日常生活的一部分。"
       ],
       "ja": [
-        "テジクッパは、釜山で日常的に親しまれる料理です。",
-        "豚肉のだしに肉が入り、ご飯は中に入る場合と別添えの場合があります。",
-        "店ごとに、だしや使う肉の部位が異なります。",
-        "辛い薬味やアミの塩辛で、味を調整することができます。",
-        "まずスープを味わい、少しずつ好みの味にしてください。"
+        "豚肉クッパは、釜山と慶南で親しまれてきた庶民の料理です。",
+        "始まりについては、いくつかの説があります。",
+        "朝鮮戦争の避難民が作ったという話があります。",
+        "密陽の市場料理が釜山へ広がったという話もあります。",
+        "豚肉とスープに、ご飯を添えて食べます。",
+        "働く人々のお腹をしっかり満たしてきました。",
+        "今も釜山の日常に身近な料理です。"
       ]
     },
     "notice": {
@@ -504,8 +608,8 @@
     },
     "sources": [
       {
-        "title": "국립민속박물관 · 돼지국밥",
-        "url": "https://folkency.nfm.go.kr/topic/detail/7523"
+        "title": "부산미래유산 · 돼지국밥의 역사",
+        "url": "https://www.busan.go.kr/futureheritage/meetfuture01/1690891"
       }
     ],
     "dietary": {
@@ -523,6 +627,18 @@
       "sources": [
         "https://folkency.nfm.go.kr/topic/detail/7523"
       ]
+    },
+    "story_theme": {
+      "ko": "피란과 서민의 일상",
+      "en": "Displacement and everyday life",
+      "zh": "避难与平民日常",
+      "ja": "避難と庶民の日常"
+    },
+    "history_note": {
+      "ko": "기원은 하나로 확정하지 않고 피란민설과 밀양 장터설을 함께 소개했습니다.",
+      "en": "The refugee and Miryang market accounts are presented as alternative origins.",
+      "zh": "同时介绍避难者起源说与密阳集市说，不认定单一起源。",
+      "ja": "起源を一つに断定せず、避難民説と密陽の市場説を併記しました。"
     }
   },
   {
@@ -556,32 +672,40 @@
     },
     "story": {
       "ko": [
-        "금정산성마을에는 누룩을 만들고 술을 빚는 문화가 이어집니다.",
-        "금정산성막걸리는 그 전통 누룩으로 빚는 지역의 술입니다.",
-        "쌀과 누룩, 물이 발효하면서 특유의 맛을 만듭니다.",
-        "음식과 곁들이며 지역의 발효 문화를 만나는 방법이 됩니다.",
-        "술을 선택하지 않아도 부산 한 상의 모든 미션을 완료할 수 있습니다."
+        "금정산성마을은 부산의 산속에 자리한 마을입니다.",
+        "땅이 척박해 농사만으로 살기 어려웠다고 전해집니다.",
+        "주민들은 누룩을 만들어 팔며 생계를 이어 갔습니다.",
+        "그 누룩으로 술을 빚는 전통도 이어졌습니다.",
+        "산성을 쌓던 사람들이 새참으로 마셨다는 이야기도 있습니다.",
+        "1980년에는 향토주로 지정되어 양성화되었습니다.",
+        "한 잔의 막걸리에 마을의 생계와 전통이 담겨 있습니다."
       ],
       "en": [
-        "Sanseong Village keeps a tradition of making nuruk fermentation starters.",
-        "Geumjeongsanseong makgeolli is a local alcoholic drink made with that tradition.",
-        "Rice, nuruk and water ferment to develop its distinctive flavour.",
-        "Pairing it with food is one way to explore the area's fermentation culture.",
-        "You can complete every table mission without choosing alcohol."
+        "Geumjeongsanseong Village sits in Busan’s mountains.",
+        "Local accounts describe land that was difficult to farm.",
+        "Residents earned a living by making and selling nuruk, a fermentation starter.",
+        "They also kept a tradition of brewing with it.",
+        "One story links the drink to workers building the fortress.",
+        "In 1980, it received recognition as a local traditional liquor.",
+        "The drink carries a story of village livelihoods and skills passed down."
       ],
       "zh": [
-        "山城村保留着制作传统发酵酒曲的习惯。",
-        "金井山城米酒是与这一传统相连的当地酒类。",
-        "米、酒曲和水发酵后，形成独特的风味。",
-        "搭配食物品尝，也是认识当地发酵文化的方法。",
-        "即使不选酒类，也能完成所有食桌任务。"
+        "金井山城村位于釜山的山中。",
+        "据记载，当地土地贫瘠，单靠种田难以生活。",
+        "村民制作并出售酒曲来维持生计。",
+        "他们也延续了用酒曲酿酒的传统。",
+        "还有筑城工人把它当作工间酒的故事。",
+        "1980年，它获认定为乡土酒，生产得到合法化。",
+        "一杯米酒中，留下了村庄的生计与传统。"
       ],
       "ja": [
-        "山城村には、発酵に使うヌルクを作る伝統があります。",
-        "金井山城マッコリは、その伝統につながる地域のお酒です。",
-        "米、ヌルク、水を発酵させ、独特の風味を生み出します。",
-        "食事と合わせて、地域の発酵文化を味わうこともできます。",
-        "お酒を選ばなくても、すべての食卓ミッションを完了できます。"
+        "金井山城村は、釜山の山の中にあります。",
+        "土地がやせていて、農業だけでは暮らしにくかったと伝わります。",
+        "住民はヌルクという発酵用の麹を作り、売っていました。",
+        "そのヌルクで酒を造る伝統も受け継がれました。",
+        "城を築く人々が休憩時に飲んだという話もあります。",
+        "1980年には郷土酒に指定され、製造が公認されました。",
+        "一杯のマッコリに、村の暮らしと技が込められています。"
       ]
     },
     "notice": {
@@ -604,12 +728,12 @@
     },
     "sources": [
       {
-        "title": "금정구 · 금정산성마을 체험투어",
-        "url": "https://www.geumjeong.go.kr/tour/index.geumj?menuCd=DOM_000000413008000000"
+        "title": "한국학중앙연구원 · 산성막걸리",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026253"
       },
       {
-        "title": "국립민속박물관 · 산성막걸리",
-        "url": "https://folkency.nfm.go.kr/topic/detail/7719"
+        "title": "금정산성막걸리 · 양조장",
+        "url": "https://sanmak.kr/"
       }
     ],
     "dietary": {
@@ -625,6 +749,18 @@
         "https://folkency.nfm.go.kr/topic/detail/7719",
         "https://thesool.com/front/find/M000000082/view.do?productId=PR00000209"
       ]
+    },
+    "story_theme": {
+      "ko": "마을과 전통 누룩",
+      "en": "Village life and traditional nuruk",
+      "zh": "村庄与传统酒曲",
+      "ja": "村の暮らしとヌルク"
+    },
+    "history_note": {
+      "ko": "산성 축성 때의 이야기는 전승으로, 1980년 지정은 백과사전의 역사 설명으로 구분했습니다.",
+      "en": "The fortress-building account is a tradition; the 1980 recognition follows the encyclopedia’s historical account.",
+      "zh": "筑城故事作为传说介绍；1980年的认定参考百科全书的历史记述。",
+      "ja": "築城の話は伝承、1980年の指定は百科事典の歴史説明として区別しています。"
     }
   },
   {
@@ -663,32 +799,40 @@
     },
     "story": {
       "ko": [
-        "동래파전은 부산 동래의 이름을 품은 향토음식입니다.",
-        "파와 해산물을 반죽과 함께 부쳐 냅니다.",
-        "두툼하고 부드러운 식감 등 가게마다 다른 조리법이 있습니다.",
-        "먹기 좋은 크기로 나누어 소스를 곁들이며 즐깁니다.",
-        "동래라는 지역의 이름이 음식으로 이어지는 방식을 만나보세요."
+        "동래는 오래전부터 부산의 중요한 고장이었습니다.",
+        "조선시대에는 일본과의 교역이 이루어졌습니다.",
+        "주변의 농촌과 바다에서는 다양한 먹거리가 모였습니다.",
+        "동래파전은 파와 해산물을 함께 부칩니다.",
+        "파의 향과 해산물의 맛을 한 번에 느낄 수 있습니다.",
+        "동래의 오래된 가게들이 이 맛을 이어 왔습니다.",
+        "땅과 바다의 재료가 만난 동래의 음식입니다."
       ],
       "en": [
-        "Dongnae pajeon carries the name of Busan's Dongnae district.",
-        "Scallions and seafood are cooked together in a pancake batter.",
-        "Recipes vary, including thick pancakes with a soft texture.",
-        "Divide it into bite-sized pieces and add dipping sauce to taste.",
-        "Discover how a neighbourhood's name lives on through its food."
+        "Dongnae has long been an important part of Busan.",
+        "Trade with Japan took place here during the Joseon period.",
+        "Food came from nearby farmland and the sea.",
+        "Dongnae pajeon brings green onions and seafood together in a pancake.",
+        "You can taste both in one bite.",
+        "Long-established restaurants have helped keep the dish alive.",
+        "It is a Dongnae food where land and sea meet."
       ],
       "zh": [
-        "东莱葱饼以釜山东莱地区命名。",
-        "大葱与海鲜和面糊一起煎制。",
-        "配方因店而异，也有厚实柔软的版本。",
-        "切成一口大小，按喜好蘸酱品尝。",
-        "从食物中感受一个地区名字的延续。"
+        "东莱自古就是釜山的重要地区。",
+        "朝鲜王朝时期，这里开展了对日贸易。",
+        "周围的农田与大海带来了多种食材。",
+        "东莱葱饼把葱和海鲜一起煎制。",
+        "一口就能尝到葱香与海鲜的味道。",
+        "东莱的老店一直延续着这种做法。",
+        "这是陆地与海洋食材相遇的东莱料理。"
       ],
       "ja": [
-        "東莱パジョンは、釜山の東莱地区の名を持つ料理です。",
-        "ネギと海鮮を生地に合わせて焼き上げます。",
-        "厚く柔らかな食感のものなど、作り方は店によって異なります。",
-        "食べやすく分け、好みの量のタレで味わってください。",
-        "料理を通して、地域の名前が受け継がれる様子に触れてみてください。"
+        "東莱は、昔から釜山の重要な地域でした。",
+        "朝鮮王朝時代には、日本との交易が行われました。",
+        "周りの農村や海から、さまざまな食材が集まりました。",
+        "東莱パジョンは、ネギと海産物を一緒に焼きます。",
+        "ネギの香りと海産物の味を一度に楽しめます。",
+        "東莱の老舗が、この味を受け継いできました。",
+        "陸と海の食材が出会う、東莱の料理です。"
       ]
     },
     "notice": {
@@ -711,8 +855,12 @@
     },
     "sources": [
       {
-        "title": "부산관광공사 · 동래할매파전",
-        "url": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201002002001&uc_seq=1607"
+        "title": "한국문화원연합회 · 동래부와 동래파전",
+        "url": "https://ncms.nculture.org/food/story/1731"
+      },
+      {
+        "title": "한국문화원연합회 · 동래할매파전",
+        "url": "https://ncms.nculture.org/long-standing-shops/story/8293"
       }
     ],
     "dietary": {
@@ -734,6 +882,18 @@
         "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201002002001&uc_seq=1607",
         "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000404002000000"
       ]
+    },
+    "story_theme": {
+      "ko": "동래의 교역과 먹거리",
+      "en": "Dongnae’s trade and food",
+      "zh": "东莱的贸易与饮食",
+      "ja": "東莱の交易と食"
+    },
+    "history_note": {
+      "ko": "",
+      "en": "",
+      "zh": "",
+      "ja": ""
     }
   },
   {
@@ -773,32 +933,40 @@
     },
     "story": {
       "ko": [
-        "부산어묵은 생선살을 가공하는 지역의 음식 산업과 함께 성장했습니다.",
-        "으깬 생선살을 반죽해 다양한 모양과 식감으로 만듭니다.",
-        "부산의 시장에서는 어묵 꼬치와 길쭉한 물떡을 국물과 함께 즐깁니다.",
-        "물떡은 떡을 국물에 담가 부드럽고 쫄깃하게 먹는 음식입니다.",
-        "같은 국물 안에서 어묵과 떡이 만드는 서로 다른 식감을 비교해보세요."
+        "항구도시 부산에는 일본의 어묵 제조문화가 전해졌습니다.",
+        "광복 이후에는 부산의 어묵공장들이 성장했습니다.",
+        "생선살을 다져 만드는 어묵은 시장의 먹거리가 되었습니다.",
+        "부산에서는 가래떡도 어묵 국물에 담가 먹습니다.",
+        "이 떡을 물떡이라고 부릅니다.",
+        "어묵과 물떡은 포장마차에서 함께 만날 수 있습니다.",
+        "부산의 수산업과 길거리 음식문화가 이어지는 조합입니다."
       ],
       "en": [
-        "Busan eomuk grew alongside the city's fish-processing food industry.",
-        "Minced fish is formed into pieces with different shapes and textures.",
-        "Busan market stalls serve fish cake skewers and long rice cakes in warm broth.",
-        "Multteok is a rice cake softened in the broth for a tender, chewy bite.",
-        "Compare the different textures of fish cake and rice cake in the same warming broth."
+        "Japanese fishcake-making traditions reached the port city of Busan.",
+        "Local fishcake factories grew after Korea’s liberation.",
+        "Fishcakes made from minced fish became familiar market food.",
+        "In Busan, rice-cake sticks are also simmered in fishcake broth.",
+        "These rice cakes are called multteok.",
+        "Street stalls often serve fishcake and multteok together.",
+        "The pairing connects Busan’s fishing industry with its street food."
       ],
       "zh": [
-        "釜山鱼糕随着当地鱼类加工饮食产业一起发展。",
-        "鱼肉泥被制成形状与口感各异的鱼糕。",
-        "釜山市场摊位会把鱼糕串和长条年糕放入热汤。",
-        "汤年糕在汤中煮软，口感柔韧有嚼劲。",
-        "在同一碗暖汤中比较鱼糕和年糕的口感。"
+        "日本的鱼糕制作文化传到了港口城市釜山。",
+        "光复以后，釜山的鱼糕工厂逐渐发展。",
+        "用鱼肉制作的鱼糕成了市场里的常见食物。",
+        "釜山人也把长条年糕放进鱼糕汤里煮。",
+        "这种年糕叫作“物糕”，也就是汤年糕。",
+        "在街头摊位，常能同时吃到鱼糕和汤年糕。",
+        "它们连接着釜山的水产业与街头饮食。"
       ],
       "ja": [
-        "釜山おでんは、地域の魚の加工産業とともに育まれてきました。",
-        "魚のすり身を、形や食感が異なる練り物にします。",
-        "市場の屋台では、串に刺した練り物と長い餅を温かいだしで出します。",
-        "ムルトクは、だしで柔らかくなった弾力のあるお餅です。",
-        "同じだしの中で、練り物とお餅の食感を比べてみてください。"
+        "港町の釜山には、日本のかまぼこ作りの文化が伝わりました。",
+        "解放後には、釜山の魚肉練り製品の工場が成長しました。",
+        "魚のすり身で作るおでんは、市場の食べ物になりました。",
+        "釜山では棒状の餅も、おでんの汁で煮ます。",
+        "この餅をムルトクと呼びます。",
+        "屋台では、おでんとムルトクを一緒に楽しめます。",
+        "釜山の水産業と屋台文化をつなぐ組み合わせです。"
       ]
     },
     "notice": {
@@ -825,8 +993,8 @@
         "url": "https://encykorea.aks.ac.kr/Article/E0079935"
       },
       {
-        "title": "부산관광공사 · 부산 길거리 음식",
-        "url": "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
+        "title": "한국문화원연합회 · 부산 포장마차의 물떡",
+        "url": "https://ncms.nculture.org/cdr004-food/story/7983"
       }
     ],
     "dietary": {
@@ -847,6 +1015,18 @@
         "https://encykorea.aks.ac.kr/Article/E0079935",
         "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
       ]
+    },
+    "story_theme": {
+      "ko": "수산업과 길거리음식",
+      "en": "Fishing and street food",
+      "zh": "水产业与街头饮食",
+      "ja": "水産業と屋台の食"
+    },
+    "history_note": {
+      "ko": "",
+      "en": "",
+      "zh": "",
+      "ja": ""
     }
   },
   {
@@ -884,32 +1064,40 @@
     },
     "story": {
       "ko": [
-        "비빔당면은 부산의 시장 음식 풍경을 대표하는 메뉴 중 하나입니다.",
-        "삶은 당면 위에 고명과 양념을 얹어 비벼 먹습니다.",
-        "당면의 쫄깃함과 채소, 어묵 등 고명의 식감이 어우러집니다.",
-        "시장 안 작은 자리에서 빠르게 즐길 수 있는 음식입니다.",
-        "같은 재료도 비비는 방식에 따라 달라지는 맛을 경험해보세요."
+        "비빔당면은 부산 부평시장의 먹거리입니다.",
+        "한국전쟁 때 피란민과 상인들이 먹던 음식으로 전해집니다.",
+        "삶은 당면에 어묵과 채소를 올립니다.",
+        "여기에 매콤한 양념을 넣어 비벼 먹습니다.",
+        "적은 재료로도 허기를 채울 수 있었습니다.",
+        "바쁜 시장에서 빠르게 먹기에도 편했습니다.",
+        "부산의 피란 역사와 시장 생활을 떠올리게 하는 음식입니다."
       ],
       "en": [
-        "Bibim dangmyeon is closely associated with Busan's market food scene.",
-        "Cooked glass noodles are mixed with toppings and seasoning.",
-        "Chewy noodles meet vegetables and, in some versions, fish cake.",
-        "It is a dish often enjoyed at small seats inside the markets.",
-        "Mix the toppings through the noodles to discover their combined flavour."
+        "Bibim dangmyeon is a food of Busan’s Bupyeong Market.",
+        "Local accounts link it to refugees and market traders during the Korean War.",
+        "Cooked glass noodles are topped with fishcake and vegetables.",
+        "A spicy sauce is mixed through them.",
+        "A few simple ingredients could make a filling meal.",
+        "It was also quick to eat in a busy market.",
+        "The dish recalls Busan’s wartime history and market life."
       ],
       "zh": [
-        "拌粉条与釜山的市场饮食紧密相连。",
-        "煮熟的粉条拌入配菜和调料。",
-        "有嚼劲的粉条搭配蔬菜，有些版本也加入鱼糕。",
-        "人们常坐在市场内的小座位上享用。",
-        "把配菜和粉条拌匀，尝试它们融合后的味道。"
+        "拌粉丝是釜山富平市场的食物。",
+        "据当地介绍，战争时期的避难者和商贩曾吃这种食物。",
+        "煮好的粉丝上放着鱼糕和蔬菜。",
+        "再加入香辣酱料拌匀。",
+        "简单的食材也能填饱肚子。",
+        "在忙碌的市场里，也能很快吃完。",
+        "它让人想起釜山的避难历史与市场生活。"
       ],
       "ja": [
-        "ビビムタンミョンは、釜山の市場の食文化に結びついた料理です。",
-        "ゆでた春雨に具や調味料を混ぜます。",
-        "弾力のある春雨に野菜が合わさり、練り物が入る場合もあります。",
-        "市場の中の小さな席で味わうことも多い料理です。",
-        "具と春雨をよく混ぜて、合わさった風味を楽しんでください。"
+        "ビビムタンミョンは、釜山の富平市場の食べ物です。",
+        "朝鮮戦争の頃、避難民や商人が食べた料理と伝わります。",
+        "ゆでた春雨に、おでんや野菜をのせます。",
+        "辛いタレを加えて混ぜて食べます。",
+        "少ない材料でも、お腹を満たすことができました。",
+        "忙しい市場で、手早く食べられる料理でもありました。",
+        "釜山の避難の歴史と、市場の暮らしを思い起こさせます。"
       ]
     },
     "notice": {
@@ -932,8 +1120,8 @@
     },
     "sources": [
       {
-        "title": "부산관광공사 · 부산 길거리 음식",
-        "url": "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
+        "title": "부산미래유산 · 시민 추천 자료, 비빔당면",
+        "url": "https://www.busan.go.kr/futureheritage/simin01/1661291"
       }
     ],
     "dietary": {
@@ -951,6 +1139,18 @@
       "sources": [
         "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
       ]
+    },
+    "story_theme": {
+      "ko": "피란과 시장 생활",
+      "en": "Wartime market life",
+      "zh": "避难与市场生活",
+      "ja": "避難と市場の暮らし"
+    },
+    "history_note": {
+      "ko": "기원 설명에는 시민 추천 자료가 포함됩니다. 미래유산 선정 기록과는 구분합니다.",
+      "en": "The origin account includes a citizen submission, which is distinct from an official heritage designation.",
+      "zh": "起源介绍含市民推荐资料，不等同于正式遗产认定记录。",
+      "ja": "起源説明には市民の推薦資料を含みます。正式な遺産選定記録とは区別します。"
     }
   },
   {
@@ -990,32 +1190,40 @@
     },
     "story": {
       "ko": [
-        "유부주머니는 부산의 시장에서 만날 수 있는 따뜻한 국물 간식입니다.",
-        "얇은 유부 안에 당면과 채소 등의 속을 채워 만듭니다.",
-        "주머니 모양으로 오므린 유부를 국물에 담가 익힙니다.",
-        "유부를 열면 안쪽의 속재료와 국물이 어우러집니다.",
-        "유부의 고소함과 당면의 쫄깃한 식감을 함께 즐겨보세요."
+        "유부는 두부를 얇게 썰어 튀긴 것입니다.",
+        "부산의 시장에서는 유부를 주머니처럼 채워 먹습니다.",
+        "일본의 유부 요리와 보따리상의 왕래에서 비롯됐다고 전해집니다.",
+        "속에는 당면과 채소 등을 넣습니다.",
+        "입구를 묶고 국물에 끓여 냅니다.",
+        "부평깡통시장에서 만날 수 있는 먹거리입니다.",
+        "바다를 오간 음식이 부산 시장에서 바뀐 모습입니다."
       ],
       "en": [
-        "Yubu pouches are a warming snack found in Busan's markets.",
-        "Thin fried tofu is filled with ingredients such as glass noodles and vegetables.",
-        "The tofu is gathered into a pouch and cooked in broth.",
-        "Opening the pouch lets its filling mingle with the broth.",
-        "Enjoy the savoury tofu together with the chewy glass noodles."
+        "Yubu is thin tofu that has been fried.",
+        "In Busan’s markets, it is filled like a small pouch.",
+        "Its local story links Japanese tofu dishes with traders crossing the sea.",
+        "Glass noodles and vegetables are tucked inside.",
+        "The pouch is tied and simmered in broth.",
+        "You can find it in Bupyeong Kkangtong Market.",
+        "It shows how food arriving by sea changed in a Busan market."
       ],
       "zh": [
-        "油豆腐福袋是釜山市场里的暖胃小吃。",
-        "薄油豆腐里包入粉条、蔬菜等配料。",
-        "把豆腐皮收口成袋，在汤中煮熟。",
-        "打开福袋，里面的配料便与汤汁融合。",
-        "一起品尝豆腐的咸香与粉条的嚼劲。"
+        "油豆腐是把薄豆腐片炸制而成的。",
+        "在釜山市场，人们把它做成装满馅料的小袋子。",
+        "据说，它与日本的油豆腐料理和往来的商贩有关。",
+        "袋中会放入粉丝和蔬菜等食材。",
+        "扎好袋口后，再放入汤中煮。",
+        "在富平罐头市场可以找到这种食物。",
+        "渡海而来的食物，在釜山市场有了新变化。"
       ],
       "ja": [
-        "油揚げの巾着は、釜山の市場で出会う温かい軽食です。",
-        "薄い油揚げに、春雨や野菜などの具を詰めます。",
-        "口を閉じて巾着にし、だしで煮ます。",
-        "巾着を開くと、具とだしが合わさります。",
-        "香ばしい油揚げと、弾力のある春雨を一緒に味わってください。"
+        "ユブは、薄い豆腐を揚げたものです。",
+        "釜山の市場では、袋のように具を詰めて食べます。",
+        "日本の油揚げ料理と、海を渡る行商人に由来すると伝わります。",
+        "中には春雨や野菜などを入れます。",
+        "口を結び、スープで煮て仕上げます。",
+        "富平カントン市場で出会える食べ物です。",
+        "海を渡った食べ物が、釜山の市場で変わった姿です。"
       ]
     },
     "notice": {
@@ -1038,8 +1246,8 @@
     },
     "sources": [
       {
-        "title": "부산관광공사 · 부산 길거리 음식",
-        "url": "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
+        "title": "한국문화원연합회 · 보따리상과 유부 보따리",
+        "url": "https://ncms.nculture.org/food/story/7806"
       }
     ],
     "dietary": {
@@ -1058,6 +1266,18 @@
       "sources": [
         "https://www.visitbusan.net/index.busan?lang_cd=ko&menuCd=DOM_000000202003001000&uc_seq=324"
       ]
+    },
+    "story_theme": {
+      "ko": "항구와 문화교류",
+      "en": "Port-city food exchanges",
+      "zh": "港口与文化交流",
+      "ja": "港町の食の交流"
+    },
+    "history_note": {
+      "ko": "보따리상과 연결한 기원은 지역 문화자료에 소개된 이야기입니다.",
+      "en": "The trader-related origin is an account in local cultural references.",
+      "zh": "与商贩有关的起源为地方文化资料介绍的说法。",
+      "ja": "行商人に関する起源は、地域文化資料で紹介された話です。"
     }
   },
   {
@@ -1097,32 +1317,40 @@
     },
     "story": {
       "ko": [
-        "구포국수는 부산 북구 구포 일대의 국수 생산과 연결된 이름입니다.",
-        "면을 만들고 말리던 지역의 조건과 기술이 음식에 담겨 있습니다.",
-        "삶은 면에 멸치 국물을 붓고 고명을 올려 먹습니다.",
-        "화려한 양념보다 면과 국물의 조합을 살펴볼 수 있습니다.",
-        "국수 한 그릇을 통해 부산의 생산과 일상이 이어지는 모습을 만나보세요."
+        "구포는 낙동강을 따라 물자가 모이던 곳입니다.",
+        "경부선 철도가 놓이면서 곡물을 나르기 편해졌습니다.",
+        "구포역 주변에는 밀가루와 국수를 만드는 공장들이 생겼습니다.",
+        "한국전쟁 때 들어온 구호 밀가루도 국수의 재료가 되었습니다.",
+        "국수는 사람들의 허기를 달래는 먹거리였습니다.",
+        "구포에서 만든 국수는 철길을 따라 다른 지역으로 퍼졌습니다.",
+        "국수 한 그릇에 구포의 물류와 제면업 역사가 담겨 있습니다."
       ],
       "en": [
-        "Gupo guksu is linked to noodle production around Gupo in northern Busan.",
-        "Local noodle-making and drying skills helped shape its identity.",
-        "Cooked noodles are served with anchovy broth and simple garnishes.",
-        "The focus is the combination of noodles and stock rather than heavy sauce.",
-        "This meal connects a local food-making tradition with everyday eating."
+        "Gupo was a place where goods gathered along the Nakdong River.",
+        "The Gyeongbu railway made grain easier to transport.",
+        "Flour mills and noodle factories grew around Gupo Station.",
+        "Relief flour arriving during the Korean War also became noodle ingredients.",
+        "The noodles helped people fill their stomachs.",
+        "Noodles made in Gupo travelled by rail to other regions.",
+        "A bowl carries the history of Gupo’s transport and noodle-making trades."
       ],
       "zh": [
-        "龟浦面条与釜山北部龟浦的制面业相连。",
-        "当地制作和晾晒面条的技术，形成了独特的特色。",
-        "煮熟的面条配凤尾鱼高汤和简单配菜。",
-        "比起浓重酱料，更注重面条与高汤的搭配。",
-        "这一餐把当地制作食物的传统与日常饮食连接起来。"
+        "龟浦曾是洛东江沿岸物资聚集的地方。",
+        "京釜铁路让粮食运输更加方便。",
+        "龟浦站周围出现了面粉厂与制面厂。",
+        "战争时期运来的救济面粉也成了制面的原料。",
+        "面条帮助人们填饱肚子。",
+        "龟浦生产的面条沿铁路销往其他地区。",
+        "一碗面中，留下了龟浦物流与制面业的历史。"
       ],
       "ja": [
-        "亀浦ククスは、釜山北部の亀浦の製麺業に結びついています。",
-        "麺を作り、乾燥させる地域の技術が、その特色を育みました。",
-        "ゆでた麺を、煮干しのだしとシンプルな具で味わいます。",
-        "濃いタレよりも、麺とだしの組み合わせを楽しむ料理です。",
-        "地域の食づくりの伝統と、毎日の食事を結ぶ一杯です。"
+        "亀浦は、洛東江を通じて物資が集まる場所でした。",
+        "京釜線の鉄道ができ、穀物を運びやすくなりました。",
+        "亀浦駅の周りに、製粉や製麺の工場が生まれました。",
+        "朝鮮戦争の時に届いた救援の小麦粉も、麺の材料になりました。",
+        "麺は、人々の空腹を満たす食べ物でした。",
+        "亀浦で作った麺は、鉄道でほかの地域へ広がりました。",
+        "一杯の麺に、亀浦の物流と製麺業の歴史が込められています。"
       ]
     },
     "notice": {
@@ -1145,6 +1373,10 @@
     },
     "sources": [
       {
+        "title": "부산미래유산 · 구포지역과 구포국수",
+        "url": "https://www.busan.go.kr/futureheritage/meetfuture01/1652317"
+      },
+      {
         "title": "한국학중앙연구원 · 구포국수",
         "url": "https://encykorea.aks.ac.kr/Article/E0079937"
       }
@@ -1166,6 +1398,18 @@
       "sources": [
         "https://encykorea.aks.ac.kr/Article/E0079937"
       ]
+    },
+    "story_theme": {
+      "ko": "물류와 제면산업",
+      "en": "Transport and noodle making",
+      "zh": "物流与制面产业",
+      "ja": "物流と製麺業"
+    },
+    "history_note": {
+      "ko": "",
+      "en": "",
+      "zh": "",
+      "ja": ""
     }
   },
   {
@@ -1205,32 +1449,40 @@
     },
     "story": {
       "ko": [
-        "부산 완당은 남포동의 오래된 완당집들과 함께 알려진 음식입니다.",
-        "아주 얇은 피에 다진 채소와 고기 등의 속을 조금씩 넣습니다.",
-        "작은 완당을 뜨거운 국물에 띄워 부드럽게 먹습니다.",
-        "면을 더하거나 다른 속을 사용하는 메뉴도 있어 구성을 살펴보는 재미가 있습니다.",
-        "큰 만두와 다른 얇은 피의 식감에서 부산의 또 다른 면모를 만나보세요."
+        "완당은 얇은 피로 빚는 작은 만두입니다.",
+        "그 뿌리는 중국의 훈둔에서 찾습니다.",
+        "일본을 거쳐 부산에 전해진 음식으로 알려져 있습니다.",
+        "일본에서 조리법을 배운 이가 부산에서 가게를 열었습니다.",
+        "부용동에는 1947년부터 이어 온 완당집이 있습니다.",
+        "작은 만두를 손으로 빚어 맑은 국물에 담아냅니다.",
+        "항구도시를 오간 음식과 장인의 손길을 만날 수 있습니다."
       ],
       "en": [
-        "Busan wandang is associated with long-running dumpling shops in Nampo-dong.",
-        "Very thin wrappers hold small amounts of minced vegetables and meat.",
-        "The delicate dumplings are served in hot broth.",
-        "Some menus add noodles or use different fillings.",
-        "Try the light wrapper texture for another side of Busan's food scene."
+        "Wandang are small dumplings with very thin wrappers.",
+        "Their roots lie in Chinese wontons.",
+        "The dish is understood to have reached Busan through Japan.",
+        "A cook who learned the method in Japan opened a shop in Busan.",
+        "A restaurant in Buyong-dong traces its history to 1947.",
+        "The little dumplings are made by hand and served in clear broth.",
+        "They connect a port city’s food exchanges with a maker’s careful hands."
       ],
       "zh": [
-        "釜山云吞与南浦洞经营多年的云吞店相连。",
-        "极薄的面皮包着少量碎蔬菜和肉。",
-        "小云吞装在热汤里端上桌。",
-        "有些菜单会加面条或采用不同馅料。",
-        "通过轻薄面皮的口感，认识釜山饮食的另一面。"
+        "馄饨是用很薄的面皮包成的小饺子。",
+        "它的根源可以追溯到中国馄饨。",
+        "据介绍，这种做法经日本传到了釜山。",
+        "在日本学会做法的厨师，回到釜山开了店。",
+        "芙蓉洞有一家从1947年延续至今的馄饨店。",
+        "小馄饨由手工包制，再放进清汤里。",
+        "从中可以看到港口的饮食交流与匠人的手艺。"
       ],
       "ja": [
-        "釜山ワンダンは、南浦洞で長く続くワンタン店と結びついています。",
-        "とても薄い皮で、少量の刻んだ野菜や肉を包みます。",
-        "小さなワンタンを温かいスープで味わいます。",
-        "麺を加えたり、異なる具を使ったりするメニューもあります。",
-        "軽やかな皮の食感から、釜山の食の別の一面に触れてください。"
+        "ワンダンは、薄い皮で包む小さな餃子です。",
+        "そのルーツは中国のワンタンにあります。",
+        "日本を経て釜山へ伝わった料理とされています。",
+        "日本で作り方を学んだ人が、釜山で店を開きました。",
+        "芙蓉洞には、1947年から続くワンダンの店があります。",
+        "小さなワンダンを手で包み、澄んだスープに入れます。",
+        "港町の食の交流と、職人の手仕事に出会える料理です。"
       ]
     },
     "notice": {
@@ -1253,8 +1505,12 @@
     },
     "sources": [
       {
-        "title": "부산관광공사 · 18번완당집",
-        "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=2474"
+        "title": "부산관광공사 · 원조 18번 완당, 1947년부터의 역사",
+        "url": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201002001000&uc_seq=184"
+      },
+      {
+        "title": "한국문화원연합회 · 부용동 완당",
+        "url": "https://ncms.nculture.org/food/story/690"
       }
     ],
     "dietary": {
@@ -1274,6 +1530,18 @@
       "sources": [
         "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=2474"
       ]
+    },
+    "story_theme": {
+      "ko": "문화교류와 장인의 손길",
+      "en": "Food exchanges and craft",
+      "zh": "文化交流与匠人手艺",
+      "ja": "食の交流と職人技"
+    },
+    "history_note": {
+      "ko": "",
+      "en": "",
+      "zh": "",
+      "ja": ""
     }
   }
 ]

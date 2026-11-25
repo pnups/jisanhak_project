@@ -3,7 +3,8 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const events={},data=new Map(),pending=[],revoked=[];
 const context=vm.createContext({window:{},navigator:{language:'en'},localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},crypto:require('node:crypto').webcrypto,document:{addEventListener:(type,fn)=>{events[type]=fn;},querySelector:()=>({disabled:false})},URL:{revokeObjectURL:url=>revoked.push(url)},TableImage:{create:()=>new Promise(resolve=>pending.push(resolve))},setTimeout,clearTimeout});
 vm.runInContext(fs.readFileSync('static/device-table.js','utf8'),context);
-vm.runInContext('var DeviceTable=window.DeviceTable;',context);
+vm.runInContext(fs.readFileSync('static/shop-search.js','utf8'),context);
+vm.runInContext('var DeviceTable=window.DeviceTable,ShopSearch=window.ShopSearch;',context);
 const source=fs.readFileSync('static/app.js','utf8'),withoutBoot=source.replace(/\nboot\(\);\s*$/,'');assert.notEqual(source,withoutBoot);
 vm.runInContext(withoutBoot,context);
 const run=code=>vm.runInContext(code,context),change=checked=>events.change({target:{id:'photo-share-consent',checked,dataset:{}}});

@@ -31,8 +31,8 @@ class SharingFeatures(unittest.TestCase):
  def test_self_hosted_scripts_and_map_tile_policy(self):
   r=self.c.get('/');self.assertEqual(r.status_code,200)
   self.assertIn('https://tile.openstreetmap.org',r.headers['content-security-policy'])
-  for file in ['dietary.js','table-image.js','pickup-map.js','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css']:
+  for file in ['shop-search.js','dietary.js','table-image.js','pickup-map.js','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css']:
    self.assertEqual(self.c.get('/static/'+file).status_code,200)
-  self.assertIn('20261125-v5',r.text)
+  self.assertIn('20261126-v6',r.text)
 
 if __name__=='__main__':unittest.main()

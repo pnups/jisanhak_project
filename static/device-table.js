@@ -66,6 +66,11 @@ window.DeviceTable=(()=>{
       if(result.ok!==true||result.submission_id!==s.submission.payload.submission_id)throw error('SHEETS_RETRY');
       s.submission.confirmed=true;return write(s);
     },
+    async claimReward(network,language,adult){
+      const s=read();if(!hasShared(s))throw error('SHARE_FIRST');
+      if(!s.submission?.confirmed)await this.submit(network,language,adult);
+      return this.demoReward();
+    },
     demoReward(){const s=read();if(!hasShared(s))throw error('SHARE_FIRST');if(!s.submission?.confirmed)throw error('SUBMIT_FIRST');s.claim={code:'DEMO-'+s.submission.payload.submission_id.slice(0,8),status:'demo'};return write(s);}
   };
 })();

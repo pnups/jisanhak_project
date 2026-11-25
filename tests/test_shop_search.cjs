@@ -1,0 +1,21 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const timers=new Map();let timerId=0;
+const context=vm.createContext({window:{},setTimeout:fn=>{timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id)});
+vm.runInContext(fs.readFileSync('static/shop-search.js','utf8'),context);
+(async()=>{
+ const changes=[],requests=[];
+ const search=context.window.ShopSearch.create(query=>new Promise((resolve,reject)=>requests.push({query,resolve,reject})),state=>changes.push(state));
+ search.input('국');assert.equal(search.snapshot().status,'idle');assert.equal(timers.size,0);
+ search.input('국밥');search.input('부평');assert.equal(timers.size,1);assert.equal(search.snapshot().status,'waiting');
+ const scheduled=[...timers.values()][0];timers.clear();scheduled();assert.equal(requests.length,1);assert.equal(requests[0].query,'부평');
+ const newer=search.search('중앙대로');assert.equal(requests[1].query,'중앙대로');
+ requests[1].resolve({items:[{name:'확인 매장',address:'중앙대로'}],candidates:[{name:'확인 매장',address:'중앙대로'},{name:'공공 매장',address:'중앙대로'}],markets:[{name:'전통시장',market_code:'a123'}]});await newer;
+ requests[0].resolve({items:[],candidates:[{name:'오래된 결과'}],markets:[]});await Promise.resolve();await Promise.resolve();
+ let state=search.snapshot();assert.equal(state.query,'중앙대로');assert.equal(state.items.length,1);assert.equal(state.candidates.length,1);assert.equal(state.markets.length,1);assert.equal(state.status,'success');
+ search.input('씨앗',true);assert.equal(timers.size,0);search.input('씨앗');assert.equal(timers.size,1);
+ const failed=search.search('실패');requests.at(-1).reject(Error('network'));await failed;assert.equal(search.snapshot().status,'error');
+ const empty=search.search('없는가게');requests.at(-1).resolve({items:[],candidates:[],markets:[]});await empty;assert.equal(search.snapshot().status,'empty');
+ const pending=search.search('국밥');search.input('');requests.at(-1).resolve({candidates:[{name:'늦은 결과'}]});await pending;assert.equal(search.snapshot().status,'idle');assert.equal(search.snapshot().candidates.length,0);
+ assert(changes.some(s=>s.status==='loading'));
+ console.log('Guide search: debounce, IME input, verified/public/market results, duplicates, errors, empty states and stale response protection passed.');
+})().catch(e=>{console.error(e);process.exitCode=1;});
