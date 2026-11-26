@@ -13,7 +13,23 @@ Render에서는 기존 GitHub main 자동 배포를 그대로 사용합니다.
 Build: `pip install -r requirements.txt`
 Start: `uvicorn server:app --host 0.0.0.0 --port $PORT`
 
-`settings.json`, `foods.json`, `pickup_locations.json`, `server.py`, `static/`을 저장소에 포함해야 합니다. 개인 `.env`, 비밀키, 가상환경, 예전 DB는 올리지 않습니다. Google Sheets 연결의 기존 환경변수와 Apps Script v3는 유지합니다.
+`settings.json`, `foods.json`, `pickup_locations.json`, `server.py`, `static/`을 저장소에 포함해야 합니다. 개인 `.env`, 비밀키, 가상환경, 예전 DB는 올리지 않습니다. Google Sheets 연결의 기존 환경변수와 제출 API 형식은 유지합니다. Apps Script 저장·집계 복구는 아래 최신 안내를 따릅니다.
+
+## 최신: 기존 카운트 복구와 평가 탭 분리
+
+`google_apps_script/Code.gs`를 Google Apps Script에 교체한 뒤 `repairSheets`를 한 번 실행하고 **기존 웹앱 배포를 새 버전으로 갱신**합니다. GitHub 수정만으로 Google Apps Script에 자동 적용되지는 않습니다. Render 환경변수는 바꾸지 않습니다.
+
+- `matta_submissions`: 기존 앞 7열을 유지한 제출 요약.
+- `matta_counts`: v1/v2 기록을 제출번호로 중복 제거한 음식별 카운트·평균 별점·평가 수.
+- `matta_participants`: 제출별 기본 정보와 동의.
+- `matta_reviews`: 음식 1개당 1행인 가게·별점 기록.
+- `matta_store_ratings`: 가게×음식별 평균 별점과 평가 수.
+
+기존 v2 원본을 보존하며 이미 저장된 기록도 재집계합니다. 예전 v1 음식 선택은 `matta_submissions_legacy`에 보관해 복구에 사용합니다. 재시도 중복 집계, 중간 실패 후 복구, 분산 보기의 보관 기간 처리를 함께 검증했습니다. 상세 적용 순서와 열 설명: [SHEETS_STORAGE_FIX.md](SHEETS_STORAGE_FIX.md).
+
+```bash
+node tests/test_sheets_reports.cjs
+```
 
 현재 프로토타입은 공개 음식점 목록 선택·전통시장 코드 선택·가게명 직접 입력을 허용하고 소상공인 확인 여부를 구분합니다. 확인 매장만으로 제한하려면 settings.json의 require_verified_merchants를 true, allow_unverified_merchants를 false로 바꾸고 실제 확인 매장 자료를 등록해야 합니다.
 
