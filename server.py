@@ -47,7 +47,7 @@ async def protect(request: Request, call_next):
 
 class Answers(BaseModel):
     form: Literal['hot','dry','cold','any']
-    spice: Literal[0,1,2]
+    spice: Literal[0,1,2,'any']
     base: Literal['meat','seafood','wheat','starch','any']
     texture: Literal['soft','noodles','chewy','panfried','sweet','any']
     drink: Literal['yes','no','food']
@@ -58,47 +58,65 @@ class Answers(BaseModel):
     research_consent: bool = False
     language: Literal['ko','en','zh','ja'] = 'en'
 
+RESTRICTION_TAGS = {
+    'no_pork': {'pork'},
+    'no_meat': {'meat', 'pork'},
+    'no_seafood': {'seafood', 'fish', 'shellfish', 'crustaceans', 'molluscs'},
+    'vegan': {'meat', 'pork', 'seafood', 'fish', 'shellfish', 'crustaceans', 'molluscs', 'egg', 'milk'},
+    'no_alcohol': {'alcohol'},
+}
+ALLERGEN_GROUPS = {'shellfish': {'molluscs', 'crustaceans'}, 'seeds': {'sesame'}}
+SURVEY_VALUES = {'form': {'saucy': 'dry'}, 'base': {'rice': 'starch'},
+                 'texture': {'springy': 'chewy'}}
+
+
+def allows_recipe(food, restrictions, avoided_ingredients, allergens):
+    diet = food['dietary']
+    present = set(food['contains']).union(diet['allergens_present'])
+    if 'halal' in restrictions:  # No restaurant-level certification in this catalogue.
+        return False
+    if 'vegan' in restrictions and diet['vegan'] == 'no':
+        return False
+    if present & avoided_ingredients:
+        return False
+    # Quiz allergy choices cover both typical ingredients and documented possible exposure.
+    return allergens.isdisjoint(present.union(food['possible'], diet['allergens_check']))
+
+
 def recommend(body: Answers):
     restrictions = set(body.restrictions)
-    excluded = set(body.allergies)
-    for key, tags in {'no_pork':['pork'], 'no_meat':['pork','meat'],
-                      'no_seafood':['seafood','fish','shellfish'],
-                      'vegan':['pork','meat','seafood','fish','shellfish','egg','milk'],
-                      'no_alcohol':['alcohol']}.items():
-        if key in restrictions:
-            excluded.update(tags)
-    strict = bool(restrictions or body.allergies or body.other.strip())
-    ranked = []
-    for index, food in enumerate(FOODS):
-        if set(food['contains']) & excluded:
+    avoided = set().union(*(RESTRICTION_TAGS.get(key, set()) for key in restrictions))
+    allergens = set(body.allergies)
+    for key in body.allergies:
+        allergens.update(ALLERGEN_GROUPS.get(key, ()))
+    strict = bool(restrictions or allergens or body.other.strip())
+    selected = {key: getattr(body, key) for key in ('form', 'spice', 'base', 'texture')
+                if getattr(body, key) != 'any'}
+    meals, drinks = [], []
+    can_broaden = False
+    for food in FOODS:
+        if not allows_recipe(food, restrictions, avoided, allergens):
             continue
-        if food['category']=='drink' and (body.drink!='yes' or not body.adult):
+        item = {'food_id': food['id'], 'dietary_status': 'needs_confirmation' if strict else 'not_assessed'}
+        if food['category'] == 'drink':
+            if body.drink == 'yes' and body.adult:
+                drinks.append({**item, 'reasons': ['drink'], 'score': 1})
             continue
-        score, reasons = 0, []
-        if body.form=='hot' and food['form']=='hot' or body.form=='dry' and food['form'] in ('dry','saucy') or body.form=='cold' and food['form']=='cold':
-            score += 5; reasons.append('form')
-        if food['category']!='drink':
-            score += 3 - abs(food['spice']-body.spice)*3
-            if food['spice']>body.spice:
-                score -= 4
-            if food['base']==body.base or body.base=='starch' and food['base']=='rice':
-                score += 5; reasons.append('base')
-            if food['texture']==body.texture or body.texture=='chewy' and food['texture']=='springy':
-                score += 6; reasons.append('texture')
-            if body.spice==food['spice']:
-                reasons.append('spice')
-        elif body.drink=='yes' and body.adult:
-            score = 21; reasons.append('drink')
-        ranked.append({'food_id':food['id'],'score':score,'reasons':reasons,
-                       'dietary_status':'needs_confirmation' if strict else 'not_assessed', '_order':index})
-    ranked.sort(key=lambda x:(-x['score'], x['_order']))
-    for r in ranked:
-        r.pop('_order')
-    # Generic dish names cannot certify ingredients, cross-contact or halal status.
-    return {'recommendations':[] if strict else ranked[:3],
-            'needs_confirmation':ranked[:6] if strict else [],
-            'excluded_count':12-len(ranked), 'dietary_check_required':strict,
-            'policy':'generic_dishes_are_not_dietary_certifications'}
+        mismatches = set()
+        for key, answer in selected.items():
+            primary = SURVEY_VALUES.get(key, {}).get(food[key], food[key])
+            if answer != primary and answer not in food.get('also_matches', {}).get(key, ()):
+                mismatches.add(key)
+        if not mismatches:
+            meals.append({**item, 'reasons': list(selected), 'score': len(selected)})
+        elif mismatches <= {'base', 'texture'}:
+            can_broaden = True
+    return {'recommendations': [] if strict else meals[:3],
+            'needs_confirmation': meals[:6] if strict else [],
+            'drink_pairings': drinks if meals else [],
+            'can_broaden_tastes': not meals and can_broaden,
+            'excluded_count': len(FOODS) - len(meals) - (len(drinks) if meals else 0),
+            'dietary_check_required': strict, 'policy': 'generic_dishes_are_not_dietary_certifications'}
 
 
 @app.get('/api/foods')

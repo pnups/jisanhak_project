@@ -142,11 +142,11 @@
     "texture": "noodles",
     "spice": 1,
     "contains": [
-      "wheat"
+      "wheat",
+      "meat"
     ],
     "possible": [
       "pork",
-      "meat",
       "seafood",
       "egg",
       "soy",
@@ -256,6 +256,11 @@
       "en": "Accounts differ on the first shop and exact starting date.",
       "zh": "关于首家店铺及确切起源年份，各资料存在差异。",
       "ja": "最初の店や正確な成立時期は、資料によって異なります。"
+    },
+    "also_matches": {
+      "texture": [
+        "chewy"
+      ]
     }
   },
   {
@@ -1027,6 +1032,11 @@
       "en": "",
       "zh": "",
       "ja": ""
+    },
+    "also_matches": {
+      "base": [
+        "starch"
+      ]
     }
   },
   {

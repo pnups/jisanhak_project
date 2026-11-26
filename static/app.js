@@ -85,8 +85,8 @@ function choice(label,value,selected){return `<button type="button" class="optio
 function questions(){return [
   {key:'condition',title:t('먼저 챙겨드릴 식사 조건이 있나요?','Is there anything we should keep in mind?'),options:[['none',t('특별히 없어요','No special requirements')],['ingredients',t('먹지 않는 재료가 있어요','There are ingredients I avoid')],['standards',t('지키는 식사 기준이 있어요','I follow dietary requirements')]]},
   {key:'form',title:t('첫 메뉴는 어떤 모습이면 좋겠어요?','What would you like to try first?'),options:[['hot',t('따뜻한 국물이 있는 음식','A dish with warm broth')],['dry',t('국물보다 건더기나 양념을 즐기는 음식','A dish with little broth or a rich sauce')],['cold',t('차갑고 시원한 음식','A cold, refreshing dish')],['any',t('어떤 형태든 좋아요','I am open to any style')]]},
-  {key:'spice',title:t('매운맛은 어느 정도가 편하세요?','How much chilli heat do you enjoy?'),options:[['0',t('고추의 매운맛 없이','No chilli heat')],['1',t('살짝 칼칼하게','A little chilli heat')],['2',t('확실하게 매콤하게','Definitely spicy')]]},
-  {key:'base',title:t('어떤 재료의 음식이 끌리나요?','Which ingredients sound most appealing?'),options:[['meat',t('고기 중심','Meat')],['seafood',t('생선·조개·해산물 중심','Fish, shellfish and other seafood')],['wheat',t('밀가루 면이나 얇은 만두피','Wheat noodles or thin dumpling wrappers')],['starch',t('떡·당면 같은 쌀·전분 음식','Rice cakes or glass noodles')],['any',t('골고루 좋아요','I enjoy a bit of everything')]]},
+  {key:'spice',title:t('매운맛은 어느 정도가 편하세요?','How much chilli heat do you enjoy?'),options:[['0',t('고추의 매운맛 없이','No chilli heat')],['1',t('살짝 칼칼하게','A little chilli heat')],['2',t('확실하게 매콤하게','Definitely spicy')],['any',t('매운맛은 상관없어요','Any chilli level','辣度不限','辛さは問いません')]]},
+  {key:'base',title:t('어떤 재료의 음식이 끌리나요?','Which ingredients sound most appealing?'),options:[['meat',t('고기 중심','Meat')],['seafood',t('생선·조개·해산물 중심','Fish, shellfish and other seafood')],['wheat',t('밀가루 중심 · 면, 만두피, 반죽','Wheat-based noodles, wrappers or dough','以小麦面粉为主的面条、馄饨皮或面团','小麦粉が中心の麺・ワンタンの皮・生地')],['starch',t('떡·당면 같은 쌀·전분 음식','Rice cakes or glass noodles')],['any',t('골고루 좋아요','I enjoy a bit of everything')]]},
   {key:'texture',title:t('어떤 한입이 가장 끌리나요?','Which texture or experience sounds best?'),options:[['soft',t('부드럽게 넘어가는 한입','Soft and delicate')],['noodles',t('면을 후루룩 먹는 즐거움','A bowl of slurpable noodles')],['chewy',t('탱글하고 쫄깃한 씹는 맛','Springy and chewy')],['panfried',t('부쳐낸 고소한 맛','A savoury pan-fried dish')],['sweet',t('달콤한 간식','A sweet snack')],['any',t('모두 좋아요','Any of these')]]},
   {key:'drink',title:t('곁들일 한 잔은 어떤 쪽이 좋아요?','Would you like to explore a local drink?'),options:[['yes',t('알코올이 든 지역 전통주도 궁금해요','I am interested in a local alcoholic drink')],['no',t('알코올 없는 선택이 좋아요','I prefer to avoid alcohol')],['food',t('지금은 음식부터 고를게요','I would like to focus on food')]]}
 ];}
@@ -108,10 +108,22 @@ function recommendationPage(){
   const r=S.recommendation;
   if(!r)return [`<h2>${t('첫 음식 추천','Your first food')}</h2><p class="m">${t('질문 여섯 개로 취향을 알아볼까요?','Answer six questions to find a starting point.')}</p>`,button(t('취향 질문 시작','Start the questions'),'quiz-start')];
   const confirmed=r.recommendations, provisional=r.needs_confirmation, list=confirmed.length?confirmed:provisional;
+  if(!list.length){
+    const heading=t('선택한 조건에 맞는 음식이 없어요','No dishes match your choices','没有符合所选条件的菜品','選んだ条件に合う料理がありません');
+    const note=S.answers.restrictions.includes('halal')
+      ? t('등록된 음식 중 할랄 인증을 확인한 메뉴가 없어요.','No menu in this guide has verified halal certification.','本指南尚无已核实清真认证的菜单。','このガイドにはハラール認証を確認したメニューがありません。')
+      : t('현재 음식 목록에서 모든 조건을 함께 만족하는 메뉴를 찾지 못했어요.','None of the dishes in the guide match all of your choices.','当前美食目录中没有同时符合所有条件的菜品。','現在の料理図鑑にはすべての条件に合う料理がありません。');
+    const broaden=r.can_broaden_tastes?button(t('재료·식감만 ‘상관없음’으로 바꿔 보기','Try any ingredient preference and texture','仅将食材偏好和口感改为不限','好みの食材と食感だけを「指定なし」にする'),'broaden-tastes'):'';
+    return [`<h2>${heading}</h2><p class="empty">${note}</p>`,broaden+button(t('취향 다시 고르기','Change my preferences'),'quiz-start','','btn secondary')+link(t('음식 사전 보기','Explore the food guide','查看美食词典','料理図鑑を見る'),'dictionary')];
+  }
   let body=`<h2>${confirmed.length?t('첫 맛을 추천해요','Your first taste of Busan'):t('재료 확인이 먼저 필요해요','Let’s check the ingredients first')}</h2>`;
   if(r.dietary_check_required) body+=`<div class="warning">${t('음식 이름만으로 식사 조건에 맞는지 보장할 수 없어요. 아래는 재료 확인이 필요한 탐색 후보이며, 안전·할랄 인증 추천이 아닙니다.','A dish name cannot confirm your dietary requirements. These are ideas to explore after checking the ingredients, not certified dietary or halal recommendations.')}</div>`;
-  if(!list.length)body+=`<p class="empty">${t('현재 자료로는 조건에 맞는 메뉴를 확인하지 못했어요. 조건을 유지한 채 사전에서 재료 안내를 확인할 수 있어요.','We cannot confirm a suitable menu with the information available. You can keep your requirements and explore the ingredient notes in the food guide.')}</p>`;
   list.forEach((item,i)=>{const f=food(item.food_id);if(!f)return;body+=i===0?`${picture(f)}<h2>${esc(tr(f.name))}</h2>${DietInfo.panel(f,t,esc,true)}<p class="m left">${esc(tr(f.subtitle))}</p><p class="small muted">${esc(reasonLabels(item.reasons))}</p>${button(t('이 음식 이야기 보기','Read its story'),'detail',f.id,'btn secondary')}`:`<button class="result-option" data-action="detail" data-value="${f.id}">${foodImage(f,'food-thumb',true)}<span><b>${esc(tr(f.name))}</b><br><small>${esc(reasonLabels(item.reasons))}</small></span></button>`;});
+  for(const item of r.drink_pairings||[]){
+    const pairing=food(item.food_id);
+    if(!pairing)continue;
+    body+=`<h3>${t('곁들일 전통주','Optional drink pairing','可搭配的传统酒','一緒に楽しむ伝統酒')}</h3>${button(esc(tr(pairing.name)),'detail',pairing.id,'btn secondary')}`;
+  }
   body+=`<p class="tiny muted">${t('일반적인 조리 형태를 기준으로 한 프로토타입 추천입니다. 가게별 재료와 매운맛은 달라질 수 있어요.','Prototype matching uses typical preparations. Ingredients and chilli levels vary by restaurant.')}</p>`;
   return [body,button(t('다른 12가지 음식 둘러보기','Explore all 12 foods'),'dictionary')+link(t('취향 다시 고르기','Change my preferences'),'quiz-start')];
 }
@@ -385,9 +397,14 @@ async function action(action,value){
     case 'pick-custom':setDraft('custom-'+crypto.randomUUID(),S.slot);go('proof');return;
     case 'answer':{
       const q=questions()[S.quiz];if(q.key==='condition'){S.condition=value;if(value==='none'){S.answers.restrictions=[];S.answers.allergies=[];S.answers.other='';}}
-      else S.answers[q.key]=q.key==='spice'?Number(value):value;
+      else S.answers[q.key]=q.key==='spice'&&value!=='any'?Number(value):value;
       if(q.key==='drink'&&value!=='yes')S.answers.adult=false;
       render();return;}
+    case 'broaden-tastes':{
+      const answers={...S.answers,base:'any',texture:'any'};
+      const result=await api('/api/recommend',{method:'POST',body:JSON.stringify({...answers,language:S.lang})});
+      Object.assign(S.answers,{base:'any',texture:'any'});S.recommendation=result;render();return;
+    }
     case 'next':await nextQuestion();return;
     case 'dictionary':S.filter='all';S.search='';go('dictionary');return;
     case 'table':await ensureSession();S.state=await api('/api/state');await hydrateLocalPhotos();go('table');return;
